@@ -286,6 +286,9 @@
                     <p class="text-xs text-slate-400">Independent sheet: Packing (Part + Lot), Visual Operator & TAK MAL (Absent)</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="syncVmiDateToToday()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">
+                        Auto Date (Today)
+                    </button>
                     <button type="button" onclick="resetVmiSheetConfirm()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">
                         Clear Sheet
                     </button>
@@ -749,7 +752,6 @@
             { id: 7, category: "TITANIUM", partNumber: "3400-Ti", lot: 11, location: "DD", lotSize: 800, remark: "" },
             { id: 8, category: "TITANIUM", partNumber: "M041-016", lot: 13, location: "DD", lotSize: 1300, remark: "" },
             { id: 9, category: "TITANIUM", partNumber: "89500", lot: 2, location: "DD", lotSize: 1300, remark: "" },
-            // Corrected part number: M041-021
             { id: 10, category: "TITANIUM", partNumber: "M041-021", lot: 1, location: "DD", lotSize: 1300, remark: "" },
 
             // --- DAIDO ---
@@ -900,6 +902,24 @@
             return `${d}/${m}/${y}`;
         }
 
+        function getTodayVmiFormatted() {
+            const now = new Date();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const d = String(now.getDate()).padStart(2, '0');
+            const mon = months[now.getMonth()];
+            const yy = String(now.getFullYear()).slice(-2);
+            return `${d}-${mon}-${yy}`;
+        }
+
+        function syncVmiDateToToday() {
+            const todayVmi = getTodayVmiFormatted();
+            vmiState.date = todayVmi;
+            const dateEl = document.getElementById('vmiDate');
+            if (dateEl) dateEl.value = todayVmi;
+            addAuditLog('DD VMI', `Auto date synced to ${todayVmi}`);
+            showToast(`DD VMI Date: ${todayVmi}`);
+        }
+
         function openDatePicker() {
             const picker = document.getElementById('reportDatePicker');
             if (!picker) return;
@@ -943,7 +963,7 @@
             const dateEl = document.getElementById('vmiDate');
             if (shiftEl) shiftEl.value = vmiState.shift || 'MORNING';
             if (prepEl) prepEl.value = vmiState.preparedTo || '';
-            if (dateEl) dateEl.value = vmiState.date || '';
+            if (dateEl) dateEl.value = vmiState.date || getTodayVmiFormatted();
 
             const mainBody = document.getElementById('vmiMainBody');
             if (mainBody) {
@@ -1037,6 +1057,7 @@
             vmiState.packingRows.forEach(r => { r.partNo = ''; r.lot = ''; r.operator = ''; });
             vmiState.supportRows.forEach(r => { r.person = ''; });
             vmiState.takMalRows.forEach(r => { r.name = ''; r.remark = ''; });
+            vmiState.date = getTodayVmiFormatted();
             renderVmiSheet();
             addAuditLog('DD VMI', 'Cleared DD VMI sheet entries');
             showToast('DD VMI sheet cleared');
@@ -1458,6 +1479,8 @@
             const printDate = document.getElementById('printDateDisplay');
             if (printDate) printDate.textContent = reportDate;
 
+            vmiState.date = getTodayVmiFormatted();
+
             setLanguage(currentLang);
             renderUserDropdown();
             renderMobileCards();
@@ -1548,7 +1571,14 @@
                         auditLogs = data.auditLogs;
                     }
                     if (data.vmiState && typeof data.vmiState === 'object') {
-                        vmiState = { ...vmiState, ...data.vmiState };
+                        const todayVmi = getTodayVmiFormatted();
+                        vmiState = {
+                            ...vmiState,
+                            ...data.vmiState,
+                            date: (data.updatedAt && getTodayFormatted() !== new Date(data.updatedAt).toLocaleDateString('en-GB'))
+                                ? todayVmi
+                                : (data.vmiState.date || todayVmi)
+                        };
                     }
                     renderUserDropdown();
                     renderMobileCards();
@@ -1641,6 +1671,12 @@
         const _origResetVmiSheetConfirm = window.resetVmiSheetConfirm;
         window.resetVmiSheetConfirm = function() {
             _origResetVmiSheetConfirm();
+            pushToCloud();
+        };
+
+        const _origSyncVmiDateToToday = window.syncVmiDateToToday;
+        window.syncVmiDateToToday = function() {
+            _origSyncVmiDateToToday();
             pushToCloud();
         };
 
