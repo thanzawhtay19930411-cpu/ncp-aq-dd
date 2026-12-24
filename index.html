@@ -89,7 +89,7 @@
     <div id="appLockOverlay" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 no-print">
         <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs w-full p-6 text-center space-y-5">
             <div class="mx-auto w-16 h-16 rounded-2xl overflow-hidden border border-slate-700 shadow-lg bg-black">
-                <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover">
+                <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/128x128/0f172a/e2e8f0?text=NCP'">
             </div>
             <div>
                 <h2 id="lockScreenTitle" class="text-lg font-extrabold text-white">NCP - WAITING REWORK DD</h2>
@@ -109,7 +109,7 @@
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-700 bg-black shrink-0">
-                        <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover">
+                        <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/88x88/0f172a/e2e8f0?text=NCP'">
                     </div>
                     <div>
                         <h2 id="roleGateTitle" class="text-sm font-extrabold text-white leading-tight">NCP - WAITING REWORK DD</h2>
@@ -153,7 +153,7 @@
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="rounded-xl shadow-sm border border-slate-700 w-11 h-11 flex items-center justify-center overflow-hidden shrink-0 bg-black">
-                        <img id="factoryLogoImg" src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover">
+                        <img id="factoryLogoImg" src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/88x88/0f172a/e2e8f0?text=NCP'">
                     </div>
                     <div>
                         <h1 id="headerAppTitle" class="font-bold text-base sm:text-lg leading-tight">NCP - WAITING REWORK DD</h1>
@@ -430,6 +430,7 @@
                         </tr>
                     </thead>
                     <tbody id="wipTableBody"></tbody>
+                    <tfoot id="wipTableFoot"></tfoot>
                 </table>
 
                 <div class="space-y-2 pt-1">
@@ -448,6 +449,7 @@
                             </tr>
                         </thead>
                         <tbody id="wipShipmentBody"></tbody>
+                        <tfoot id="wipShipmentFoot"></tfoot>
                     </table>
                 </div>
             </div>
@@ -570,8 +572,9 @@
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
                     <select id="newPartCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
                         <option value="TITANIUM">TITANIUM</option>
+                        <option value="WAITING REWORK NCP-1ST(500)">WAITING REWORK NCP-1ST(500)</option>
                         <option value="DAIDO">DAIDO</option>
-                        <option value="WAITING REWORK NCP-2ND">WAITING REWORK NCP-2ND</option>
+                        <option value="WAITING REWORK NCP-2ND(600)">WAITING REWORK NCP-2ND(600)</option>
                         <option value="BALANCE QTY">BALANCE QTY</option>
                         <option value="ALUMINIUM SPACER">ALUMINIUM SPACER</option>
                     </select>
@@ -721,8 +724,9 @@
 
         const CATEGORY_ORDER = [
             "TITANIUM",
+            "WAITING REWORK NCP-1ST(500)",
             "DAIDO",
-            "WAITING REWORK NCP-2ND",
+            "WAITING REWORK NCP-2ND(600)",
             "BALANCE QTY",
             "ALUMINIUM SPACER"
         ];
@@ -738,16 +742,17 @@
             { id: 8, category: "TITANIUM", partNumber: "M041-016", lot: 13, location: "DD", lotSize: 1300, remark: "" },
             { id: 9, category: "TITANIUM", partNumber: "89500", lot: 2, location: "DD", lotSize: 1300, remark: "" },
             { id: 10, category: "TITANIUM", partNumber: "M041-021", lot: 1, location: "DD", lotSize: 1300, remark: "" },
+            { id: 35, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" },
             { id: 11, category: "DAIDO", partNumber: "76599-Daido", lot: 33, location: "DD", lotSize: 800, remark: "" },
             { id: 12, category: "DAIDO", partNumber: "OF42957-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
             { id: 13, category: "DAIDO", partNumber: "0F45591-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
-            { id: 14, category: "WAITING REWORK NCP-2ND", partNumber: "1600-Ti", lot: 30, location: "DD", lotSize: 1300, remark: "" },
-            { id: 15, category: "WAITING REWORK NCP-2ND", partNumber: "1602-Ti", lot: 14, location: "DD", lotSize: 1300, remark: "" },
-            { id: 16, category: "WAITING REWORK NCP-2ND", partNumber: "FD010-Ti", lot: 4, location: "DD", lotSize: 1300, remark: "" },
-            { id: 17, category: "WAITING REWORK NCP-2ND", partNumber: "9300-Ti", lot: 3, location: "DD", lotSize: 1300, remark: "" },
-            { id: 18, category: "WAITING REWORK NCP-2ND", partNumber: "M041-016", lot: 6, location: "DD", lotSize: 1300, remark: "" },
-            { id: 19, category: "WAITING REWORK NCP-2ND", partNumber: "89500", lot: 24, location: "DD", lotSize: 1300, remark: "" },
-            { id: 20, category: "WAITING REWORK NCP-2ND", partNumber: "1601-Ti", lot: 3, location: "DD", lotSize: 1300, remark: "" },
+            { id: 14, category: "WAITING REWORK NCP-2ND(600)", partNumber: "1600-Ti", lot: 30, location: "DD", lotSize: 600, remark: "" },
+            { id: 15, category: "WAITING REWORK NCP-2ND(600)", partNumber: "1602-Ti", lot: 14, location: "DD", lotSize: 600, remark: "" },
+            { id: 16, category: "WAITING REWORK NCP-2ND(600)", partNumber: "FD010-Ti", lot: 4, location: "DD", lotSize: 600, remark: "" },
+            { id: 17, category: "WAITING REWORK NCP-2ND(600)", partNumber: "9300-Ti", lot: 3, location: "DD", lotSize: 600, remark: "" },
+            { id: 18, category: "WAITING REWORK NCP-2ND(600)", partNumber: "M041-016", lot: 6, location: "DD", lotSize: 600, remark: "" },
+            { id: 19, category: "WAITING REWORK NCP-2ND(600)", partNumber: "89500", lot: 24, location: "DD", lotSize: 600, remark: "" },
+            { id: 20, category: "WAITING REWORK NCP-2ND(600)", partNumber: "1601-Ti", lot: 3, location: "DD", lotSize: 600, remark: "" },
             { id: 21, category: "BALANCE QTY", partNumber: "", lot: 0, location: "", lotSize: 1300, remark: "" },
             { id: 22, category: "BALANCE QTY", partNumber: "", lot: 0, location: "", lotSize: 1300, remark: "" },
             { id: 23, category: "ALUMINIUM SPACER", partNumber: "A3010", lot: 0, location: "", lotSize: 1300, remark: "" },
@@ -1239,13 +1244,13 @@
                 if (!q || (item.partNumber || '').toLowerCase().includes(q) || (item.remark || '').toLowerCase().includes(q)) grouped[item.category].push(item);
             });
             let html = '';
-            CATEGORY_ORDER.forEach(cat => {
-                const items = grouped[cat] || []; if (!items.length) return;
+            const renderCategoryBlock = (cat, displayTitle = cat) => {
+                const items = grouped[cat] || []; if (!items.length) return '';
                 const catLots = items.reduce((s, i) => s + (parseInt(i.lot, 10) || 0), 0);
-                html += `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${cat}</h2><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
+                let block = `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${displayTitle}</h2><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
                 items.forEach(item => {
                     const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
-                    html += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
+                    block += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
                         <div class="flex items-start justify-between gap-2">
                             <div><div class="font-extrabold text-base text-white">${item.partNumber || '(Empty Row)'}</div>
                             <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
@@ -1268,7 +1273,16 @@
                         </div>
                     </div>`;
                 });
-                html += `</div></div>`;
+                block += `</div></div>`;
+                return block;
+            };
+            CATEGORY_ORDER.forEach(cat => {
+                if (cat === "WAITING REWORK NCP-1ST(500)") return;
+                if (cat === "TITANIUM") {
+                    html += renderCategoryBlock("TITANIUM", "WAITING REWORK NCP-1ST(500)");
+                    return;
+                }
+                html += renderCategoryBlock(cat);
             });
             container.innerHTML = html || `<div class="text-center text-slate-400 py-8 text-sm">No matching parts found.</div>`;
             updateSummaries(); lucide.createIcons();
@@ -1316,13 +1330,22 @@
         function renderPrintTable() {
             const tbody = document.getElementById('printTableBody'); if (!tbody) return;
             let html = '';
-            CATEGORY_ORDER.forEach(cat => {
-                const items = inventory.filter(i => i.category === cat); if (!items.length) return;
-                html += `<tr class="bg-slate-200 font-extrabold"><td colspan="7" class="px-2 py-1 text-left">${cat}</td></tr>`;
+            const renderPrintCategory = (cat, displayTitle = cat) => {
+                const items = inventory.filter(i => i.category === cat); if (!items.length) return '';
+                let rows = `<tr class="bg-slate-200 font-extrabold"><td colspan="7" class="px-2 py-1 text-left">${displayTitle}</td></tr>`;
                 items.forEach(item => {
                     const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
-                    html += `<tr><td class="text-center font-bold">${cat.slice(0,2)}</td><td class="part-num-cell px-1.5 font-semibold">${item.partNumber || ''}</td><td class="text-center font-bold">${formatNumber(item.lot)}</td><td class="text-center">${item.location || ''}</td><td class="text-center">${formatNumber(item.lotSize)}</td><td class="text-right pr-2 font-bold">${formatNumber(qty)}</td><td class="px-1.5">${item.remark || ''}</td></tr>`;
+                    rows += `<tr><td class="text-center font-bold">${cat.slice(0,2)}</td><td class="part-num-cell px-1.5 font-semibold">${item.partNumber || ''}</td><td class="text-center font-bold">${formatNumber(item.lot)}</td><td class="text-center">${item.location || ''}</td><td class="text-center">${formatNumber(item.lotSize)}</td><td class="text-right pr-2 font-bold">${formatNumber(qty)}</td><td class="px-1.5">${item.remark || ''}</td></tr>`;
                 });
+                return rows;
+            };
+            CATEGORY_ORDER.forEach(cat => {
+                if (cat === "WAITING REWORK NCP-1ST(500)") return;
+                if (cat === "TITANIUM") {
+                    html += renderPrintCategory("TITANIUM", "WAITING REWORK NCP-1ST(500)");
+                    return;
+                }
+                html += renderPrintCategory(cat);
             });
             tbody.innerHTML = html; updateSummaries();
         }
@@ -1359,17 +1382,56 @@
         function renderWipSheet() {
             document.getElementById('wipDate').value = wipState.date || getTodayFormatted();
             let html = '';
+            const totals = { awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, effFg: 0, balanceStock: 0, onHand: 0, awRework: 0, ddWip: 0 };
+
             ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
                 html += `<tr class="bg-slate-200 text-slate-900 font-extrabold"><td colspan="10" class="px-2 py-1 text-left">${groupName}</td><td class="p-0.5 text-center no-print"><button type="button" onclick="addWipRow('${escapeAttr(groupName)}')" class="lift-btn px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[9px] font-bold">+ P/N</button></td></tr>`;
                 wipState.rows.filter(r => r.group === groupName).forEach(row => {
                     const idx = wipState.rows.findIndex(r => r.sn === row.sn);
                     const shipped = getShippedQtyForPn(row.pn);
-                    const effFg = Math.max(0, (parseInt(row.fgStore, 10) || 0) - shipped);
-                    html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td class="p-0.5"><input type="text" value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awVmi)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awPacking)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgWaiting)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5 bg-emerald-50/70"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgStore)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold text-emerald-900 tabular-nums">${shipped>0?`<div class="no-print text-[8px] text-rose-600 font-bold text-right">-${formatNumber(shipped)} → ${formatNumber(effFg)}</div>`:''}</td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.balanceStock)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.onHand)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awRework)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="text-right font-extrabold px-1.5 bg-slate-100 tabular-nums">${formatNumber(computeDdWip(row))}</td><td class="text-center no-print"><button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1">✕</button></td></tr>`;
+                    const fgStoreRaw = parseInt(row.fgStore, 10) || 0;
+                    const effFg = Math.max(0, fgStoreRaw - shipped);
+                    const rowWip = computeDdWip(row);
+
+                    totals.awVmi += (parseInt(row.awVmi, 10) || 0);
+                    totals.awPacking += (parseInt(row.awPacking, 10) || 0);
+                    totals.fgWaiting += (parseInt(row.fgWaiting, 10) || 0);
+                    totals.fgStore += fgStoreRaw;
+                    totals.effFg += effFg;
+                    totals.balanceStock += (parseInt(row.balanceStock, 10) || 0);
+                    totals.onHand += (parseInt(row.onHand, 10) || 0);
+                    totals.awRework += (parseInt(row.awRework, 10) || 0);
+                    totals.ddWip += rowWip;
+
+                    html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td class="p-0.5"><input type="text" value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awVmi)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awPacking)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgWaiting)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5 bg-emerald-50/70"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgStore)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold text-emerald-900 tabular-nums">${shipped>0?`<div class="no-print text-[8px] text-rose-600 font-bold text-right">-${formatNumber(shipped)} → ${formatNumber(effFg)}</div>`:''}</td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.balanceStock)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.onHand)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awRework)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="text-right font-extrabold px-1.5 bg-slate-100 tabular-nums">${formatNumber(rowWip)}</td><td class="text-center no-print"><button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1">✕</button></td></tr>`;
                 });
             });
             document.getElementById('wipTableBody').innerHTML = html;
-            document.getElementById('wipShipmentBody').innerHTML = (wipState.shipments || []).map((s, idx) => `<tr class="bg-white text-slate-900"><td class="p-0.5"><input type="text" value="${escapeAttr(s.date)}" onchange="updateShipmentRow(${idx},'date',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.pn)}" onchange="updateShipmentRow(${idx},'pn',this.value)" class="wip-input w-full font-bold uppercase"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.location)}" onchange="updateShipmentRow(${idx},'location',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(s.qty)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${s.qty})" onchange="updateShipmentRow(${idx},'qty',this.value)" class="wip-input w-full text-right font-extrabold tabular-nums"></td><td class="text-center no-print"><button type="button" onclick="deleteShipmentRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1.5">✕</button></td></tr>`).join('');
+
+            const tfoot = document.getElementById('wipTableFoot');
+            if (tfoot) {
+                tfoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold">
+                    <td colspan="2" class="px-2 py-1 text-right uppercase">Total</td>
+                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awVmi)}</td>
+                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awPacking)}</td>
+                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.fgWaiting)}</td>
+                    <td class="text-right px-1.5 tabular-nums bg-emerald-100/80">${formatNumber(totals.effFg)}</td>
+                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.balanceStock)}</td>
+                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.onHand)}</td>
+                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awRework)}</td>
+                    <td class="text-right px-1.5 tabular-nums bg-slate-300">${formatNumber(totals.ddWip)}</td>
+                    <td class="no-print"></td>
+                </tr>`;
+            }
+
+            const shipments = wipState.shipments || [];
+            const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
+            document.getElementById('wipShipmentBody').innerHTML = shipments.map((s, idx) => `<tr class="bg-white text-slate-900"><td class="p-0.5"><input type="text" value="${escapeAttr(s.date)}" onchange="updateShipmentRow(${idx},'date',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.pn)}" onchange="updateShipmentRow(${idx},'pn',this.value)" class="wip-input w-full font-bold uppercase"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.location)}" onchange="updateShipmentRow(${idx},'location',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(s.qty)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${s.qty})" onchange="updateShipmentRow(${idx},'qty',this.value)" class="wip-input w-full text-right font-extrabold tabular-nums"></td><td class="text-center no-print"><button type="button" onclick="deleteShipmentRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1.5">✕</button></td></tr>`).join('');
+
+            const shipFoot = document.getElementById('wipShipmentFoot');
+            if (shipFoot) {
+                shipFoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="3" class="px-2 py-1 text-right uppercase">Total Shipped</td><td class="text-right px-1.5 tabular-nums">${formatNumber(shipTotal)}</td><td class="no-print"></td></tr>`;
+            }
         }
         function syncWipDateToToday() { wipState.date = getTodayFormatted(); renderWipSheet(); addAuditLog('DD WIP', `Synced WIP date to ${wipState.date}`); showToast(`DD WIP Date: ${wipState.date}`); }
         function updateWipDate(v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); wipState.date = v; addAuditLog('DD WIP', `Updated WIP date to ${v}`); }
@@ -1500,6 +1562,12 @@
                         };
                     }
                     if (Array.isArray(data.inventory) && data.inventory.length > 0) inventory = data.inventory;
+                    if (Array.isArray(data.inventory) && data.inventory.length > 0) {
+                        inventory = data.inventory.map(item => item.category === "WAITING REWORK NCP-2ND" ? { ...item, category: "WAITING REWORK NCP-2ND(600)" } : item);
+                        if (!inventory.some(item => item.category === "WAITING REWORK NCP-1ST(500)")) {
+                            inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" });
+                        }
+                    }
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
                     if (data.vmiState && typeof data.vmiState === 'object') {
                         const todayVmi = getTodayVmiFormatted();
@@ -1507,7 +1575,13 @@
                     }
                     if (data.wipState && typeof data.wipState === 'object') {
                         const todayStr = getTodayFormatted(), updatedDayStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('en-GB') : null;
-                        wipState = { ...wipState, ...data.wipState, date: (updatedDayStr && updatedDayStr !== todayStr) ? todayStr : (data.wipState.date || todayStr) };
+                        wipState = {
+                            ...wipState,
+                            ...data.wipState,
+                            rows: Array.isArray(data.wipState.rows) ? data.wipState.rows : wipState.rows,
+                            shipments: Array.isArray(data.wipState.shipments) ? data.wipState.shipments : wipState.shipments,
+                            date: (updatedDayStr && updatedDayStr !== todayStr) ? todayStr : (data.wipState.date || todayStr)
+                        };
                     }
                     renderAppTitle(); renderUserDropdown(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
                     updateSyncBadge("Live Synced");
