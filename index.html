@@ -178,82 +178,78 @@
                 <div class="col-span-2 sm:col-span-1 bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <p id="lblReportDate" class="text-xs font-semibold text-blue-300/80 uppercase">Report Date</p>
-                        <i data-lucide="calendar" class="w-4 h-4 text-blue-400"></i>
+                        <button type="button" onclick="openDatePicker()" class="text-blue-400 hover:text-blue-300 active:scale-95 transition p-1 -m-1 rounded-lg" title="Pick Date">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                        </button>
                     </div>
-                    <input type="text" id="reportDateInput" value="24/12/2026" onchange="updateDate(this.value)" class="text-lg font-bold text-white mt-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="relative mt-1">
+                        <input type="text" id="reportDateInput" value="24/12/2026" onchange="updateDate(this.value)" class="w-full text-lg font-bold text-white bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="date" id="reportDatePicker" onchange="handleDatePickerChange(this.value)" class="sr-only" aria-label="Select Report Date">
+                    </div>
                 </div>
             </div>
 
-            <!-- Search & Add Row Bar -->
-            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <!-- Search & Add Part Controls -->
+            <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
-                    <i data-lucide="search" class="w-4 h-4 text-blue-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="searchInput" inputmode="numeric" pattern="[0-9]*" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="searchInput" inputmode="numeric" pattern="[0-9]*" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-3 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-                <button onclick="openAddRowModal()" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-md shadow-blue-950/50 transition-colors">
+                <button type="button" onclick="openAddRowModal()" class="flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span id="lblAddPartBtn">Add New Part / Row</span>
                 </button>
             </div>
 
-            <!-- Categories List (Cards) -->
-            <div id="mobileCardsContainer" class="space-y-6">
-                <!-- Populated dynamically via JS -->
-            </div>
+            <!-- Mobile Cards List -->
+            <div id="mobileCardsContainer" class="space-y-6"></div>
         </section>
 
         <!-- TAB 2: A4 REPORT & PRINT VIEW -->
         <section id="view-report" class="hidden space-y-4">
-            <!-- Print Toolbar (Hidden on Print) -->
-            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+            <div class="flex items-center justify-between bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
                 <div>
-                    <h2 class="font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="file-text" class="w-5 h-5 text-blue-600"></i>
-                        A4 Print Preview
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Formatted to fit cleanly on a single A4 portrait sheet. (Aluminium Spacer moved to bottom)</p>
+                    <h2 class="text-sm sm:text-base font-bold text-white">A4 Report Preview</h2>
+                    <p class="text-xs text-slate-400">Ready to print on a single A4 portrait sheet</p>
                 </div>
-                <button onclick="window.print()" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md transition-colors">
+                <button type="button" onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
                     <i data-lucide="printer" class="w-4 h-4"></i>
-                    Print A4 Report
+                    Print A4
                 </button>
             </div>
 
-            <!-- Printable Sheet -->
-            <div class="print-container bg-white shadow-lg border border-slate-300 mx-auto max-w-[210mm] p-4 sm:p-6">
-                <!-- Report Header -->
-                <div class="bg-slate-900 text-white text-center py-1.5 font-bold text-sm tracking-wider">
-                    DATE <span id="printDateDisplay">24/12/2026</span>
-                </div>
-                <div class="grid grid-cols-12 border-x border-b border-black bg-slate-100 font-bold text-xs text-center py-1">
-                    <div class="col-span-6 text-right pr-4">NCP</div>
-                    <div class="col-span-6 text-left pl-4">WAITING REWORK DD</div>
+            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-4 sm:p-6 overflow-x-auto">
+                <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-2">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">NCP - WAITING REWORK DD</h2>
+                        <p class="text-xs font-semibold text-slate-600">AQ & DD Inventory Tracking Report</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold uppercase text-slate-500">Date</p>
+                        <p id="printDateDisplay" class="text-sm font-extrabold">24/12/2026</p>
+                    </div>
                 </div>
 
-                <!-- Main Report Table -->
                 <table class="report-table text-xs">
                     <thead>
-                        <tr class="bg-slate-600 text-white text-center font-bold">
-                            <th class="w-6 bg-slate-200 text-black border-black"></th>
-                            <th class="w-36 py-2">PART<br>NUMBER</th>
-                            <th class="w-20">TOTAL LOT</th>
-                            <th class="w-16">Location</th>
-                            <th class="w-20">LOT SIZE</th>
-                            <th class="w-28">TOTAL QTY BY PCS</th>
-                            <th class="w-32">REMARK</th>
+                        <tr class="bg-slate-800 text-white">
+                            <th class="w-6 p-1">CAT</th>
+                            <th class="p-1.5 text-left">PART NUMBER</th>
+                            <th class="p-1.5 w-14">LOT</th>
+                            <th class="p-1.5 w-14">LOC</th>
+                            <th class="p-1.5 w-16">LOT SIZE</th>
+                            <th class="p-1.5 w-20 text-right">QTY (PCS)</th>
+                            <th class="p-1.5">REMARK</th>
                         </tr>
                     </thead>
-                    <tbody id="printTableBody">
-                        <!-- Populated dynamically via JS -->
-                    </tbody>
+                    <tbody id="printTableBody"></tbody>
                     <tfoot>
-                        <tr class="bg-slate-200 font-extrabold text-black text-center border-t-2 border-black">
-                            <td colspan="2" class="py-2 text-left pl-2">TOTAL LOT</td>
-                            <td id="printGrandLot" class="py-2 text-sm">0</td>
-                            <td class="py-2">0</td>
-                            <td class="py-2">TOTAL QTY</td>
-                            <td id="printGrandQty" class="py-2 text-sm">0</td>
-                            <td class="py-2"></td>
+                        <tr class="bg-slate-200 font-extrabold text-black">
+                            <td colspan="2" class="p-1.5 text-right uppercase">Grand Total</td>
+                            <td id="printTotalLot" class="p-1.5 text-center">0</td>
+                            <td colspan="2"></td>
+                            <td id="printTotalQty" class="p-1.5 text-right pr-2">0</td>
+                            <td></td>
                         </tr>
                     </tfoot>
                 </table>
@@ -262,92 +258,71 @@
 
         <!-- TAB 3: AUDIT LOG (HISTORY) -->
         <section id="view-logs" class="hidden space-y-4 no-print">
-            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2">
-                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
-                        <span id="lblLogsTitle">Admin Audit Log</span>
-                    </h2>
-                    <p id="lblLogsDesc" class="text-xs text-slate-500 mt-0.5">Tracks who updated which Part Number, with exact date and time.</p>
+            <div class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h2 id="lblLogsTitle" class="font-bold text-base text-slate-900">Admin Audit Log</h2>
+                        <p id="lblLogsDesc" class="text-xs text-slate-500 mt-0.5">Tracks who updated which Part Number, with exact date and time.</p>
+                    </div>
+                    <button type="button" onclick="clearLogsConfirm()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition self-start sm:self-auto">
+                        Clear Logs
+                    </button>
                 </div>
-                <button onclick="clearLogsConfirm()" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg border border-red-200 transition-colors self-start sm:self-auto">
-                    Clear History
-                </button>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-bold">
-                                <th class="px-4 py-3">Date & Time</th>
-                                <th class="px-4 py-3">User (Role)</th>
-                                <th class="px-4 py-3">Part Number</th>
-                                <th class="px-4 py-3">Action / Change</th>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                            <tr>
+                                <th class="px-4 py-2.5">Timestamp</th>
+                                <th class="px-4 py-2.5">User</th>
+                                <th class="px-4 py-2.5">Part Number</th>
+                                <th class="px-4 py-2.5">Change</th>
                             </tr>
                         </thead>
-                        <tbody id="auditLogTableBody" class="divide-y divide-slate-100">
-                            <!-- Populated dynamically via JS -->
-                        </tbody>
+                        <tbody id="auditLogTableBody" class="divide-y divide-slate-100"></tbody>
                     </table>
                 </div>
-                <div id="noLogsMessage" class="hidden p-8 text-center text-slate-400 text-sm">
-                    <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
-                    No changes recorded yet. Start updating lots to see history here.
-                </div>
+                <p id="noLogsMessage" class="hidden text-center text-xs text-slate-400 py-4">No audit logs recorded yet.</p>
             </div>
         </section>
 
-        <!-- TAB 4: MANAGE USERS (ADMIN) -->
-        <section id="view-users" class="hidden space-y-5 no-print">
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2 mb-1">
-                    <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i>
-                    <span id="lblUsersTitle">Add New Operator / Leader</span>
-                </h2>
-                <p id="lblUsersDesc" class="text-xs text-slate-500 mb-4">Admin can add new AQ Operators or DD Leaders here.</p>
-                
-                <form onsubmit="handleAddUser(event)" class="flex flex-col sm:flex-row gap-3">
-                    <input type="text" id="newUserName" required placeholder="Enter Name (e.g. Kyaw Kyaw)" class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <select id="newUserRole" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <!-- TAB 4: MANAGE USERS -->
+        <section id="view-users" class="hidden space-y-4 no-print">
+            <div class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
+                <div>
+                    <h2 id="lblUsersTitle" class="font-bold text-base text-slate-900 flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i>
+                        Add New Operator / Leader
+                    </h2>
+                    <p id="lblUsersDesc" class="text-xs text-slate-500 mt-1">Admin can add new AQ Operators or DD Leaders here.</p>
+                </div>
+                <form onsubmit="handleAddUser(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="newUserName" required placeholder="Enter Name (e.g. Kyaw Kyaw)" class="px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="newUserRole" class="px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="DD">DD Leader</option>
                         <option value="AQ">AQ Operator</option>
-                        <option value="ADMIN">Admin</option>
                     </select>
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow-sm transition-colors whitespace-nowrap">
-                        + Add User
-                    </button>
+                    <button type="submit" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">+ Add User</button>
                 </form>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- DD Leaders List -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                        DD Leaders
-                    </h3>
-                    <div id="ddUsersList" class="space-y-2"></div>
-                </div>
-                <!-- AQ Operators List -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                        AQ Operators
-                    </h3>
-                    <div id="aqUsersList" class="space-y-2"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-extrabold uppercase text-amber-700 tracking-wider">DD Leaders</h3>
+                        <div id="ddUsersList" class="space-y-2"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-extrabold uppercase text-emerald-700 tracking-wider">AQ Operators</h3>
+                        <div id="aqUsersList" class="space-y-2"></div>
+                    </div>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- Add New Part Modal -->
-    <div id="addRowModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
+    <!-- Add New Part / Row Modal -->
+    <div id="addRowModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-bold text-lg text-slate-900">Add New Part Number</h3>
-                <button onclick="closeAddRowModal()" class="text-slate-400 hover:text-slate-600">
+                <h3 class="font-bold text-base text-slate-900">Add New Part / Row</h3>
+                <button type="button" onclick="closeAddRowModal()" class="text-slate-400 hover:text-slate-600 p-1">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -364,19 +339,16 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Part Number</label>
-                    <input type="text" id="newPartNumber" required placeholder="e.g. 1605-Ti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                    <input type="text" id="newPartNumber" required placeholder="e.g. 1601-Ti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Initial Lot</label>
-                        <input type="number" id="newPartLot" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Initial Lots</label>
+                        <input type="number" id="newPartLot" inputmode="numeric" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Lot Size</label>
-                        <select id="newPartLotSize" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
-                            <option value="1300">1,300</option>
-                            <option value="800">800</option>
-                        </select>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Lot Size (PCS)</label>
+                        <input type="number" id="newPartLotSize" inputmode="numeric" value="1300" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -667,6 +639,28 @@
             return users.find(u => u.id === activeUserId) || users[0];
         }
 
+        function renderUserDropdown() {
+            const select = document.getElementById('activeUserSelect');
+            const badge = document.getElementById('activeRoleBadge');
+            if (!select) return;
+
+            select.innerHTML = users.map(u => `
+                <option value="${u.id}" ${u.id === activeUserId ? 'selected' : ''} class="text-slate-900">${u.name}</option>
+            `).join('');
+
+            const active = getActiveUser();
+            if (badge && active) {
+                badge.textContent = active.role;
+                if (active.role === 'DD') {
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase';
+                } else if (active.role === 'AQ') {
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase';
+                } else {
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase';
+                }
+            }
+        }
+
         function getFormattedTimestamp() {
             const now = new Date();
             const d = String(now.getDate()).padStart(2, '0');
@@ -720,22 +714,16 @@
             return { totalLot, totalQty };
         }
 
-        // ==========================================
-        // 3. UI RENDERING
-        // ==========================================
-        function renderUserDropdown() {
-            const select = document.getElementById('activeUserSelect');
-            select.innerHTML = users.map(u => 
-                `<option value="${u.id}" class="text-slate-900" ${u.id === activeUserId ? 'selected' : ''}>${u.name}</option>`
-            ).join('');
-
-            const active = getActiveUser();
-            const badge = document.getElementById('activeRoleBadge');
-            badge.textContent = active.role;
-            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md uppercase border ';
-            if (active.role === 'ADMIN') badge.className += 'bg-blue-500/20 text-blue-300 border-blue-500/30';
-            else if (active.role === 'DD') badge.className += 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-            else badge.className += 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+        function updateSummaries() {
+            const { totalLot, totalQty } = calculateTotals();
+            const sumLotEl = document.getElementById('summaryTotalLot');
+            const sumQtyEl = document.getElementById('summaryTotalQty');
+            const printLotEl = document.getElementById('printTotalLot');
+            const printQtyEl = document.getElementById('printTotalQty');
+            if (sumLotEl) sumLotEl.textContent = formatNumber(totalLot);
+            if (sumQtyEl) sumQtyEl.textContent = formatNumber(totalQty);
+            if (printLotEl) printLotEl.textContent = formatNumber(totalLot);
+            if (printQtyEl) printQtyEl.textContent = formatNumber(totalQty);
         }
 
         function handleUserChange() {
@@ -751,12 +739,37 @@
             addAuditLog('DATE', `Report date updated to ${val}`);
         }
 
-        function updateSummaries() {
-            const { totalLot, totalQty } = calculateTotals();
-            document.getElementById('summaryTotalLot').textContent = formatNumber(totalLot);
-            document.getElementById('summaryTotalQty').textContent = formatNumber(totalQty);
-            document.getElementById('printGrandLot').textContent = formatNumber(totalLot);
-            document.getElementById('printGrandQty').textContent = formatNumber(totalQty);
+        function getTodayFormatted() {
+            const now = new Date();
+            const d = String(now.getDate()).padStart(2, '0');
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const y = now.getFullYear();
+            return `${d}/${m}/${y}`;
+        }
+
+        function openDatePicker() {
+            const picker = document.getElementById('reportDatePicker');
+            if (!picker) return;
+            // Sync picker value from current DD/MM/YYYY reportDate if possible
+            const parts = (reportDate || '').split('/');
+            if (parts.length === 3) {
+                picker.value = `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+            }
+            if (typeof picker.showPicker === 'function') {
+                picker.showPicker();
+            } else {
+                picker.focus();
+                picker.click();
+            }
+        }
+
+        function handleDatePickerChange(isoVal) {
+            if (!isoVal) return;
+            const [y, m, d] = isoVal.split('-');
+            const formatted = `${d}/${m}/${y}`;
+            const dateInput = document.getElementById('reportDateInput');
+            if (dateInput) dateInput.value = formatted;
+            updateDate(formatted);
         }
 
         function renderMobileCards() {
@@ -1169,6 +1182,12 @@
 
         // Init on Load
         window.onload = function() {
+            reportDate = getTodayFormatted();
+            const dateInput = document.getElementById('reportDateInput');
+            if (dateInput) dateInput.value = reportDate;
+            const printDate = document.getElementById('printDateDisplay');
+            if (printDate) printDate.textContent = reportDate;
+
             setLanguage(currentLang);
             renderUserDropdown();
             renderMobileCards();
