@@ -125,16 +125,58 @@
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col print-mode-ncp">
 
+    <!-- APP LOCK (MAIN LOGIN PIN) OVERLAY -->
+    <div id="appLockOverlay" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs w-full p-6 text-center space-y-5">
+            <div class="mx-auto w-16 h-16 rounded-2xl overflow-hidden border border-slate-700 shadow-lg bg-black">
+                <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <h2 id="lockScreenTitle" class="text-lg font-extrabold text-white">NCP - WAITING REWORK DD</h2>
+                <p class="text-xs text-slate-400 mt-1">Enter Main Login PIN to continue</p>
+            </div>
+            <form onsubmit="submitAppLockPin(event)" class="space-y-3">
+                <input type="password" id="appLockPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p id="appLockError" class="hidden text-xs font-semibold text-rose-400">Incorrect PIN. Please try again.</p>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg active:scale-95 transition">Unlock App</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ROLE / USER PIN VERIFICATION MODAL -->
+    <div id="rolePinModal" class="fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span id="rolePinModalBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 bg-blue-500/20 text-blue-300 border border-blue-500/30">ROLE</span>
+                    <h3 id="rolePinModalTitle" class="font-bold text-base text-white">Enter PIN</h3>
+                    <p id="rolePinModalSub" class="text-xs text-slate-400 mt-0.5">Verify to switch user</p>
+                </div>
+                <button type="button" onclick="cancelRolePinModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitRolePinModal(event)" class="space-y-3">
+                <input type="password" id="rolePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p id="rolePinError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN.</p>
+                <div class="flex gap-2">
+                    <button type="button" onclick="cancelRolePinModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Top App Header (Hidden on Print) -->
     <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 no-print">
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="rounded-xl shadow-sm border border-slate-700 w-11 h-11 flex items-center justify-center overflow-hidden shrink-0">
+                    <div class="rounded-xl shadow-sm border border-slate-700 w-11 h-11 flex items-center justify-center overflow-hidden shrink-0 bg-black">
                         <img id="factoryLogoImg" src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover">
                     </div>
                     <div>
-                        <h1 class="font-bold text-base sm:text-lg leading-tight">NCP - WAITING REWORK DD</h1>
+                        <h1 id="headerAppTitle" class="font-bold text-base sm:text-lg leading-tight">NCP - WAITING REWORK DD</h1>
                         <div class="flex items-center gap-2">
                             <p class="text-xs text-slate-400">AQ & DD Live Tracking System</p>
                             <span id="syncStatus" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
@@ -163,6 +205,9 @@
                     <span id="activeRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase">
                         ADMIN
                     </span>
+                    <button type="button" onclick="logoutApp()" class="ml-1 p-1 rounded-lg bg-slate-700/70 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock / Logout">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -229,7 +274,7 @@
             <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="searchInput" inputmode="numeric" pattern="[0-9]*" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-3 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="searchInput" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-3 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <button type="button" onclick="openAddRowModal()" class="flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
                     <i data-lucide="plus" class="w-4 h-4"></i>
@@ -266,9 +311,9 @@
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-4 sm:p-6 overflow-x-auto">
                 <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-2">
                     <div class="flex items-center gap-2.5">
-                    <img src="./logo.jpg" alt="Factory Logo" class="w-9 h-9 object-contain">
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">NCP - WAITING REWORK DD</h2>
+                        <img src="./logo.jpg" alt="Factory Logo" class="w-9 h-9 object-contain">
+                        <div>
+                            <h2 id="printReportTitle" class="text-lg sm:text-xl font-extrabold tracking-tight">NCP - WAITING REWORK DD</h2>
                             <p class="text-xs font-semibold text-slate-600">AQ & DD Inventory Tracking Report</p>
                         </div>
                     </div>
@@ -412,9 +457,9 @@
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto space-y-4">
                 <div class="flex items-center justify-between border-b-2 border-black pb-1.5">
                     <div class="flex items-center gap-2">
-                    <img src="./logo.jpg" alt="Factory Logo" class="w-7 h-7 object-contain">
-                    <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress & FG Store</div>
-                </div>
+                        <img src="./logo.jpg" alt="Factory Logo" class="w-7 h-7 object-contain">
+                        <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress & FG Store</div>
+                    </div>
                     <div class="text-xs font-extrabold">
                         DATE :
                         <input id="wipDate" type="text" onchange="updateWipDate(this.value)" class="wip-input font-extrabold w-28 text-right" placeholder="24/12/2026">
@@ -495,6 +540,57 @@
 
         <!-- TAB 4: MANAGE USERS -->
         <section id="view-users" class="hidden space-y-4 no-print">
+            <!-- App Name / Title Settings (Admin Only) -->
+            <div id="adminTitleSettingsCard" class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
+                <div>
+                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                        <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i>
+                        App Title Settings (Admin Only)
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">Change the main name shown on Header, Login Screen, and Print A4 Report.</p>
+                </div>
+                <form onsubmit="handleSaveAppTitle(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="appTitleInput" required placeholder="NCP - WAITING REWORK DD" class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shrink-0">Save Name</button>
+                </form>
+            </div>
+
+            <!-- PIN Security Settings (Admin Only) -->
+            <div id="adminPinSettingsCard" class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
+                <div>
+                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i>
+                        PIN Security Settings (Admin Only)
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">Only Admin can change the Main Login PIN and Role PINs. Changes sync live across all phones.</p>
+                </div>
+                <form onsubmit="handleSavePins(event)" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Main Login PIN</label>
+                        <input type="text" id="pinMainInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-extrabold text-center tracking-widest">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-blue-700 mb-1">Admin PIN</label>
+                        <input type="text" id="pinAdminInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-blue-200 bg-blue-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-amber-700 mb-1">DD Leader PIN</label>
+                        <input type="text" id="pinDdInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-amber-200 bg-amber-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-emerald-700 mb-1">AQ Operator PIN</label>
+                        <input type="text" id="pinAqInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-emerald-200 bg-emerald-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-purple-700 mb-1">Abg Min (WIP)</label>
+                        <input type="text" id="pinWipInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-purple-200 bg-purple-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
+                    </div>
+                    <div class="col-span-2 sm:col-span-5 flex justify-end">
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Save PIN Changes</button>
+                    </div>
+                </form>
+            </div>
+
             <div class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div>
                     <h2 id="lblUsersTitle" class="font-bold text-base text-slate-900 flex items-center gap-2">
@@ -761,6 +857,7 @@
         }
 
         let reportDate = "24/12/2026";
+        let appTitle = "NCP - WAITING REWORK DD";
         let pendingDeletePartId = null;
         let adjustContext = { id: null, mode: 'DD' };
 
@@ -830,6 +927,7 @@
 
         let users = [
             { id: 'u-admin', name: 'Admin', role: 'ADMIN' },
+            { id: 'u-wip-abgmin', name: 'Abg Min', role: 'WIP' },
             { id: 'u-dd-1', name: 'ချစ်ဦး', role: 'DD' },
             { id: 'u-dd-2', name: 'Aswad', role: 'DD' },
             { id: 'u-dd-3', name: 'Naim', role: 'DD' },
@@ -838,18 +936,180 @@
             { id: 'u-aq-2', name: 'YAYA', role: 'AQ' }
         ];
 
-        let activeUserId = 'u-admin';
+        let pinConfig = {
+            main: '1234',
+            ADMIN: '9999',
+            DD: '1111',
+            AQ: '2222',
+            WIP: '3333'
+        };
 
-        let auditLogs = [
-            {
-                id: 'log-init',
-                timestamp: '24/12/2026 08:00 AM',
-                userName: 'Admin',
-                userRole: 'ADMIN',
-                partNumber: 'SYSTEM',
-                change: 'Initial sheet loaded (M041-021 corrected)'
+        let activeUserId = 'u-admin';
+        let pendingUserSwitchId = null;
+
+        // ==========================================
+        // 2A. PERMISSIONS & PIN LOGIN HELPERS
+        // ==========================================
+        function getUserRole() {
+            return (getActiveUser() && getActiveUser().role) || 'DD';
+        }
+        function canEditAdmin() { return getUserRole() === 'ADMIN'; }
+        function canEditDdDeduct() { const r = getUserRole(); return r === 'ADMIN' || r === 'DD'; }
+        function canEditAqAdd() { const r = getUserRole(); return r === 'ADMIN' || r === 'AQ'; }
+        function canEditVmi() { return getUserRole() === 'ADMIN'; }
+        function canEditWip() { const r = getUserRole(); return r === 'ADMIN' || r === 'WIP'; }
+
+        function requirePermission(allowed, msg) {
+            if (!allowed) {
+                showToast(msg || 'View Only — No permission');
+                return false;
             }
-        ];
+            return true;
+        }
+
+        function checkAppLock() {
+            const overlay = document.getElementById('appLockOverlay');
+            if (!overlay) return;
+            if (localStorage.getItem('ncp_app_unlocked') === '1') {
+                overlay.classList.add('hidden');
+            } else {
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        function submitAppLockPin(e) {
+            e.preventDefault();
+            const input = document.getElementById('appLockPinInput');
+            const err = document.getElementById('appLockError');
+            if (input.value.trim() === String(pinConfig.main || '1234')) {
+                localStorage.setItem('ncp_app_unlocked', '1');
+                err.classList.add('hidden');
+                input.value = '';
+                document.getElementById('appLockOverlay').classList.add('hidden');
+                showToast('App Unlocked');
+            } else {
+                err.classList.remove('hidden');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function logoutApp() {
+            localStorage.removeItem('ncp_app_unlocked');
+            activeUserId = 'u-dd-1';
+            localStorage.setItem('ncp_active_user', activeUserId);
+            renderUserDropdown();
+            checkAppLock();
+            showToast('App Locked');
+        }
+
+        function handleUserChange() {
+            const targetId = document.getElementById('activeUserSelect').value;
+            const targetUser = users.find(u => u.id === targetId);
+            if (!targetUser) return;
+            document.getElementById('activeUserSelect').value = activeUserId;
+            pendingUserSwitchId = targetId;
+            document.getElementById('rolePinModalBadge').textContent = targetUser.role;
+            document.getElementById('rolePinModalTitle').textContent = targetUser.name;
+            document.getElementById('rolePinModalSub').textContent = `Enter ${targetUser.role} PIN`;
+            document.getElementById('rolePinError').classList.add('hidden');
+            const input = document.getElementById('rolePinInput');
+            input.value = '';
+            document.getElementById('rolePinModal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function cancelRolePinModal() {
+            pendingUserSwitchId = null;
+            document.getElementById('rolePinModal').classList.add('hidden');
+            renderUserDropdown();
+        }
+
+        function submitRolePinModal(e) {
+            e.preventDefault();
+            const targetUser = users.find(u => u.id === pendingUserSwitchId);
+            if (!targetUser) return cancelRolePinModal();
+            const input = document.getElementById('rolePinInput');
+            const err = document.getElementById('rolePinError');
+            const expectedPin = String(pinConfig[targetUser.role] || '');
+            if (input.value.trim() === expectedPin) {
+                activeUserId = targetUser.id;
+                localStorage.setItem('ncp_active_user', activeUserId);
+                document.getElementById('rolePinModal').classList.add('hidden');
+                pendingUserSwitchId = null;
+                renderUserDropdown();
+                renderUsersManagement();
+                showToast(`Switched to ${targetUser.name} (${targetUser.role})`);
+            } else {
+                err.classList.remove('hidden');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function renderAppTitle() {
+            const titleText = (appTitle || "NCP - WAITING REWORK DD").trim();
+            const headerEl = document.getElementById('headerAppTitle');
+            const lockEl = document.getElementById('lockScreenTitle');
+            const printEl = document.getElementById('printReportTitle');
+            const inputEl = document.getElementById('appTitleInput');
+            if (headerEl) headerEl.textContent = titleText;
+            if (lockEl) lockEl.textContent = titleText;
+            if (printEl) printEl.textContent = titleText;
+            if (inputEl && document.activeElement !== inputEl) inputEl.value = titleText;
+            document.title = titleText;
+        }
+
+        function handleSaveAppTitle(e) {
+            e.preventDefault();
+            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
+            const inputEl = document.getElementById('appTitleInput');
+            const newTitle = (inputEl?.value || '').trim();
+            if (!newTitle) return;
+            appTitle = newTitle;
+            renderAppTitle();
+            addAuditLog('TITLE', `App title changed to "${appTitle}"`);
+            showToast('App name updated & synced');
+        }
+
+        function renderPinSettings() {
+            const titleCard = document.getElementById('adminTitleSettingsCard');
+            const card = document.getElementById('adminPinSettingsCard');
+            if (titleCard) {
+                if (!canEditAdmin()) titleCard.classList.add('hidden');
+                else {
+                    titleCard.classList.remove('hidden');
+                    renderAppTitle();
+                }
+            }
+            if (!card) return;
+            if (!canEditAdmin()) {
+                card.classList.add('hidden');
+                return;
+            }
+            card.classList.remove('hidden');
+            document.getElementById('pinMainInput').value = pinConfig.main || '1234';
+            document.getElementById('pinAdminInput').value = pinConfig.ADMIN || '9999';
+            document.getElementById('pinDdInput').value = pinConfig.DD || '1111';
+            document.getElementById('pinAqInput').value = pinConfig.AQ || '2222';
+            document.getElementById('pinWipInput').value = pinConfig.WIP || '3333';
+        }
+
+        function handleSavePins(e) {
+            e.preventDefault();
+            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
+            pinConfig = {
+                main: document.getElementById('pinMainInput').value.trim() || '1234',
+                ADMIN: document.getElementById('pinAdminInput').value.trim() || '9999',
+                DD: document.getElementById('pinDdInput').value.trim() || '1111',
+                AQ: document.getElementById('pinAqInput').value.trim() || '2222',
+                WIP: document.getElementById('pinWipInput').value.trim() || '3333'
+            };
+            addAuditLog('SECURITY', 'Admin updated PIN codes');
+            showToast('PIN codes saved & synced');
+        }
+
+        let auditLogs = [];
 
         const CATEGORY_ORDER = [
             "TITANIUM",
@@ -919,6 +1179,8 @@
                     badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase';
                 } else if (active.role === 'AQ') {
                     badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase';
+                } else if (active.role === 'WIP') {
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30 uppercase';
                 } else {
                     badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase';
                 }
@@ -992,13 +1254,6 @@
             if (sumQtyEl) sumQtyEl.textContent = formatNumber(totalQty);
             if (printLotEl) printLotEl.textContent = formatNumber(totalLot);
             if (printQtyEl) printQtyEl.textContent = formatNumber(totalQty);
-        }
-
-        function handleUserChange() {
-            activeUserId = document.getElementById('activeUserSelect').value;
-            renderUserDropdown();
-            const u = getActiveUser();
-            showToast(`Switched to ${u.name} (${u.role})`);
         }
 
         function updateDate(val) {
@@ -1154,6 +1409,8 @@
         }
 
         function openAdjustModal(id, mode) {
+            if (mode === 'DD' && !requirePermission(canEditDdDeduct(), 'DD Deduct: DD/Admin only')) return;
+            if (mode === 'AQ' && !requirePermission(canEditAqAdd(), 'AQ Add: AQ/Admin only')) return;
             const item = inventory.find(i => i.id === id);
             if (!item) return;
             adjustContext = { id, mode };
@@ -1204,6 +1461,7 @@
         }
 
         function setLot(id, val) {
+            if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards();
             const item = inventory.find(i => i.id === id);
             if (!item) return;
             const prev = parseInt(item.lot, 10) || 0;
@@ -1214,6 +1472,7 @@
         }
 
         function updateField(id, field, val) {
+            if (!requirePermission(canEditAdmin(), 'Edit field: Admin only')) return renderMobileCards();
             const item = inventory.find(i => i.id === id);
             if (!item) return;
             item[field] = val;
@@ -1222,6 +1481,7 @@
         }
 
         function openAddRowModal() {
+            if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return;
             document.getElementById('addRowModal').classList.remove('hidden');
         }
 
@@ -1250,6 +1510,7 @@
         }
 
         function openDeletePartModal(id) {
+            if (!requirePermission(canEditAdmin(), 'Delete Part: Admin only')) return;
             const item = inventory.find(i => i.id === id);
             if (!item) return;
             pendingDeletePartId = id;
@@ -1394,17 +1655,20 @@
         }
 
         function updateVmiMeta(field, val) {
+            if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet();
             vmiState[field] = val;
             addAuditLog('DD VMI', `Updated ${field}: ${val}`);
         }
 
         function updateVmiRow(section, idx, field, val) {
+            if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet();
             if (!Array.isArray(vmiState[section]) || !vmiState[section][idx]) return;
             vmiState[section][idx][field] = val;
             addAuditLog('DD VMI', `Updated ${section}[${idx}] ${field}`);
         }
 
         function resetVmiSheetConfirm() {
+            if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return;
             vmiState.aluminiumRows.forEach(r => { r.partNo = ''; r.lot = ''; r.operator = ''; });
             vmiState.daidoRows.forEach(r => { r.partNo = ''; r.lot = ''; r.operator = ''; });
             vmiState.packingRows.forEach(r => { r.partNo = ''; r.lot = ''; r.operator = ''; });
@@ -1518,11 +1782,13 @@
         }
 
         function updateWipDate(val) {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet();
             wipState.date = val;
             addAuditLog('DD WIP', `Updated WIP date to ${val}`);
         }
 
         function updateWipRow(idx, field, val) {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet();
             if (!wipState.rows[idx]) return;
             wipState.rows[idx][field] = parseInt(val, 10) || 0;
             renderWipSheet();
@@ -1530,6 +1796,7 @@
         }
 
         function updateWipPn(idx, val) {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet();
             if (!wipState.rows[idx]) return;
             const oldPn = wipState.rows[idx].pn;
             const newPn = String(val || '').trim();
@@ -1540,6 +1807,7 @@
         }
 
         function addWipRow(groupName) {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
             const maxSn = wipState.rows.reduce((max, r) => Math.max(max, parseInt(r.sn, 10) || 0), 0);
             wipState.rows.push({
                 sn: maxSn + 1,
@@ -1559,6 +1827,7 @@
         }
 
         function deleteWipRow(idx) {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
             const row = wipState.rows[idx];
             if (!row) return;
             const label = row.pn || `S/N ${row.sn}`;
@@ -1570,6 +1839,7 @@
         }
 
         function addShipmentRow() {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
             const todayShort = getTodayVmiFormatted();
             wipState.shipments.push({
                 id: 'sh-' + Date.now(),
@@ -1583,6 +1853,7 @@
         }
 
         function updateShipmentRow(idx, field, val) {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet();
             if (!wipState.shipments[idx]) return;
             wipState.shipments[idx][field] = field === 'qty' ? (parseInt(val, 10) || 0) : val;
             renderWipSheet();
@@ -1590,6 +1861,7 @@
         }
 
         function deleteShipmentRow(idx) {
+            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
             const s = wipState.shipments[idx];
             if (!s) return;
             wipState.shipments.splice(idx, 1);
@@ -1622,12 +1894,14 @@
         }
 
         function clearLogsConfirm() {
+            if (!requirePermission(canEditAdmin(), 'Clear Logs: Admin only')) return;
             auditLogs = [];
             renderAuditLogs();
             showToast('Audit logs cleared');
         }
 
         function renderUsersManagement() {
+            renderPinSettings();
             const ddEl = document.getElementById('ddUsersList');
             const aqEl = document.getElementById('aqUsersList');
             if (!ddEl || !aqEl) return;
@@ -1645,6 +1919,7 @@
 
         function handleAddUser(e) {
             e.preventDefault();
+            if (!requirePermission(canEditAdmin(), 'Add User: Admin only')) return;
             const nameInput = document.getElementById('newUserName');
             const roleInput = document.getElementById('newUserRole');
             const name = nameInput.value.trim();
@@ -1659,6 +1934,7 @@
         }
 
         function removeUser(id) {
+            if (!requirePermission(canEditAdmin(), 'Remove User: Admin only')) return;
             if (id === 'u-admin') return;
             users = users.filter(u => u.id !== id);
             if (activeUserId === id) activeUserId = 'u-admin';
@@ -1711,7 +1987,11 @@
             vmiState.date = getTodayVmiFormatted();
             wipState.date = reportDate;
 
+            const savedUser = localStorage.getItem('ncp_active_user');
+            if (savedUser && users.some(u => u.id === savedUser)) activeUserId = savedUser;
+
             setLanguage(currentLang);
+            renderAppTitle();
             renderUserDropdown();
             renderMobileCards();
             renderPrintTable();
@@ -1719,6 +1999,7 @@
             renderWipSheet();
             renderAuditLogs();
             renderUsersManagement();
+            checkAppLock();
             lucide.createIcons();
             if (window.initFirebaseSync) window.initFirebaseSync();
         };
@@ -1762,8 +2043,10 @@
             try {
                 updateSyncBadge("Saving...");
                 await setDoc(stateDocRef, {
+                    appTitle: appTitle,
                     reportDate: reportDate,
                     users: users,
+                    pinConfig: pinConfig,
                     inventory: inventory,
                     auditLogs: auditLogs,
                     vmiState: vmiState,
@@ -1781,6 +2064,9 @@
             onSnapshot(stateDocRef, (snap) => {
                 if (snap.exists()) {
                     const data = snap.data();
+                    if (data.appTitle && typeof data.appTitle === 'string') {
+                        appTitle = data.appTitle;
+                    }
                     if (data.reportDate) {
                         reportDate = data.reportDate;
                         const dateInput = document.getElementById('reportDateInput');
@@ -1790,7 +2076,13 @@
                     }
                     if (Array.isArray(data.users) && data.users.length > 0) {
                         users = data.users.map(u => u.id === 'u-admin' ? { ...u, name: 'Admin' } : u);
+                        if (!users.some(u => u.id === 'u-wip-abgmin')) {
+                            users.splice(1, 0, { id: 'u-wip-abgmin', name: 'Abg Min', role: 'WIP' });
+                        }
                         if (!users.some(u => u.id === activeUserId)) activeUserId = users[0].id;
+                    }
+                    if (data.pinConfig && typeof data.pinConfig === 'object') {
+                        pinConfig = { ...pinConfig, ...data.pinConfig };
                     }
                     if (Array.isArray(data.inventory)) inventory = data.inventory;
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
@@ -1815,6 +2107,7 @@
                                 : (data.wipState.date || todayStr)
                         };
                     }
+                    renderAppTitle();
                     renderUserDropdown();
                     renderMobileCards();
                     renderPrintTable();
@@ -1844,8 +2137,8 @@
         };
 
         [
-            'updateDate', 'adjustLot', 'setLot', 'updateField',
-            'handleAddUser', 'removeUser', 'clearLogsConfirm', 'handleAddRow', 'deletePart',
+            'updateDate', 'adjustLot', 'setLot', 'updateField', 'handleSaveAppTitle',
+            'handleAddUser', 'removeUser', 'clearLogsConfirm', 'handleAddRow', 'deletePart', 'handleSavePins',
             'updateVmiMeta', 'updateVmiRow', 'resetVmiSheetConfirm', 'syncVmiDateToToday',
             'updateWipDate', 'updateWipRow', 'updateWipPn', 'addWipRow', 'deleteWipRow',
             'addShipmentRow', 'updateShipmentRow', 'deleteShipmentRow', 'syncWipDateToToday'
