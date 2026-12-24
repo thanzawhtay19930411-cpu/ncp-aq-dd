@@ -81,38 +81,26 @@
             </div>
             <form onsubmit="submitRoleGateLogin(event)" class="space-y-3">
                 <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Account / Role</label>
-                    <select id="roleGateUserSelect" class="w-full px-3 py-2.5 bg-slate-950 text-white text-sm font-bold border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">1. Select Role</label>
+                    <div id="roleGateRoleCards" class="grid grid-cols-2 gap-2"></div>
                 </div>
-                <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">PIN Code</label>
+                <div id="roleGateUserStep" class="hidden space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-[11px] font-bold uppercase text-slate-400">2. Select Account</label>
+                        <button type="button" onclick="backToRoleGateRoles()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">← Change Role</button>
+                    </div>
+                    <div id="roleGateUserCards" class="max-h-52 overflow-y-auto space-y-1.5 pr-0.5"></div>
+                    <select id="roleGateUserSelect" class="hidden"></select>
+                </div>
+                <div id="roleGatePinStep" class="hidden space-y-2 pt-1">
+                    <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
+                        <span id="roleGateSelectedSummary" class="text-xs font-extrabold text-white">-</span>
+                        <button type="button" onclick="backToRoleGateUsers()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">Change</button>
+                    </div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">3. PIN Code</label>
                     <input type="password" id="roleGatePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <p id="roleGateError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for selected account.</p>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg active:scale-95 transition">Login</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ROLE / USER PIN VERIFICATION MODAL -->
-    <div id="rolePinModal" class="fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
-            <div class="flex items-start justify-between gap-2">
-                <div>
-                    <span id="rolePinModalBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 bg-blue-500/20 text-blue-300 border border-blue-500/30">ROLE</span>
-                    <h3 id="rolePinModalTitle" class="font-bold text-base text-white">Enter PIN</h3>
-                    <p id="rolePinModalSub" class="text-xs text-slate-400 mt-0.5">Verify to switch user</p>
-                </div>
-                <button type="button" onclick="cancelRolePinModal()" class="text-slate-400 hover:text-white p-1">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form onsubmit="submitRolePinModal(event)" class="space-y-3">
-                <input type="password" id="rolePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <p id="rolePinError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN.</p>
-                <div class="flex gap-2">
-                    <button type="button" onclick="cancelRolePinModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold">Confirm</button>
+                    <p id="roleGateError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for selected account.</p>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg active:scale-95 transition">Login</button>
                 </div>
             </form>
         </div>
@@ -218,7 +206,8 @@
             <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="searchInput" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-3 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="searchInput" onfocus="openSearchDropdown()" oninput="renderMobileCards(); renderSearchDropdown();" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-3 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div id="searchDropdown" class="hidden absolute left-0 right-0 top-full mt-2 z-30 bg-slate-900/98 border border-slate-700 rounded-2xl shadow-2xl max-h-64 overflow-y-auto p-1.5 space-y-1"></div>
                 </div>
                 <button type="button" onclick="openAddRowModal()" class="flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
                     <i data-lucide="plus" class="w-4 h-4"></i>
@@ -687,7 +676,7 @@
         let pinConfig = { main: '1234', ADMIN: '9999', DD: '1111', AQ: '2222', WIP: '3333' };
         let activeUserId = null;
         let isRoleAuthenticated = false;
-        let pendingUserSwitchId = null;
+        let selectedGateRole = null;
 
         const CATEGORY_ORDER = [
             "TITANIUM",
@@ -803,8 +792,104 @@
 
         function renderRoleGateSelect() {
             const sel = document.getElementById('roleGateUserSelect');
-            if (!sel) return;
-            sel.innerHTML = users.map(u => `<option value="${u.id}" class="text-slate-900">${u.name} (${u.role})</option>`).join('');
+            const roleCards = document.getElementById('roleGateRoleCards');
+            const userStep = document.getElementById('roleGateUserStep');
+            const pinStep = document.getElementById('roleGatePinStep');
+            if (!sel || !roleCards) return;
+
+            sel.innerHTML = users.map(u => `<option value="${u.id}">${u.name} (${u.role})</option>`).join('');
+
+            const roles = [
+                { key: 'ADMIN', label: 'ADMIN', sub: 'Full access', accent: 'border-blue-500/40 text-blue-300' },
+                { key: 'DD', label: 'DD', sub: 'Deduct lots', accent: 'border-amber-500/40 text-amber-300' },
+                { key: 'AQ', label: 'AQ', sub: 'Add lots', accent: 'border-emerald-500/40 text-emerald-300' },
+                { key: 'WIP', label: 'WIP', sub: 'DD WIP & stock', accent: 'border-purple-500/40 text-purple-300' }
+            ];
+
+            roleCards.innerHTML = roles.map(r => {
+                const isSelected = selectedGateRole === r.key;
+                const count = users.filter(u => String(u.role || '').toUpperCase() === r.key).length;
+                return `<button type="button" onclick="selectRoleGateRole('${r.key}')" class="w-full text-left p-3 rounded-2xl border transition flex items-center gap-2.5 ${isSelected ? 'bg-slate-800 border-blue-500 ring-2 ring-blue-500/40' : 'bg-slate-950/90 border-slate-800 hover:bg-slate-800/70'}">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 border ${r.accent} flex items-center justify-center shrink-0">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-extrabold text-white leading-tight">${r.label}</div>
+                        <div class="text-[10px] text-slate-400 truncate">${count} users · ${r.sub}</div>
+                    </div>
+                </button>`;
+            }).join('');
+
+            if (selectedGateRole) {
+                renderRoleGateUsersForRole(selectedGateRole);
+                userStep?.classList.remove('hidden');
+            } else {
+                userStep?.classList.add('hidden');
+                pinStep?.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function selectRoleGateRole(roleKey) {
+            selectedGateRole = roleKey;
+            document.getElementById('roleGateError')?.classList.add('hidden');
+            document.getElementById('roleGatePinStep')?.classList.add('hidden');
+            renderRoleGateSelect();
+        }
+
+        function backToRoleGateRoles() {
+            selectedGateRole = null;
+            selResetUser();
+            renderRoleGateSelect();
+        }
+
+        function backToRoleGateUsers() {
+            selResetUser();
+            document.getElementById('roleGatePinStep')?.classList.add('hidden');
+            if (selectedGateRole) renderRoleGateUsersForRole(selectedGateRole);
+        }
+
+        function selResetUser() {
+            const sel = document.getElementById('roleGateUserSelect');
+            if (sel) sel.value = '';
+        }
+
+        function renderRoleGateUsersForRole(roleKey) {
+            const list = document.getElementById('roleGateUserCards');
+            const sel = document.getElementById('roleGateUserSelect');
+            if (!list || !sel) return;
+            const filtered = users.filter(u => String(u.role || '').toUpperCase() === roleKey);
+            if (!filtered.length) {
+                list.innerHTML = `<div class="text-xs text-slate-400 text-center py-3 bg-slate-950 rounded-2xl border border-slate-800">No users in ${roleKey}</div>`;
+                return;
+            }
+            list.innerHTML = filtered.map(u => {
+                const active = sel.value === u.id;
+                return `<button type="button" onclick="pickRoleGateUser('${u.id}')" class="w-full px-3.5 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition ${active ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-950/95 border-slate-800 hover:bg-slate-800/80 text-slate-100'}">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="user" class="w-4 h-4 text-slate-300"></i>
+                        </div>
+                        <span class="text-sm font-extrabold truncate">${u.name}</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function pickRoleGateUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            const sel = document.getElementById('roleGateUserSelect');
+            if (sel) sel.value = user.id;
+            renderRoleGateUsersForRole(selectedGateRole || user.role);
+            const summary = document.getElementById('roleGateSelectedSummary');
+            if (summary) summary.textContent = `${user.name} (${user.role})`;
+            document.getElementById('roleGatePinStep')?.classList.remove('hidden');
+            document.getElementById('roleGateError')?.classList.add('hidden');
+            const pinInput = document.getElementById('roleGatePinInput');
+            if (pinInput) { pinInput.value = ''; setTimeout(() => pinInput.focus(), 50); }
         }
 
         function canEditAdmin() { return getUserRole() === 'ADMIN'; }
@@ -874,7 +959,6 @@
                 document.getElementById('roleGateError').classList.add('hidden');
                 document.getElementById('roleGatePinInput').value = '';
                 roleGate.classList.remove('hidden');
-                setTimeout(() => document.getElementById('roleGatePinInput')?.focus(), 50);
             } else { roleGate.classList.add('hidden'); }
         }
         function submitAppLockPin(e) {
@@ -892,8 +976,9 @@
                 if (input) input.value = '';
                 isRoleAuthenticated = false;
                 activeUserId = null;
+                selectedGateRole = null;
                 checkAppLock();
-                showToast('Main PIN OK — Select your account & PIN');
+                showToast('Main PIN OK — Select Role & Account');
             } else {
                 if (err) err.classList.remove('hidden');
                 if (input) { input.value = ''; input.focus(); }
@@ -920,42 +1005,71 @@
         }
         function logoutApp() {
             try { localStorage.removeItem('ncp_app_unlocked'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
-            isRoleAuthenticated = false; activeUserId = null;
+            isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null;
             renderUserDropdown(); checkAppLock(); showToast('App Locked');
         }
         function handleUserChange() {
-            const targetId = document.getElementById('activeUserSelect').value;
-            const targetUser = users.find(u => u.id === targetId);
-            if (!targetUser) return;
-            document.getElementById('activeUserSelect').value = activeUserId || '';
-            pendingUserSwitchId = targetId;
-            document.getElementById('rolePinModalBadge').textContent = targetUser.role;
-            document.getElementById('rolePinModalTitle').textContent = targetUser.name;
-            document.getElementById('rolePinModalSub').textContent = `Enter ${targetUser.role} PIN`;
-            document.getElementById('rolePinError').classList.add('hidden');
-            const input = document.getElementById('rolePinInput');
-            input.value = '';
-            document.getElementById('rolePinModal').classList.remove('hidden');
-            setTimeout(() => input.focus(), 50);
+            logoutApp();
         }
-        function cancelRolePinModal() { pendingUserSwitchId = null; document.getElementById('rolePinModal').classList.add('hidden'); renderUserDropdown(); }
-        function submitRolePinModal(e) {
-            e.preventDefault();
-            const targetUser = users.find(u => u.id === pendingUserSwitchId);
-            if (!targetUser) return cancelRolePinModal();
-            const roleKey = String(targetUser.role || '').toUpperCase();
-            const defaultPins = { ADMIN: '9999', DD: '1111', AQ: '2222', WIP: '3333' };
-            const expectedPin = String((pinConfig && pinConfig[roleKey]) || defaultPins[roleKey] || '').trim();
-            const input = document.getElementById('rolePinInput');
-            const err = document.getElementById('rolePinError');
-            if ((input.value || '').trim() === expectedPin) {
-                activeUserId = targetUser.id; isRoleAuthenticated = true;
-                try { sessionStorage.setItem('ncp_session_user', activeUserId); } catch (_) {}
-                document.getElementById('rolePinModal').classList.add('hidden');
-                pendingUserSwitchId = null; renderUserDropdown(); renderUsersManagement();
-                showToast(`Switched to ${targetUser.name} (${roleKey})`);
-            } else { err.classList.remove('hidden'); input.value = ''; input.focus(); }
+        function openSearchDropdown() {
+            renderSearchDropdown();
+            document.getElementById('searchDropdown')?.classList.remove('hidden');
         }
+
+        function renderSearchDropdown() {
+            const dropdown = document.getElementById('searchDropdown');
+            const input = document.getElementById('searchInput');
+            if (!dropdown || !input) return;
+            const q = String(input.value || '').trim().toLowerCase();
+
+            const seen = new Map();
+            (inventory || []).forEach(item => {
+                const pn = String(item.partNumber || '').trim();
+                if (!pn) return;
+                const key = pn.toLowerCase();
+                if (q && !key.includes(q) && !String(item.category || '').toLowerCase().includes(q)) return;
+                if (!seen.has(key)) {
+                    seen.set(key, { partNumber: pn, category: item.category, totalLot: 0 });
+                }
+                seen.get(key).totalLot += (parseInt(item.lot, 10) || 0);
+            });
+
+            const list = Array.from(seen.values());
+            if (!list.length) {
+                dropdown.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">No matching Part Number. You can still type to search.</div>`;
+                return;
+            }
+
+            dropdown.innerHTML = list.map(entry => `<button type="button" onmousedown="event.preventDefault(); selectSearchPart('${escapeAttr(entry.partNumber)}')" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between gap-2 text-left transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
+                        <i data-lucide="package" class="w-3.5 h-3.5 text-blue-300"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-extrabold text-white truncate">${entry.partNumber}</div>
+                        <div class="text-[10px] text-slate-400 truncate">${entry.category}</div>
+                    </div>
+                </div>
+                <span class="text-[11px] font-bold text-cyan-300 shrink-0">${formatNumber(entry.totalLot)} Lots</span>
+            </button>`).join('');
+            lucide.createIcons();
+        }
+
+        function selectSearchPart(partNumber) {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = partNumber;
+            renderMobileCards();
+            document.getElementById('searchDropdown')?.classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const input = document.getElementById('searchInput');
+            const dropdown = document.getElementById('searchDropdown');
+            if (!input || !dropdown) return;
+            if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
 
         function renderAppTitle() {
             const titleText = (appTitle || "NCP - WAITING REWORK DD").trim();
