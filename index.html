@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NCP - Waiting Rework DD Tracker</title>
+    <!-- Factory Logo Icons (Uses logo.jpg from repo root) -->
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <link rel="apple-touch-icon" href="./logo.jpg">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -127,8 +130,8 @@
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="bg-blue-600 p-2 rounded-lg">
-                        <i data-lucide="clipboard-check" class="w-5 h-5 text-white"></i>
+                    <div class="bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 w-11 h-11 flex items-center justify-center overflow-hidden shrink-0">
+                        <img id="factoryLogoImg" src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <h1 class="font-bold text-base sm:text-lg leading-tight">NCP - WAITING REWORK DD</h1>
@@ -262,9 +265,12 @@
 
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-4 sm:p-6 overflow-x-auto">
                 <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-2">
+                    <div class="flex items-center gap-2.5">
+                    <img src="./logo.jpg" alt="Factory Logo" class="w-9 h-9 object-contain">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">NCP - WAITING REWORK DD</h2>
-                        <p class="text-xs font-semibold text-slate-600">AQ & DD Inventory Tracking Report</p>
+                            <p class="text-xs font-semibold text-slate-600">AQ & DD Inventory Tracking Report</p>
+                        </div>
                     </div>
                     <div class="text-right">
                         <p class="text-[10px] font-bold uppercase text-slate-500">Date</p>
@@ -405,7 +411,10 @@
 
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto space-y-4">
                 <div class="flex items-center justify-between border-b-2 border-black pb-1.5">
+                    <div class="flex items-center gap-2">
+                    <img src="./logo.jpg" alt="Factory Logo" class="w-7 h-7 object-contain">
                     <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress & FG Store</div>
+                </div>
                     <div class="text-xs font-extrabold">
                         DATE :
                         <input id="wipDate" type="text" onchange="updateWipDate(this.value)" class="wip-input font-extrabold w-28 text-right" placeholder="24/12/2026">
@@ -732,7 +741,6 @@
 
             document.getElementById('lblActiveUser').textContent = t('activeUser');
             document.getElementById('lblTabMobile').textContent = t('tabMobile');
-            document.getElementById('lblTabReport').textContent = t('tabReport');
             document.getElementById('lblTabVmi').textContent = t('tabVmi');
             document.getElementById('lblTabWip').textContent = t('tabWip');
             document.getElementById('lblTabLogs').textContent = t('tabLogs');
