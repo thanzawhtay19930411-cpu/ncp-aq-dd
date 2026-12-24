@@ -34,8 +34,9 @@
         table.report-table th, table.report-table td { border: 1px solid #374151; }
         table.vmi-table th, table.vmi-table td { border: 1px solid #0f172a; }
         table.wip-table th, table.wip-table td { border: 1px solid #1e293b; }
-        table.wip-table th { border-right: 1px solid #64748b !important; border-bottom: 1px solid #0f172a !important; }
-        table.wip-table td { border: 1px solid #334155 !important; }
+        table.wip-table th { border-right: 1px solid #64748b !important; border-bottom: 1px solid #0f172a !important; min-width: 78px; white-space: nowrap; }
+        table.wip-table td { border: 1px solid #334155 !important; white-space: nowrap; }
+        .wip-input { min-width: 72px; white-space: nowrap; }
         table.report-table td.part-num-cell { border-bottom: 1px solid #e2e8f0 !important; border-top: 1px solid #e2e8f0 !important; }
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
@@ -596,45 +597,6 @@
         </div>
     </div>
 
-    <!-- Add DD WIP Part Modal -->
-    <div id="addWipRowModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-bold text-base text-slate-900">Add New DD WIP Part</h3>
-                <button type="button" onclick="closeAddWipRowModal()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form onsubmit="handleAddWipRow(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Group</label>
-                    <select id="newWipGroup" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50 font-bold">
-                        <option value="ALU (SEAGATE)">ALU (SEAGATE)</option>
-                        <option value="ALU (WD)">ALU (WD)</option>
-                        <option value="ALU (TOSHIBA)">ALU (TOSHIBA)</option>
-                        <option value="DAIDO">DAIDO</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Part Number (P/N)</label>
-                    <input type="text" id="newWipPn" required placeholder="e.g. 100528900" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">FG (store)</label>
-                        <input type="text" id="newWipFgStore" inputmode="numeric" pattern="[0-9,]*" value="0" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,0)" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-right tabular-nums">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Balance Stock</label>
-                        <input type="text" id="newWipBalance" inputmode="numeric" pattern="[0-9,]*" value="0" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,0)" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold text-right tabular-nums">
-                    </div>
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="closeAddWipRowModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Save P/N</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Confirm Delete WIP Row / Shipment Modal -->
     <div id="deleteWipModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
@@ -708,7 +670,7 @@
         let reportDate = "24/12/2026";
         let appTitle = "NCP - WAITING REWORK DD";
         let pendingDeletePartId = null;
-        let pendingWipDelete = null; // { type: 'row' | 'shipment', index: number }
+        let pendingWipDelete = null;
         let adjustContext = { id: null, mode: 'DD' };
         let auditLogs = [];
 
@@ -858,24 +820,7 @@
             }
             return true;
         }
-        function closeAddWipRowModal() {
-            document.getElementById('addWipRowModal').classList.add('hidden');
-        }
-        function handleAddWipRow(e) {
-            e.preventDefault();
-            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
-            const group = document.getElementById('newWipGroup').value || 'ALU (WD)';
-            const pn = (document.getElementById('newWipPn').value || '').trim();
-            if (!pn) return;
-            const fgStore = parseFormattedNumber(document.getElementById('newWipFgStore').value);
-            const balanceStock = parseFormattedNumber(document.getElementById('newWipBalance').value);
-            const sn = wipState.rows.reduce((m, r) => Math.max(m, parseInt(r.sn, 10) || 0), 0) + 1;
-            wipState.rows.push({ sn, group, pn, awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore, balanceStock, onHand: 0, awRework: 0 });
-            closeAddWipRowModal();
-            renderWipSheet();
-            addAuditLog('DD WIP', `Added P/N ${pn} to ${group}`);
-            showToast(`Added ${pn} to ${group}`);
-        }
+
         function deleteWipRow(i) {
             if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
             const r = wipState.rows[i]; if (!r) return;
@@ -884,8 +829,6 @@
             document.getElementById('deleteWipModalText').textContent = `Delete "${r.pn || `S/N ${r.sn}`}" from ${r.group}?`;
             document.getElementById('deleteWipModal').classList.remove('hidden');
         }
-        function addShipmentRow() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.shipments.push({id:'sh-'+Date.now(),date:getTodayVmiFormatted(),pn:'',location:'',qty:0}); renderWipSheet(); addAuditLog('DD WIP', 'Added new Shipment row'); }
-        function updateShipmentRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.shipments[i]) return; wipState.shipments[i][f] = f==='qty'?parseFormattedNumber(v):v; renderWipSheet(); addAuditLog('DD WIP', `Updated shipment[${i}] ${f}`); }
         function deleteShipmentRow(i) {
             if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
             const s = wipState.shipments[i]; if (!s) return;
@@ -917,6 +860,7 @@
                 showToast('Shipment deleted & FG Store restored');
             }
         }
+
         function checkAppLock() {
             const lockOverlay = document.getElementById('appLockOverlay');
             const roleGate = document.getElementById('roleGateOverlay');
@@ -938,7 +882,7 @@
             const input = document.getElementById('appLockPinInput');
             const err = document.getElementById('appLockError');
             const entered = String(input?.value || '').replace(/\D/g, '').trim();
-            const mainPin = String((typeof pinConfig !== 'undefined' && pinConfig && pinConfig.main) || '1234').replace(/\D/g, '').trim() || '1234';
+            const mainPin = String((pinConfig && pinConfig.main) || '1234').replace(/\D/g, '').trim() || '1234';
             if (entered === mainPin || entered === '1234') {
                 try {
                     localStorage.setItem('ncp_app_unlocked', '1');
@@ -952,10 +896,7 @@
                 showToast('Main PIN OK — Select your account & PIN');
             } else {
                 if (err) err.classList.remove('hidden');
-                if (input) {
-                    input.value = '';
-                    input.focus();
-                }
+                if (input) { input.value = ''; input.focus(); }
             }
         }
         function submitRoleGateLogin(e) {
@@ -1092,13 +1033,11 @@
         function formatNumber(num) { return Number(num || 0).toLocaleString('en-US'); }
         function escapeAttr(val) { return String(val || '').replace(/"/g, '&quot;'); }
         function calculateTotals() {
-            let totalLot = 0;
-            let totalQty = 0;
+            let totalLot = 0, totalQty = 0;
             (inventory || []).forEach(item => {
                 const l = parseInt(item.lot, 10) || 0;
                 const s = parseInt(item.lotSize, 10) || 0;
-                totalLot += l;
-                totalQty += (l * s);
+                totalLot += l; totalQty += (l * s);
             });
             return { totalLot, totalQty };
         }
@@ -1115,10 +1054,7 @@
         }
         function handleNumericBlur(el, fallbackValue) {
             const raw = String(el.value || '').trim();
-            if (raw === '') {
-                el.value = formatNumber(parseFormattedNumber(fallbackValue));
-                return;
-            }
+            if (raw === '') { el.value = formatNumber(parseFormattedNumber(fallbackValue)); return; }
             el.value = formatNumber(parseFormattedNumber(raw));
         }
         function updateSummaries() {
@@ -1274,7 +1210,7 @@
                     const idx = wipState.rows.findIndex(r => r.sn === row.sn);
                     const shipped = getShippedQtyForPn(row.pn);
                     const effFg = Math.max(0, (parseInt(row.fgStore, 10) || 0) - shipped);
-                    html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td class="p-0.5"><input type="text" value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awVmi)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awPacking)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgWaiting)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5 bg-emerald-50/70"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgStore)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold text-emerald-900 tabular-nums">${shipped>0?`<div class="text-[8px] text-rose-600 font-bold text-right">-${formatNumber(shipped)} → ${formatNumber(effFg)}</div>`:''}</td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.balanceStock)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.onHand)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awRework)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="text-right font-extrabold px-1.5 bg-slate-100 tabular-nums">${formatNumber(computeDdWip(row))}</td><td class="text-center no-print"><button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1">✕</button></td></tr>`;
+                    html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td class="p-0.5"><input type="text" value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awVmi)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awPacking)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgWaiting)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5 bg-emerald-50/70"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgStore)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold text-emerald-900 tabular-nums">${shipped>0?`<div class="no-print text-[8px] text-rose-600 font-bold text-right">-${formatNumber(shipped)} → ${formatNumber(effFg)}</div>`:''}</td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.balanceStock)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.onHand)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awRework)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="text-right font-extrabold px-1.5 bg-slate-100 tabular-nums">${formatNumber(computeDdWip(row))}</td><td class="text-center no-print"><button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1">✕</button></td></tr>`;
                 });
             });
             document.getElementById('wipTableBody').innerHTML = html;
@@ -1284,62 +1220,14 @@
         function updateWipDate(v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); wipState.date = v; addAuditLog('DD WIP', `Updated WIP date to ${v}`); }
         function updateWipRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; wipState.rows[i][f] = parseFormattedNumber(v); renderWipSheet(); addAuditLog('DD WIP', `Updated ${wipState.rows[i].pn} ${f} → ${formatNumber(wipState.rows[i][f])}`); }
         function updateWipPn(i,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; const oldPn = wipState.rows[i].pn; wipState.rows[i].pn = String(v||'').trim(); renderWipSheet(); addAuditLog('DD WIP', `Renamed P/N: "${oldPn}" → "${wipState.rows[i].pn}"`); }
-        function renumberWipRows() {
-            wipState.rows.forEach((row, idx) => { row.sn = idx + 1; });
-        }
+        function renumberWipRows() { wipState.rows.forEach((row, idx) => { row.sn = idx + 1; }); }
         function addWipRow(g) {
             if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
             const group = g || 'ALU (WD)';
             const newRow = { sn: 0, group, pn: '', awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 };
             const lastGroupIdx = wipState.rows.reduce((last, r, idx) => r.group === group ? idx : last, -1);
-            if (lastGroupIdx >= 0) {
-                wipState.rows.splice(lastGroupIdx + 1, 0, newRow);
-            } else {
-                wipState.rows.push(newRow);
-            }
-            renumberWipRows();
-            renderWipSheet();
-            addAuditLog('DD WIP', `Added new P/N row to ${group}`);
-        }
-        function handleAddWipRow(e) {
-            e.preventDefault();
-            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
-            const group = document.getElementById('newWipGroup').value || 'ALU (WD)';
-            const pn = (document.getElementById('newWipPn').value || '').trim();
-            if (!pn) return;
-            const fgStore = parseFormattedNumber(document.getElementById('newWipFgStore').value);
-            const balanceStock = parseFormattedNumber(document.getElementById('newWipBalance').value);
-            const newRow = { sn: 0, group, pn, awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore, balanceStock, onHand: 0, awRework: 0 };
-            const lastGroupIdx = wipState.rows.reduce((last, r, idx) => r.group === group ? idx : last, -1);
-            if (lastGroupIdx >= 0) {
-                wipState.rows.splice(lastGroupIdx + 1, 0, newRow);
-            } else {
-                wipState.rows.push(newRow);
-            }
-            renumberWipRows();
-            closeAddWipRowModal();
-            renderWipSheet();
-            addAuditLog('DD WIP', `Added P/N ${pn} to ${group}`);
-            showToast(`Added ${pn} to ${group}`);
-        }
-        function confirmDeleteWip() {
-            if (!pendingWipDelete) return closeDeleteWipModal();
-            const { type, index } = pendingWipDelete;
-            closeDeleteWipModal();
-            if (type === 'row') {
-                const r = wipState.rows[index]; if (!r) return;
-                wipState.rows.splice(index, 1);
-                renumberWipRows();
-                renderWipSheet();
-                addAuditLog('DD WIP', `Deleted P/N row: ${r.pn || r.sn}`);
-                showToast(`Deleted ${r.pn || `S/N ${r.sn}`}`);
-            } else if (type === 'shipment') {
-                const s = wipState.shipments[index]; if (!s) return;
-                wipState.shipments.splice(index, 1);
-                renderWipSheet();
-                addAuditLog('DD WIP', `Deleted shipment ${s.pn} (${formatNumber(s.qty)} PCS)`);
-                showToast('Shipment deleted & FG Store restored');
-            }
+            if (lastGroupIdx >= 0) wipState.rows.splice(lastGroupIdx + 1, 0, newRow); else wipState.rows.push(newRow);
+            renumberWipRows(); renderWipSheet(); addAuditLog('DD WIP', `Added new P/N row to ${group}`);
         }
         function addShipmentRow() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.shipments.push({id:'sh-'+Date.now(),date:getTodayVmiFormatted(),pn:'',location:'',qty:0}); renderWipSheet(); addAuditLog('DD WIP', 'Added new Shipment row'); }
         function updateShipmentRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.shipments[i]) return; wipState.shipments[i][f] = f==='qty'?parseFormattedNumber(v):v; renderWipSheet(); addAuditLog('DD WIP', `Updated shipment[${i}] ${f}`); }
@@ -1448,7 +1336,14 @@
                         if (!users.some(u => u.id === 'u-wip-abgmin')) users.splice(1, 0, { id: 'u-wip-abgmin', name: 'Abg Min', role: 'WIP' });
                         if (activeUserId && !users.some(u => u.id === activeUserId)) { activeUserId = null; isRoleAuthenticated = false; }
                     }
-                    if (data.pinConfig && typeof data.pinConfig === 'object') pinConfig = { ...pinConfig, ...data.pinConfig };
+                    if (data.pinConfig && typeof data.pinConfig === 'object') {
+                        const syncedMain = String(data.pinConfig.main || '').replace(/\D/g, '').trim();
+                        pinConfig = {
+                            ...pinConfig,
+                            ...data.pinConfig,
+                            main: syncedMain || pinConfig.main || '1234'
+                        };
+                    }
                     if (Array.isArray(data.inventory) && data.inventory.length > 0) inventory = data.inventory;
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
                     if (data.vmiState && typeof data.vmiState === 'object') {
@@ -1466,7 +1361,7 @@
         };
 
         const wrapSync = (fnName) => { const orig = window[fnName]; if (typeof orig === 'function') window[fnName] = function(...args) { const res = orig.apply(this, args); pushToCloud(); return res; }; };
-        ['updateDate','adjustLot','setLot','updateField','handleSaveAppTitle','handleAddUser','removeUser','clearLogsConfirm','handleAddRow','deletePart','handleSavePins','updateVmiMeta','updateVmiRow','resetVmiSheetConfirm','syncVmiDateToToday','updateWipDate','updateWipRow','updateWipPn','handleAddWipRow','confirmDeleteWip','addShipmentRow','updateShipmentRow','syncWipDateToToday'].forEach(wrapSync);
+        ['updateDate','adjustLot','setLot','updateField','handleSaveAppTitle','handleAddUser','removeUser','clearLogsConfirm','handleAddRow','deletePart','handleSavePins','updateVmiMeta','updateVmiRow','resetVmiSheetConfirm','syncVmiDateToToday','updateWipDate','updateWipRow','updateWipPn','addWipRow','confirmDeleteWip','addShipmentRow','updateShipmentRow','syncWipDateToToday'].forEach(wrapSync);
         if (document.readyState === "complete" || document.readyState === "interactive") window.initFirebaseSync();
     </script>
 </body>
