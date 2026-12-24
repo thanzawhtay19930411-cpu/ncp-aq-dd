@@ -170,10 +170,6 @@
                 <i data-lucide="smartphone" class="w-4 h-4"></i>
                 <span id="lblTabMobile">Update Lots (AQ/DD)</span>
             </button>
-            <button onclick="switchTab('report')" id="tab-report" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="printer" class="w-4 h-4"></i>
-                <span id="lblTabReport">A4 Report & Print</span>
-            </button>
             <button onclick="switchTab('vmi')" id="tab-vmi" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
                 <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                 <span id="lblTabVmi">DD VMI</span>
@@ -236,17 +232,27 @@
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span id="lblAddPartBtn">Add New Part / Row</span>
                 </button>
+                <button type="button" onclick="openReportAndPrint()" class="flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span id="lblPrintNcpBtn">Print A4</span>
+                </button>
             </div>
 
             <div id="mobileCardsContainer" class="space-y-6"></div>
         </section>
 
-        <!-- TAB 2: A4 REPORT & PRINT VIEW -->
+        <!-- A4 REPORT & PRINT VIEW (Opened from Update Lots) -->
         <section id="view-report" class="hidden space-y-4">
             <div class="flex items-center justify-between bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
-                <div>
-                    <h2 class="text-sm sm:text-base font-bold text-white">A4 Report Preview</h2>
-                    <p class="text-xs text-slate-400">Ready to print on a single A4 portrait sheet</p>
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="switchTab('mobile')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Back
+                    </button>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-white">A4 Report Preview</h2>
+                        <p class="text-xs text-slate-400">Ready to print on a single A4 portrait sheet</p>
+                    </div>
                 </div>
                 <button type="button" onclick="printSheet('ncp')" class="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
                     <i data-lucide="printer" class="w-4 h-4"></i>
@@ -634,6 +640,7 @@
                 reportDate: 'Report Date',
                 searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...',
                 addPartBtn: 'Add New Part / Row',
+                printNcpBtn: 'Print A4',
                 ddAction: '− Deduct',
                 aqAction: '+ Add',
                 remarkPlaceholder: 'Add remark...',
@@ -661,6 +668,7 @@
                 reportDate: 'နေ့စွဲ',
                 searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti)...',
                 addPartBtn: 'Part အသစ်ထည့်ရန်',
+                printNcpBtn: 'Print A4',
                 ddAction: '− နှုတ်',
                 aqAction: '+ ပေါင်း',
                 remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...',
@@ -688,6 +696,7 @@
                 reportDate: 'Tarikh Laporan',
                 searchPlaceholder: 'Cari Part Number (cth: 1601-Ti)...',
                 addPartBtn: 'Tambah Part / Baris Baru',
+                printNcpBtn: 'Cetak A4',
                 ddAction: '− Tolak',
                 aqAction: '+ Tambah',
                 remarkPlaceholder: 'Tambah catatan...',
@@ -733,6 +742,8 @@
             document.getElementById('lblReportDate').textContent = t('reportDate');
             document.getElementById('searchInput').placeholder = t('searchPlaceholder');
             document.getElementById('lblAddPartBtn').textContent = t('addPartBtn');
+            const printBtn = document.getElementById('lblPrintNcpBtn');
+            if (printBtn) printBtn.textContent = t('printNcpBtn');
             document.getElementById('lblLogsTitle').textContent = t('logsTitle');
             document.getElementById('lblLogsDesc').textContent = t('logsDesc');
             document.getElementById('lblUsersTitle').textContent = t('usersTitle');
@@ -1652,14 +1663,19 @@
             ['mobile', 'report', 'vmi', 'wip', 'logs', 'users'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.add('hidden');
                 const btn = document.getElementById(`tab-${t}`);
-                btn.classList.remove('border-blue-500', 'text-blue-400');
-                btn.classList.add('border-transparent', 'text-slate-400');
+                if (btn) {
+                    btn.classList.remove('border-blue-500', 'text-blue-400');
+                    btn.classList.add('border-transparent', 'text-slate-400');
+                }
             });
 
             document.getElementById(`view-${tabName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-${tabName}`);
-            activeBtn.classList.remove('border-transparent', 'text-slate-400');
-            activeBtn.classList.add('border-blue-500', 'text-blue-400');
+            const activeTabId = tabName === 'report' ? 'mobile' : tabName;
+            const activeBtn = document.getElementById(`tab-${activeTabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-slate-400');
+                activeBtn.classList.add('border-blue-500', 'text-blue-400');
+            }
 
             document.body.classList.remove('print-mode-ncp', 'print-mode-vmi', 'print-mode-wip');
             if (tabName === 'vmi') document.body.classList.add('print-mode-vmi');
@@ -1671,6 +1687,10 @@
             if (tabName === 'wip') renderWipSheet();
             if (tabName === 'logs') renderAuditLogs();
             if (tabName === 'users') renderUsersManagement();
+        }
+
+        function openReportAndPrint() {
+            switchTab('report');
         }
 
         window.onload = function() {
