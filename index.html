@@ -20,7 +20,7 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 8mm;
+                margin: 7mm;
             }
             body {
                 background-color: #ffffff !important;
@@ -32,6 +32,10 @@
             }
             .print-only {
                 display: block !important;
+            }
+            body.print-mode-ncp #view-vmi,
+            body.print-mode-vmi #view-report {
+                display: none !important;
             }
             .print-container {
                 width: 100% !important;
@@ -45,6 +49,17 @@
                 padding: 3px 5px !important;
                 font-size: 10px !important;
                 border: 1px solid #000 !important;
+            }
+            table.vmi-table th, table.vmi-table td {
+                padding: 3px 5px !important;
+                font-size: 9.5px !important;
+                border: 1px solid #000 !important;
+            }
+            .vmi-input {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000 !important;
             }
             .vertical-text {
                 writing-mode: vertical-rl;
@@ -63,12 +78,15 @@
             text-align: center;
             white-space: nowrap;
         }
-        table.report-table {
+        table.report-table, table.vmi-table {
             border-collapse: collapse;
             width: 100%;
         }
         table.report-table th, table.report-table td {
             border: 1px solid #374151;
+        }
+        table.vmi-table th, table.vmi-table td {
+            border: 1px solid #0f172a;
         }
         /* PART NUMBER ကော်လံအတွက် လိုင်းဖြူထင်ရှားစေရန် */
         table.report-table td.part-num-cell {
@@ -86,7 +104,7 @@
         }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="text-slate-800 min-h-screen flex flex-col print-mode-ncp">
 
     <!-- Top App Header (Hidden on Print) -->
     <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 no-print">
@@ -142,6 +160,10 @@
             <button onclick="switchTab('report')" id="tab-report" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
                 <i data-lucide="printer" class="w-4 h-4"></i>
                 <span id="lblTabReport">A4 Report & Print</span>
+            </button>
+            <button onclick="switchTab('vmi')" id="tab-vmi" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span id="lblTabVmi">DD VMI</span>
             </button>
             <button onclick="switchTab('logs')" id="tab-logs" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
                 <i data-lucide="history" class="w-4 h-4"></i>
@@ -212,7 +234,7 @@
                     <h2 class="text-sm sm:text-base font-bold text-white">A4 Report Preview</h2>
                     <p class="text-xs text-slate-400">Ready to print on a single A4 portrait sheet</p>
                 </div>
-                <button type="button" onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
+                <button type="button" onclick="printSheet('ncp')" class="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
                     <i data-lucide="printer" class="w-4 h-4"></i>
                     Print A4
                 </button>
@@ -252,6 +274,94 @@
                             <td></td>
                         </tr>
                     </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 2B: SEPARATE DD VMI SHIFTLY TASK STATUS A4 SHEET -->
+        <section id="view-vmi" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-white">DD VMI — Shiftly Task Status (Separate A4)</h2>
+                    <p class="text-xs text-slate-400">Independent sheet: Packing (Part + Lot), Visual Operator & TAK MAL (Absent)</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="resetVmiSheetConfirm()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">
+                        Clear Sheet
+                    </button>
+                    <button type="button" onclick="printSheet('vmi')" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        Print DD VMI A4
+                    </button>
+                </div>
+            </div>
+
+            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto">
+                <table class="vmi-table text-[11px]">
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="bg-slate-200 text-black font-extrabold text-left px-2 py-1.5">DD-VMI SHIFTLY TASK STATUS</th>
+                            <th colspan="2" class="bg-slate-100 text-black font-bold text-left px-2 py-1.5">
+                                SHIFT:
+                                <select id="vmiShift" onchange="updateVmiMeta('shift', this.value)" class="vmi-input font-extrabold uppercase ml-1">
+                                    <option value="MORNING">MORNING</option>
+                                    <option value="NIGHT">NIGHT</option>
+                                </select>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th class="bg-white text-black font-bold text-left px-2 py-1">
+                                PREPARED TO :
+                                <input id="vmiPreparedTo" type="text" onchange="updateVmiMeta('preparedTo', this.value)" class="vmi-input font-extrabold uppercase w-28 ml-1" placeholder="ZUL">
+                            </th>
+                            <th colspan="3" class="bg-white text-black font-bold text-left px-2 py-1">
+                                DATE:
+                                <input id="vmiDate" type="text" onchange="updateVmiMeta('date', this.value)" class="vmi-input font-extrabold w-32 ml-1" placeholder="24-Dec-26">
+                            </th>
+                        </tr>
+                        <tr class="bg-slate-300 text-black font-extrabold">
+                            <th class="w-8 p-1">MT TY</th>
+                            <th class="p-1 w-32">PART NUMBER</th>
+                            <th class="p-1 w-24">QTY OF LOT</th>
+                            <th class="p-1">VISUAL OPERATOR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vmiMainBody"></tbody>
+                </table>
+
+                <!-- VMI / IDL GROUP -->
+                <table class="vmi-table text-[11px] -mt-px">
+                    <tbody id="vmiGroupBody"></tbody>
+                </table>
+
+                <!-- PACKING (Formerly OTHERS) -->
+                <table class="vmi-table text-[11px] -mt-px">
+                    <thead>
+                        <tr class="bg-slate-300 text-black font-extrabold">
+                            <th class="w-8 p-1"></th>
+                            <th class="p-1 w-32">PART NO</th>
+                            <th class="p-1 w-24">QTY OF LOT</th>
+                            <th class="p-1">ACTIVIST OPERATOR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vmiPackingBody"></tbody>
+                </table>
+
+                <!-- SUPPORT A / B / C -->
+                <table class="vmi-table text-[11px] -mt-px">
+                    <tbody id="vmiSupportBody"></tbody>
+                </table>
+
+                <!-- TAK MAL (Absent List) -->
+                <table class="vmi-table text-[11px] -mt-px">
+                    <thead>
+                        <tr class="bg-slate-700 text-white font-extrabold">
+                            <th class="w-8 p-1 bg-slate-200 text-black"></th>
+                            <th class="p-1 w-44 text-left">TAK MAL</th>
+                            <th class="p-1 text-left">REMARK</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vmiTakMalBody"></tbody>
                 </table>
             </div>
         </section>
@@ -432,6 +542,7 @@
                 activeUser: 'Active User',
                 tabMobile: 'Update Lots (AQ/DD)',
                 tabReport: 'A4 Report & Print',
+                tabVmi: 'DD VMI',
                 tabLogs: 'Audit Log (History)',
                 tabUsers: 'Manage Users',
                 totalLots: 'Total Lots',
@@ -459,6 +570,7 @@
                 activeUser: 'အသုံးပြုသူ',
                 tabMobile: 'Lot ပြင်ရန် (AQ/DD)',
                 tabReport: 'A4 Report & Print',
+                tabVmi: 'DD VMI',
                 tabLogs: 'မှတ်တမ်း (History)',
                 tabUsers: 'အသုံးပြုသူများ',
                 totalLots: 'စုစုပေါင်း Lot',
@@ -486,6 +598,7 @@
                 activeUser: 'Pengguna Aktif',
                 tabMobile: 'Kemas Kini Lot (AQ/DD)',
                 tabReport: 'Laporan A4 & Cetak',
+                tabVmi: 'DD VMI',
                 tabLogs: 'Log Audit (Sejarah)',
                 tabUsers: 'Urus Pengguna',
                 totalLots: 'Jumlah Lot',
@@ -533,6 +646,7 @@
             document.getElementById('lblActiveUser').textContent = t('activeUser');
             document.getElementById('lblTabMobile').textContent = t('tabMobile');
             document.getElementById('lblTabReport').textContent = t('tabReport');
+            document.getElementById('lblTabVmi').textContent = t('tabVmi');
             document.getElementById('lblTabLogs').textContent = t('tabLogs');
             document.getElementById('lblTabUsers').textContent = t('tabUsers');
             document.getElementById('lblTotalLots').textContent = t('totalLots');
@@ -549,6 +663,45 @@
         }
 
         let reportDate = "24/12/2026";
+
+        // Separate DD VMI Shiftly Task Status state (does not touch NCP inventory)
+        let vmiState = {
+            shift: "MORNING",
+            preparedTo: "ZUL",
+            date: "24-Dec-26",
+            aluminiumRows: [
+                { partNo: "", lot: "", operator: "" },
+                { partNo: "", lot: "", operator: "" },
+                { partNo: "", lot: "", operator: "" },
+                { partNo: "", lot: "", operator: "" }
+            ],
+            daidoRows: [
+                { partNo: "", lot: "", operator: "" },
+                { partNo: "", lot: "", operator: "" },
+                { partNo: "6599", lot: "1 NCP", operator: "" }
+            ],
+            groupRows: [
+                { name: "1.JUNIZAM", task: "visual room control" },
+                { name: "2.ATIKAH", task: "key in data cleaning line & SFT" },
+                { name: "3.SUNA", task: "key in data visual & SFT" }
+            ],
+            packingRows: [
+                { partNo: "5100", lot: "31", operator: "SUPPORT PACKING - NADZMIN" },
+                { partNo: "", lot: "", operator: "" }
+            ],
+            supportRows: [
+                { code: "A", label: "GO TO DD SUPPORT", person: "SUE" },
+                { code: "B", label: "GO TO C.L SUPPORT", person: "THANDAR" },
+                { code: "C", label: "GO TO CNC SUPPORT", person: "" }
+            ],
+            takMalRows: [
+                { name: "(1)SUNA", remark: "" },
+                { name: "", remark: "" },
+                { name: "", remark: "" },
+                { name: "", remark: "" },
+                { name: "", remark: "" }
+            ]
+        };
 
         let users = [
             { id: 'u-admin', name: 'Admin', role: 'ADMIN' },
@@ -750,7 +903,6 @@
         function openDatePicker() {
             const picker = document.getElementById('reportDatePicker');
             if (!picker) return;
-            // Sync picker value from current DD/MM/YYYY reportDate if possible
             const parts = (reportDate || '').split('/');
             if (parts.length === 3) {
                 picker.value = `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
@@ -770,6 +922,124 @@
             const dateInput = document.getElementById('reportDateInput');
             if (dateInput) dateInput.value = formatted;
             updateDate(formatted);
+        }
+
+        function printSheet(mode) {
+            document.body.classList.remove('print-mode-ncp', 'print-mode-vmi');
+            document.body.classList.add(mode === 'vmi' ? 'print-mode-vmi' : 'print-mode-ncp');
+            window.print();
+        }
+
+        // ==========================================
+        // 3. DD VMI SEPARATE SHEET RENDER & MUTATIONS
+        // ==========================================
+        function escapeAttr(val) {
+            return String(val || '').replace(/"/g, '&quot;');
+        }
+
+        function renderVmiSheet() {
+            const shiftEl = document.getElementById('vmiShift');
+            const prepEl = document.getElementById('vmiPreparedTo');
+            const dateEl = document.getElementById('vmiDate');
+            if (shiftEl) shiftEl.value = vmiState.shift || 'MORNING';
+            if (prepEl) prepEl.value = vmiState.preparedTo || '';
+            if (dateEl) dateEl.value = vmiState.date || '';
+
+            const mainBody = document.getElementById('vmiMainBody');
+            if (mainBody) {
+                let html = '';
+                vmiState.aluminiumRows.forEach((row, idx) => {
+                    html += `<tr>`;
+                    if (idx === 0) {
+                        html += `<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`;
+                    }
+                    html += `
+                        <td class="bg-white p-0.5"><input type="text" inputmode="numeric" value="${escapeAttr(row.partNo)}" onchange="updateVmiRow('aluminiumRows', ${idx}, 'partNo', this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td>
+                        <td class="bg-slate-100 p-0.5"><input type="number" inputmode="numeric" value="${escapeAttr(row.lot)}" onchange="updateVmiRow('aluminiumRows', ${idx}, 'lot', this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td>
+                        <td class="bg-white p-0.5"><input type="text" value="${escapeAttr(row.operator)}" onchange="updateVmiRow('aluminiumRows', ${idx}, 'operator', this.value)" class="vmi-input w-full px-1.5 py-1"></td>
+                    </tr>`;
+                });
+
+                vmiState.daidoRows.forEach((row, idx) => {
+                    html += `<tr>`;
+                    if (idx === 0) {
+                        html += `<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`;
+                    }
+                    html += `
+                        <td class="bg-white p-0.5"><input type="text" inputmode="numeric" value="${escapeAttr(row.partNo)}" onchange="updateVmiRow('daidoRows', ${idx}, 'partNo', this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td>
+                        <td class="bg-slate-200 p-0.5"><input type="text" value="${escapeAttr(row.lot)}" onchange="updateVmiRow('daidoRows', ${idx}, 'lot', this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td>
+                        <td class="bg-white p-0.5"><input type="text" value="${escapeAttr(row.operator)}" onchange="updateVmiRow('daidoRows', ${idx}, 'operator', this.value)" class="vmi-input w-full px-1.5 py-1"></td>
+                    </tr>`;
+                });
+                mainBody.innerHTML = html;
+            }
+
+            const groupBody = document.getElementById('vmiGroupBody');
+            if (groupBody) {
+                groupBody.innerHTML = vmiState.groupRows.map((row, idx) => `
+                    <tr>
+                        ${idx === 0 ? `<td rowspan="${vmiState.groupRows.length}" class="bg-slate-300 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">VMI / IDL GROUP</div></td>` : ''}
+                        <td class="bg-white w-36 p-0.5"><input type="text" value="${escapeAttr(row.name)}" onchange="updateVmiRow('groupRows', ${idx}, 'name', this.value)" class="vmi-input w-full px-1.5 py-1 font-bold"></td>
+                        <td colspan="2" class="bg-white p-0.5"><input type="text" value="${escapeAttr(row.task)}" onchange="updateVmiRow('groupRows', ${idx}, 'task', this.value)" class="vmi-input w-full px-1.5 py-1 font-semibold"></td>
+                    </tr>
+                `).join('');
+            }
+
+            const packingBody = document.getElementById('vmiPackingBody');
+            if (packingBody) {
+                packingBody.innerHTML = vmiState.packingRows.map((row, idx) => `
+                    <tr>
+                        ${idx === 0 ? `<td rowspan="${vmiState.packingRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">PACKING</div></td>` : ''}
+                        <td class="bg-white w-32 p-0.5"><input type="text" inputmode="numeric" value="${escapeAttr(row.partNo)}" onchange="updateVmiRow('packingRows', ${idx}, 'partNo', this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td>
+                        <td class="bg-slate-100 w-24 p-0.5"><input type="number" inputmode="numeric" value="${escapeAttr(row.lot)}" onchange="updateVmiRow('packingRows', ${idx}, 'lot', this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td>
+                        <td class="bg-white p-0.5"><input type="text" value="${escapeAttr(row.operator)}" onchange="updateVmiRow('packingRows', ${idx}, 'operator', this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td>
+                    </tr>
+                `).join('');
+            }
+
+            const supportBody = document.getElementById('vmiSupportBody');
+            if (supportBody) {
+                supportBody.innerHTML = vmiState.supportRows.map((row, idx) => `
+                    <tr>
+                        <td class="bg-slate-200 font-extrabold text-center w-8 py-1">${row.code}</td>
+                        <td class="bg-slate-100 font-bold w-44 px-2 py-1">${row.label}</td>
+                        <td class="bg-white p-0.5"><input type="text" value="${escapeAttr(row.person)}" onchange="updateVmiRow('supportRows', ${idx}, 'person', this.value)" class="vmi-input w-full px-2 py-1 font-bold uppercase"></td>
+                    </tr>
+                `).join('');
+            }
+
+            const takMalBody = document.getElementById('vmiTakMalBody');
+            if (takMalBody) {
+                takMalBody.innerHTML = vmiState.takMalRows.map((row, idx) => `
+                    <tr>
+                        <td class="bg-slate-100 w-8 py-1"></td>
+                        <td class="bg-slate-200 w-44 p-0.5"><input type="text" value="${escapeAttr(row.name)}" onchange="updateVmiRow('takMalRows', ${idx}, 'name', this.value)" class="vmi-input w-full px-2 py-1 font-bold"></td>
+                        <td class="bg-slate-200 p-0.5"><input type="text" value="${escapeAttr(row.remark)}" onchange="updateVmiRow('takMalRows', ${idx}, 'remark', this.value)" class="vmi-input w-full px-2 py-1"></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function updateVmiMeta(field, val) {
+            vmiState[field] = val;
+            addAuditLog('DD VMI', `Updated ${field}: ${val}`);
+        }
+
+        function updateVmiRow(section, idx, field, val) {
+            if (!Array.isArray(vmiState[section]) || !vmiState[section][idx]) return;
+            vmiState[section][idx][field] = val;
+            addAuditLog('DD VMI', `Updated ${section}[${idx}] ${field}`);
+        }
+
+        function resetVmiSheetConfirm() {
+            vmiState.aluminiumRows.forEach(r => { r.partNo = ''; r.lot = ''; r.operator = ''; });
+            vmiState.daidoRows.forEach(r => { r.partNo = ''; r.lot = ''; r.operator = ''; });
+            vmiState.packingRows.forEach(r => { r.partNo = ''; r.lot = ''; r.operator = ''; });
+            vmiState.supportRows.forEach(r => { r.person = ''; });
+            vmiState.takMalRows.forEach(r => { r.name = ''; r.remark = ''; });
+            renderVmiSheet();
+            addAuditLog('DD VMI', 'Cleared DD VMI sheet entries');
+            showToast('DD VMI sheet cleared');
         }
 
         function renderMobileCards() {
@@ -865,7 +1135,6 @@
                 const items = inventory.filter(i => i.category === cat);
                 if (items.length === 0) return;
 
-                // Section Header Banner for 2nd Rework & Balance Qty
                 if (cat === "WAITING REWORK NCP-2ND" || cat === "BALANCE QTY") {
                     const banner = document.createElement('tr');
                     banner.className = "bg-slate-600 text-white font-bold text-center";
@@ -883,10 +1152,8 @@
                     const tr = document.createElement('tr');
                     tr.className = "text-center";
                     const qty = (parseInt(item.lot) || 0) * (parseInt(item.lotSize) || 0);
-                    const isEmpty = (item.lot === 0 && !item.partNumber);
 
                     let html = '';
-                    // Vertical Category Cell (Rowspan on first row of group)
                     if (idx === 0) {
                         html += `<td rowspan="${items.length}" class="bg-slate-200 text-black font-bold border-black p-0 w-6">
                                     <div class="vertical-text mx-auto">${verticalLabel}</div>
@@ -1042,10 +1309,9 @@
         }
 
         function setLot(id, val) {
-            // Direct manual editing of TOTAL LOT is intentionally locked.
             const item = inventory.find(i => i.id === id);
             if (item) {
-                showToast(`TOTAL LOT is locked. Use DD (-1) or AQ (+1).`);
+                showToast(`TOTAL LOT is locked. Use DD or AQ.`);
             }
             renderMobileCards();
         }
@@ -1163,7 +1429,7 @@
 
         // Tab Switching
         function switchTab(tabName) {
-            ['mobile', 'report', 'logs', 'users'].forEach(t => {
+            ['mobile', 'report', 'vmi', 'logs', 'users'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.add('hidden');
                 const btn = document.getElementById(`tab-${t}`);
                 btn.classList.remove('border-blue-500', 'text-blue-400');
@@ -1175,7 +1441,11 @@
             activeBtn.classList.remove('border-transparent', 'text-slate-400');
             activeBtn.classList.add('border-blue-500', 'text-blue-400');
 
+            document.body.classList.remove('print-mode-ncp', 'print-mode-vmi');
+            document.body.classList.add(tabName === 'vmi' ? 'print-mode-vmi' : 'print-mode-ncp');
+
             if (tabName === 'report') renderPrintTable();
+            if (tabName === 'vmi') renderVmiSheet();
             if (tabName === 'logs') renderAuditLogs();
             if (tabName === 'users') renderUsersManagement();
         }
@@ -1192,10 +1462,10 @@
             renderUserDropdown();
             renderMobileCards();
             renderPrintTable();
+            renderVmiSheet();
             renderAuditLogs();
             renderUsersManagement();
             lucide.createIcons();
-            // Trigger Firebase sync if module is ready
             if (window.initFirebaseSync) {
                 window.initFirebaseSync();
             }
@@ -1244,6 +1514,7 @@
                     users: users,
                     inventory: inventory,
                     auditLogs: auditLogs,
+                    vmiState: vmiState,
                     updatedAt: Date.now()
                 });
                 updateSyncBadge("Live Synced");
@@ -1276,14 +1547,17 @@
                     if (Array.isArray(data.auditLogs)) {
                         auditLogs = data.auditLogs;
                     }
+                    if (data.vmiState && typeof data.vmiState === 'object') {
+                        vmiState = { ...vmiState, ...data.vmiState };
+                    }
                     renderUserDropdown();
                     renderMobileCards();
                     renderPrintTable();
+                    renderVmiSheet();
                     renderAuditLogs();
                     renderUsersManagement();
                     updateSyncBadge("Live Synced");
                 } else {
-                    // First time setup: push initial data to Firestore
                     pushToCloud();
                 }
             }, (err) => {
@@ -1292,7 +1566,6 @@
             });
         };
 
-        // Wrap existing mutation functions so every change saves to Firestore automatically
         const _origUpdateDate = window.updateDate;
         window.updateDate = function(val) {
             _origUpdateDate(val);
@@ -1353,7 +1626,24 @@
             pushToCloud();
         };
 
-        // Start listener immediately if DOM is already loaded
+        const _origUpdateVmiMeta = window.updateVmiMeta;
+        window.updateVmiMeta = function(field, val) {
+            _origUpdateVmiMeta(field, val);
+            pushToCloud();
+        };
+
+        const _origUpdateVmiRow = window.updateVmiRow;
+        window.updateVmiRow = function(section, idx, field, val) {
+            _origUpdateVmiRow(section, idx, field, val);
+            pushToCloud();
+        };
+
+        const _origResetVmiSheetConfirm = window.resetVmiSheetConfirm;
+        window.resetVmiSheetConfirm = function() {
+            _origResetVmiSheetConfirm();
+            pushToCloud();
+        };
+
         if (document.readyState === "complete" || document.readyState === "interactive") {
             window.initFirebaseSync();
         }
