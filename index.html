@@ -57,7 +57,6 @@
         }
         @media print {
             @page { size: A4 portrait; margin: 7mm; }
-            body.print-mode-wip { @page { size: A4 landscape; margin: 6mm; } }
             body { background-color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .no-print { display: none !important; }
             body.print-mode-ncp #view-vmi, body.print-mode-ncp #view-wip,
@@ -67,8 +66,31 @@
             .lift-card, .lift-btn, .picker-item { transform: none !important; box-shadow: none !important; }
             table.report-table th, table.report-table td { padding: 3px 5px !important; font-size: 10px !important; border: 1px solid #000 !important; }
             table.vmi-table th, table.vmi-table td { padding: 3px 5px !important; font-size: 9.5px !important; border: 1px solid #000 !important; }
-            body.print-mode-wip .print-container { min-height: 190mm; display: flex; flex-direction: column; justify-content: space-between; }
-            table.wip-table { table-layout: fixed !important; width: 100% !important; max-width: 100% !important; }
+            body.print-mode-wip .print-container { min-height: auto !important; display: block !important; }
+            body.print-mode-wip .print-container > div:first-child { justify-content: center !important; border-bottom: none !important; margin-bottom: 6px !important; }
+            body.print-mode-wip .print-container > div:first-child > div:first-child { display: none !important; }
+            body.print-mode-wip table.wip-table { table-layout: fixed !important; width: 100% !important; max-width: 100% !important; }
+            body.print-mode-wip table.wip-table:first-of-type th:nth-child(n+8),
+            body.print-mode-wip table.wip-table:first-of-type td:nth-child(n+8) { display: none !important; }
+            body.print-mode-wip table.wip-table:last-of-type th:nth-child(5),
+            body.print-mode-wip table.wip-table:last-of-type td:nth-child(5) { display: none !important; }
+            body.print-mode-wip tfoot { display: none !important; }
+            body.print-mode-wip #wipShipmentBody::after { content: ""; }
+            body.print-mode-wip table.wip-table:last-of-type { max-width: 100% !important; position: relative; }
+            body.print-mode-wip .print-container .space-y-2::after {
+                content: "";
+                display: block;
+                height: 44mm;
+                border: 1px solid #000;
+                border-top: none;
+                background: repeating-linear-gradient(
+                    to bottom,
+                    transparent 0,
+                    transparent calc(44mm / 6 - 1px),
+                    #000 calc(44mm / 6 - 1px),
+                    #000 calc(44mm / 6)
+                );
+            }
             table.wip-table th, table.wip-table td { padding: 4px 4px !important; font-size: 8.5px !important; border: 1px solid #000 !important; min-width: 0 !important; white-space: normal !important; word-break: break-word !important; }
             .wip-input { min-width: 0 !important; width: 100% !important; white-space: normal !important; border: none !important; background: transparent !important; padding: 0 !important; color: #000 !important; }
             .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; font-size: 9px !important; font-weight: 800; letter-spacing: 0.5px; }
