@@ -15,6 +15,46 @@
             background: radial-gradient(circle at top, #0f172a 0%, #060b19 65%, #020617 100%);
             color: #e2e8f0;
         }
+        /* Tactile Hover Lift & Glow (Screen only) */
+        @media (hover: hover) {
+            .lift-card {
+                transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+            }
+            .lift-card:hover {
+                transform: translateY(-3px) scale(1.008);
+                border-color: rgba(59, 130, 246, 0.55) !important;
+                box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.35), 0 0 0 1px rgba(96, 165, 250, 0.2);
+            }
+            .lift-btn {
+                transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+            }
+            .lift-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 22px -8px rgba(59, 130, 246, 0.45);
+                filter: brightness(1.06);
+            }
+            .lift-btn:active {
+                transform: translateY(0px) scale(0.97);
+            }
+            .picker-item {
+                transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            }
+            .picker-item:hover {
+                transform: translateY(-2px) translateX(2px);
+                border-color: rgba(56, 189, 248, 0.65) !important;
+                box-shadow: 0 10px 20px -10px rgba(14, 165, 233, 0.4);
+            }
+        }
+        .lift-card:focus-within {
+            border-color: rgba(56, 189, 248, 0.75) !important;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 12px 24px -10px rgba(2, 132, 199, 0.35);
+        }
+        .tab-btn {
+            transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+        }
+        .tab-btn:hover {
+            transform: translateY(-1px);
+        }
         @media print {
             @page { size: A4 portrait; margin: 7mm; }
             body { background-color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -22,7 +62,8 @@
             body.print-mode-ncp #view-vmi, body.print-mode-ncp #view-wip,
             body.print-mode-vmi #view-report, body.print-mode-vmi #view-wip,
             body.print-mode-wip #view-report, body.print-mode-wip #view-vmi { display: none !important; }
-            .print-container { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; }
+            .print-container { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; transform: none !important; }
+            .lift-card, .lift-btn, .picker-item { transform: none !important; box-shadow: none !important; }
             table.report-table th, table.report-table td { padding: 3px 5px !important; font-size: 10px !important; border: 1px solid #000 !important; }
             table.vmi-table th, table.vmi-table td { padding: 3px 5px !important; font-size: 9.5px !important; border: 1px solid #000 !important; }
             table.wip-table th, table.wip-table td { padding: 2.5px 4px !important; font-size: 8.5px !important; border: 1px solid #000 !important; }
@@ -46,7 +87,7 @@
 
     <!-- APP LOCK (MAIN LOGIN PIN) OVERLAY -->
     <div id="appLockOverlay" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 no-print">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs w-full p-6 text-center space-y-5">
+        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs w-full p-6 text-center space-y-5">
             <div class="mx-auto w-16 h-16 rounded-2xl overflow-hidden border border-slate-700 shadow-lg bg-black">
                 <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover">
             </div>
@@ -57,14 +98,14 @@
             <form onsubmit="submitAppLockPin(event)" class="space-y-3">
                 <input type="password" id="appLockPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <p id="appLockError" class="hidden text-xs font-semibold text-rose-400">Incorrect PIN. Please try again.</p>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg active:scale-95 transition">Unlock App</button>
+                <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg active:scale-95 transition">Unlock App</button>
             </form>
         </div>
     </div>
 
     <!-- ROLE / USER LOGIN GATE -->
     <div id="roleGateOverlay" class="fixed inset-0 z-[95] bg-slate-950/95 backdrop-blur-md hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-sm w-full p-6 space-y-5">
+        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-sm w-full p-6 space-y-5">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-700 bg-black shrink-0">
@@ -75,7 +116,7 @@
                         <p class="text-[11px] text-slate-400">Select your account & enter PIN</p>
                     </div>
                 </div>
-                <button type="button" onclick="logoutApp()" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock App">
+                <button type="button" onclick="logoutApp()" class="lift-btn p-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock App">
                     <i data-lucide="lock" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -100,7 +141,7 @@
                     <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">3. PIN Code</label>
                     <input type="password" id="roleGatePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <p id="roleGateError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for selected account.</p>
-                    <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg active:scale-95 transition">Login</button>
+                    <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg active:scale-95 transition">Login</button>
                 </div>
             </form>
         </div>
@@ -129,19 +170,19 @@
 
             <div class="flex items-center gap-2 flex-wrap">
                 <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-[11px] font-bold">
-                    <button type="button" onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors">EN</button>
-                    <button type="button" onclick="setLanguage('mm')" id="lang-mm" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">MM</button>
-                    <button type="button" onclick="setLanguage('my')" id="lang-my" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">MY</button>
+                    <button type="button" onclick="setLanguage('en')" id="lang-en" class="lift-btn px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors">EN</button>
+                    <button type="button" onclick="setLanguage('mm')" id="lang-mm" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">MM</button>
+                    <button type="button" onclick="setLanguage('my')" id="lang-my" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">MY</button>
                 </div>
 
-                <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                <div class="lift-card flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
                     <i data-lucide="user-circle" class="w-5 h-5 text-blue-400 shrink-0"></i>
                     <div class="flex flex-col flex-1 min-w-[120px]">
                         <span id="lblActiveUser" class="text-[10px] text-slate-400 uppercase font-semibold tracking-wider leading-none">Active User</span>
                         <select id="activeUserSelect" onchange="handleUserChange()" class="bg-transparent text-sm font-semibold text-white focus:outline-none cursor-pointer pr-2 mt-0.5"></select>
                     </div>
                     <span id="activeRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 border border-slate-600 uppercase">LOCKED</span>
-                    <button type="button" onclick="logoutApp()" class="ml-1 p-1 rounded-lg bg-slate-700/70 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock / Logout">
+                    <button type="button" onclick="logoutApp()" class="lift-btn ml-1 p-1 rounded-lg bg-slate-700/70 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock / Logout">
                         <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -181,18 +222,18 @@
         <!-- TAB 1: MOBILE UPDATE VIEW -->
         <section id="view-mobile" class="space-y-5 no-print">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div class="bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20">
+                <div class="lift-card bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20">
                     <p id="lblTotalLots" class="text-xs font-semibold text-blue-300/80 uppercase">Total Lots</p>
                     <p id="summaryTotalLot" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</p>
                 </div>
-                <div class="bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-cyan-500/20">
+                <div class="lift-card bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-cyan-500/20">
                     <p id="lblTotalQty" class="text-xs font-semibold text-cyan-300/80 uppercase">Total Qty (PCS)</p>
                     <p id="summaryTotalQty" class="text-2xl sm:text-3xl font-extrabold text-cyan-400 mt-1">0</p>
                 </div>
-                <div class="col-span-2 sm:col-span-1 bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20 flex flex-col justify-between">
+                <div class="lift-card col-span-2 sm:col-span-1 bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <p id="lblReportDate" class="text-xs font-semibold text-blue-300/80 uppercase">Report Date</p>
-                        <button type="button" onclick="openDatePicker()" class="text-blue-400 hover:text-blue-300 active:scale-95 transition p-1 -m-1 rounded-lg" title="Pick Date">
+                        <button type="button" onclick="openDatePicker()" class="lift-btn text-blue-400 hover:text-blue-300 active:scale-95 transition p-1 -m-1 rounded-lg" title="Pick Date">
                             <i data-lucide="calendar" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -204,16 +245,16 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
-                <div class="relative flex-1">
+                <div class="lift-card relative flex-1 rounded-2xl">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input type="text" id="searchInput" onfocus="openSearchDropdown()" oninput="renderMobileCards(); renderSearchDropdown();" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-3 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <div id="searchDropdown" class="hidden absolute left-0 right-0 top-full mt-2 z-30 bg-slate-900/98 border border-slate-700 rounded-2xl shadow-2xl max-h-64 overflow-y-auto p-1.5 space-y-1"></div>
                 </div>
-                <button type="button" onclick="openAddRowModal()" class="flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
+                <button type="button" onclick="openAddRowModal()" class="lift-btn flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span id="lblAddPartBtn">Add New Part / Row</span>
                 </button>
-                <button type="button" onclick="openReportAndPrint()" class="flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
+                <button type="button" onclick="openReportAndPrint()" class="lift-btn flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
                     <i data-lucide="printer" class="w-4 h-4"></i>
                     <span id="lblPrintNcpBtn">Print A4</span>
                 </button>
@@ -226,7 +267,7 @@
         <section id="view-report" class="hidden space-y-4">
             <div class="flex items-center justify-between bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
                 <div class="flex items-center gap-3">
-                    <button type="button" onclick="switchTab('mobile')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">
+                    <button type="button" onclick="switchTab('mobile')" class="lift-btn flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
                     </button>
                     <div>
@@ -234,7 +275,7 @@
                         <p class="text-xs text-slate-400">Ready to print on a single A4 portrait sheet</p>
                     </div>
                 </div>
-                <button type="button" onclick="printSheet('ncp')" class="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
+                <button type="button" onclick="printSheet('ncp')" class="lift-btn flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
                     <i data-lucide="printer" class="w-4 h-4"></i> Print A4
                 </button>
             </div>
@@ -285,9 +326,9 @@
                     <p class="text-xs text-slate-400">Independent sheet: Packing (Part + Lot), Visual Operator & TAK MAL (Absent)</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <button type="button" onclick="syncVmiDateToToday()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">Auto Date (Today)</button>
-                    <button type="button" onclick="resetVmiSheetConfirm()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">Clear Sheet</button>
-                    <button type="button" onclick="printSheet('vmi')" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
+                    <button type="button" onclick="syncVmiDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">Auto Date (Today)</button>
+                    <button type="button" onclick="resetVmiSheetConfirm()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">Clear Sheet</button>
+                    <button type="button" onclick="printSheet('vmi')" class="lift-btn flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
                         <i data-lucide="printer" class="w-4 h-4"></i> Print DD VMI A4
                     </button>
                 </div>
@@ -357,8 +398,8 @@
                     <p class="text-xs text-slate-400">Adding a Shipment automatically deducts from FG (store); deleting/editing restores & recalculates</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <button type="button" onclick="syncWipDateToToday()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">Auto Date (Today)</button>
-                    <button type="button" onclick="printSheet('wip')" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
+                    <button type="button" onclick="syncWipDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">Auto Date (Today)</button>
+                    <button type="button" onclick="printSheet('wip')" class="lift-btn flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
                         <i data-lucide="printer" class="w-4 h-4"></i> Print DD WIP A4
                     </button>
                 </div>
@@ -394,7 +435,7 @@
                 <div class="space-y-2 pt-1">
                     <div class="relative flex items-center justify-center">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border border-slate-900 bg-slate-100 px-6 py-1">SHIPMENT</h3>
-                        <button type="button" onclick="addShipmentRow()" class="no-print absolute right-0 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">+ Add Shipment</button>
+                        <button type="button" onclick="addShipmentRow()" class="lift-btn no-print absolute right-0 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">+ Add Shipment</button>
                     </div>
                     <table class="wip-table text-[10px] max-w-2xl mx-auto">
                         <thead>
@@ -414,13 +455,13 @@
 
         <!-- TAB 3: AUDIT LOG -->
         <section id="view-logs" class="hidden space-y-4 no-print">
-            <div class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
+            <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
                         <h2 id="lblLogsTitle" class="font-bold text-base text-slate-900">Admin Audit Log</h2>
                         <p id="lblLogsDesc" class="text-xs text-slate-500 mt-0.5">Tracks who updated which Part Number, with exact date and time.</p>
                     </div>
-                    <button type="button" onclick="clearLogsConfirm()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition self-start sm:self-auto">Clear Logs</button>
+                    <button type="button" onclick="clearLogsConfirm()" class="lift-btn px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition self-start sm:self-auto">Clear Logs</button>
                 </div>
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
                     <table class="w-full text-sm text-left">
@@ -441,7 +482,7 @@
 
         <!-- TAB 4: MANAGE USERS -->
         <section id="view-users" class="hidden space-y-4 no-print">
-            <div id="adminTitleSettingsCard" class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
+            <div id="adminTitleSettingsCard" class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
                 <div>
                     <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
                         <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i> App Title Settings (Admin Only)
@@ -450,11 +491,11 @@
                 </div>
                 <form onsubmit="handleSaveAppTitle(event)" class="flex flex-col sm:flex-row gap-2">
                     <input type="text" id="appTitleInput" required placeholder="NCP - WAITING REWORK DD" class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shrink-0">Save Name</button>
+                    <button type="submit" class="lift-btn px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shrink-0">Save Name</button>
                 </form>
             </div>
 
-            <div id="adminPinSettingsCard" class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
+            <div id="adminPinSettingsCard" class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div>
                     <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
                         <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i> PIN Security Settings (Admin Only)
@@ -483,12 +524,12 @@
                         <input type="text" id="pinWipInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-purple-200 bg-purple-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
                     </div>
                     <div class="col-span-2 sm:col-span-5 flex justify-end">
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Save PIN Changes</button>
+                        <button type="submit" class="lift-btn px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Save PIN Changes</button>
                     </div>
                 </form>
             </div>
 
-            <div class="bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
+            <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div>
                     <h2 id="lblUsersTitle" class="font-bold text-base text-slate-900 flex items-center gap-2">
                         <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i> Add New Operator / Leader
@@ -501,7 +542,7 @@
                         <option value="DD">DD Leader</option>
                         <option value="AQ">AQ Operator</option>
                     </select>
-                    <button type="submit" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">+ Add User</button>
+                    <button type="submit" class="lift-btn py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">+ Add User</button>
                 </form>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div class="space-y-2">
@@ -519,7 +560,7 @@
 
     <!-- Modals -->
     <div id="addRowModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
+        <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="font-bold text-base text-slate-900">Add New Part / Row</h3>
                 <button type="button" onclick="closeAddRowModal()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -563,15 +604,15 @@
                     </div>
                 </div>
                 <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="closeAddRowModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Save Part</button>
+                    <button type="button" onclick="closeAddRowModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+                    <button type="submit" class="lift-btn flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Save Part</button>
                 </div>
             </form>
         </div>
     </div>
 
     <div id="deletePartModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+        <div class="lift-card bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
             <div class="flex items-start gap-3">
                 <div class="bg-rose-500/20 p-2 rounded-xl text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-5 h-5"></i></div>
                 <div>
@@ -580,15 +621,15 @@
                 </div>
             </div>
             <div class="flex gap-2">
-                <button type="button" onclick="closeDeletePartModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
-                <button type="button" onclick="confirmDeletePart()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold">Delete</button>
+                <button type="button" onclick="closeDeletePartModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                <button type="button" onclick="confirmDeletePart()" class="lift-btn flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold">Delete</button>
             </div>
         </div>
     </div>
 
     <!-- Confirm Delete WIP Row / Shipment Modal -->
     <div id="deleteWipModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+        <div class="lift-card bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
             <div class="flex items-start gap-3">
                 <div class="bg-rose-500/20 p-2 rounded-xl text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-5 h-5"></i></div>
                 <div>
@@ -597,14 +638,14 @@
                 </div>
             </div>
             <div class="flex gap-2">
-                <button type="button" onclick="closeDeleteWipModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
-                <button type="button" onclick="confirmDeleteWip()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold">Delete</button>
+                <button type="button" onclick="closeDeleteWipModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                <button type="button" onclick="confirmDeleteWip()" class="lift-btn flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold">Delete</button>
             </div>
         </div>
     </div>
 
     <div id="adjustLotModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+        <div class="lift-card bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
             <div class="flex items-start justify-between gap-2">
                 <div>
                     <span id="adjustModalBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1">DD</span>
@@ -623,8 +664,8 @@
                     <input type="number" id="adjustModalInput" inputmode="numeric" pattern="[0-9]*" min="1" required placeholder="0" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="closeAdjustModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
-                    <button type="submit" id="adjustModalSubmitBtn" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-extrabold">Confirm</button>
+                    <button type="button" onclick="closeAdjustModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                    <button type="submit" id="adjustModalSubmitBtn" class="lift-btn flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-extrabold">Confirm</button>
                 </div>
             </form>
         </div>
@@ -644,7 +685,7 @@
             localStorage.setItem('ncp_lang', lang);
             ['en', 'mm', 'my'].forEach(code => {
                 const btn = document.getElementById(`lang-${code}`);
-                if (btn) btn.className = code === lang ? 'px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors' : 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors';
+                if (btn) btn.className = code === lang ? 'lift-btn px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors' : 'lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors';
             });
             ['lblActiveUser','lblTabMobile','lblTabVmi','lblTabWip','lblTabLogs','lblTabUsers','lblTotalLots','lblTotalQty','lblReportDate','lblAddPartBtn','lblPrintNcpBtn','lblLogsTitle','lblLogsDesc','lblUsersTitle','lblUsersDesc'].forEach(id => {
                 const el = document.getElementById(id);
@@ -809,7 +850,7 @@
             roleCards.innerHTML = roles.map(r => {
                 const isSelected = selectedGateRole === r.key;
                 const count = users.filter(u => String(u.role || '').toUpperCase() === r.key).length;
-                return `<button type="button" onclick="selectRoleGateRole('${r.key}')" class="w-full text-left p-3 rounded-2xl border transition flex items-center gap-2.5 ${isSelected ? 'bg-slate-800 border-blue-500 ring-2 ring-blue-500/40' : 'bg-slate-950/90 border-slate-800 hover:bg-slate-800/70'}">
+                return `<button type="button" onclick="selectRoleGateRole('${r.key}')" class="picker-item w-full text-left p-3 rounded-2xl border transition flex items-center gap-2.5 ${isSelected ? 'bg-slate-800 border-blue-500 ring-2 ring-blue-500/40' : 'bg-slate-950/90 border-slate-800 hover:bg-slate-800/70'}">
                     <div class="w-9 h-9 rounded-xl bg-slate-900 border ${r.accent} flex items-center justify-center shrink-0">
                         <i data-lucide="user" class="w-4 h-4"></i>
                     </div>
@@ -865,7 +906,7 @@
             }
             list.innerHTML = filtered.map(u => {
                 const active = sel.value === u.id;
-                return `<button type="button" onclick="pickRoleGateUser('${u.id}')" class="w-full px-3.5 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition ${active ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-950/95 border-slate-800 hover:bg-slate-800/80 text-slate-100'}">
+                return `<button type="button" onclick="pickRoleGateUser('${u.id}')" class="picker-item w-full px-3.5 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition ${active ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-950/95 border-slate-800 hover:bg-slate-800/80 text-slate-100'}">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
                             <i data-lucide="user" class="w-4 h-4 text-slate-300"></i>
@@ -1040,7 +1081,7 @@
                 return;
             }
 
-            dropdown.innerHTML = list.map(entry => `<button type="button" onmousedown="event.preventDefault(); selectSearchPart('${escapeAttr(entry.partNumber)}')" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between gap-2 text-left transition">
+            dropdown.innerHTML = list.map(entry => `<button type="button" onmousedown="event.preventDefault(); selectSearchPart('${escapeAttr(entry.partNumber)}')" class="picker-item w-full px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between gap-2 text-left transition">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
                         <i data-lucide="package" class="w-3.5 h-3.5 text-blue-300"></i>
@@ -1204,7 +1245,7 @@
                 html += `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${cat}</h2><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
                 items.forEach(item => {
                     const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
-                    html += `<div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
+                    html += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
                         <div class="flex items-start justify-between gap-2">
                             <div><div class="font-extrabold text-base text-white">${item.partNumber || '(Empty Row)'}</div>
                             <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
@@ -1217,13 +1258,13 @@
                             <div class="text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Total PCS</div><div class="text-lg font-extrabold text-cyan-400 tabular-nums">${formatNumber(qty)}</div></div>
                         </div>
                         <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-2.5 flex items-center gap-2">
-                            <button type="button" onclick="openAdjustModal(${item.id}, 'DD')" class="px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${t('ddAction')}</span></button>
+                            <button type="button" onclick="openAdjustModal(${item.id}, 'DD')" class="lift-btn px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${t('ddAction')}</span></button>
                             <div class="flex-1 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div><input type="number" inputmode="numeric" value="${item.lot}" onchange="setLot(${item.id}, this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none"></div>
-                            <button type="button" onclick="openAdjustModal(${item.id}, 'AQ')" class="px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">AQ<br><span class="text-[10px]">${t('aqAction')}</span></button>
+                            <button type="button" onclick="openAdjustModal(${item.id}, 'AQ')" class="lift-btn px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">AQ<br><span class="text-[10px]">${t('aqAction')}</span></button>
                         </div>
                         <div class="flex items-center gap-2">
                             <input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="${t('remarkPlaceholder')}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-                            <button type="button" onclick="openDeletePartModal(${item.id})" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            <button type="button" onclick="openDeletePartModal(${item.id})" class="lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </div>
                     </div>`;
                 });
@@ -1246,7 +1287,7 @@
             document.getElementById('adjustModalLabel').textContent = isDd ? t('ddModalLabel') : t('aqModalLabel');
             const btn = document.getElementById('adjustModalSubmitBtn');
             btn.textContent = isDd ? t('ddConfirm') : t('aqConfirm');
-            btn.className = isDd ? 'flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold' : 'flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold';
+            btn.className = isDd ? 'lift-btn flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold' : 'lift-btn flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold';
             const input = document.getElementById('adjustModalInput'); input.value = '';
             document.getElementById('adjustLotModal').classList.remove('hidden'); setTimeout(() => input.focus(), 50);
         }
@@ -1319,7 +1360,7 @@
             document.getElementById('wipDate').value = wipState.date || getTodayFormatted();
             let html = '';
             ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
-                html += `<tr class="bg-slate-200 text-slate-900 font-extrabold"><td colspan="10" class="px-2 py-1 text-left">${groupName}</td><td class="p-0.5 text-center no-print"><button type="button" onclick="addWipRow('${escapeAttr(groupName)}')" class="px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[9px] font-bold">+ P/N</button></td></tr>`;
+                html += `<tr class="bg-slate-200 text-slate-900 font-extrabold"><td colspan="10" class="px-2 py-1 text-left">${groupName}</td><td class="p-0.5 text-center no-print"><button type="button" onclick="addWipRow('${escapeAttr(groupName)}')" class="lift-btn px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[9px] font-bold">+ P/N</button></td></tr>`;
                 wipState.rows.filter(r => r.group === groupName).forEach(row => {
                     const idx = wipState.rows.findIndex(r => r.sn === row.sn);
                     const shipped = getShippedQtyForPn(row.pn);
@@ -1358,7 +1399,7 @@
             renderPinSettings();
             const dd = document.getElementById('ddUsersList'), aq = document.getElementById('aqUsersList');
             if (!dd || !aq) return;
-            const renderList = role => users.filter(u=>u.role===role).map(u=>`<div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-sm font-bold text-slate-800">${u.name}</span><button type="button" onclick="removeUser('${u.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800">Remove</button></div>`).join('') || `<p class="text-xs text-slate-400">None</p>`;
+            const renderList = role => users.filter(u=>u.role===role).map(u=>`<div class="picker-item flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-sm font-bold text-slate-800">${u.name}</span><button type="button" onclick="removeUser('${u.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800">Remove</button></div>`).join('') || `<p class="text-xs text-slate-400">None</p>`;
             dd.innerHTML = renderList('DD'); aq.innerHTML = renderList('AQ');
         }
         function handleAddUser(e) { e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Add User: Admin only')) return; const n = document.getElementById('newUserName').value.trim(), r = document.getElementById('newUserRole').value; if (!n) return; users.push({id:'u-'+Date.now(),name:n,role:r}); document.getElementById('newUserName').value=''; renderUserDropdown(); renderUsersManagement(); addAuditLog('USERS', `Added ${r}: ${n}`); showToast(`Added ${n}`); }
