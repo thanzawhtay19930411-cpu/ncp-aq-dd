@@ -34,7 +34,11 @@
                 display: block !important;
             }
             body.print-mode-ncp #view-vmi,
-            body.print-mode-vmi #view-report {
+            body.print-mode-ncp #view-wip,
+            body.print-mode-vmi #view-report,
+            body.print-mode-vmi #view-wip,
+            body.print-mode-wip #view-report,
+            body.print-mode-wip #view-vmi {
                 display: none !important;
             }
             .print-container {
@@ -55,7 +59,12 @@
                 font-size: 9.5px !important;
                 border: 1px solid #000 !important;
             }
-            .vmi-input {
+            table.wip-table th, table.wip-table td {
+                padding: 2.5px 4px !important;
+                font-size: 8.5px !important;
+                border: 1px solid #000 !important;
+            }
+            .vmi-input, .wip-input {
                 border: none !important;
                 background: transparent !important;
                 padding: 0 !important;
@@ -71,14 +80,13 @@
                 letter-spacing: 0.5px;
             }
         }
-        /* Vertical text for screen preview as well */
         .vertical-text {
             writing-mode: vertical-rl;
             transform: rotate(180deg);
             text-align: center;
             white-space: nowrap;
         }
-        table.report-table, table.vmi-table {
+        table.report-table, table.vmi-table, table.wip-table {
             border-collapse: collapse;
             width: 100%;
         }
@@ -88,16 +96,24 @@
         table.vmi-table th, table.vmi-table td {
             border: 1px solid #0f172a;
         }
-        /* PART NUMBER ကော်လံအတွက် လိုင်းဖြူထင်ရှားစေရန် */
+        table.wip-table th, table.wip-table td {
+            border: 1px solid #1e293b;
+        }
+        table.wip-table th {
+            border-right: 1px solid #64748b !important;
+            border-bottom: 1px solid #0f172a !important;
+        }
+        table.wip-table td {
+            border: 1px solid #334155 !important;
+        }
         table.report-table td.part-num-cell {
             border-bottom: 1px solid #e2e8f0 !important;
             border-top: 1px solid #e2e8f0 !important;
         }
-        /* Hide number input arrows */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
         input[type=number] {
             -moz-appearance: textfield;
@@ -129,7 +145,6 @@
 
             <!-- Current User Selector -->
             <div class="flex items-center gap-2 flex-wrap">
-                <!-- Language Switcher (Default: EN) -->
                 <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-[11px] font-bold">
                     <button type="button" onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors">EN</button>
                     <button type="button" onclick="setLanguage('mm')" id="lang-mm" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">MM</button>
@@ -140,9 +155,7 @@
                     <i data-lucide="user-circle" class="w-5 h-5 text-blue-400 shrink-0"></i>
                     <div class="flex flex-col flex-1 min-w-[120px]">
                         <span id="lblActiveUser" class="text-[10px] text-slate-400 uppercase font-semibold tracking-wider leading-none">Active User</span>
-                        <select id="activeUserSelect" onchange="handleUserChange()" class="bg-transparent text-sm font-semibold text-white focus:outline-none cursor-pointer pr-2 mt-0.5">
-                            <!-- Populated via JS -->
-                        </select>
+                        <select id="activeUserSelect" onchange="handleUserChange()" class="bg-transparent text-sm font-semibold text-white focus:outline-none cursor-pointer pr-2 mt-0.5"></select>
                     </div>
                     <span id="activeRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase">
                         ADMIN
@@ -165,6 +178,10 @@
                 <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                 <span id="lblTabVmi">DD VMI</span>
             </button>
+            <button onclick="switchTab('wip')" id="tab-wip" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+                <span id="lblTabWip">DD WIP</span>
+            </button>
             <button onclick="switchTab('logs')" id="tab-logs" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
                 <i data-lucide="history" class="w-4 h-4"></i>
                 <span id="lblTabLogs">Audit Log (History)</span>
@@ -179,7 +196,7 @@
     <!-- Main Content Container -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5">
 
-        <!-- Notification Toast -->
+        <!-- Notification Toast (Centered) -->
         <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 scale-90 opacity-0 pointer-events-none transition-all duration-200 bg-slate-900/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-emerald-500/40 flex items-center gap-2.5 max-w-[90vw] no-print">
             <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
             <span id="toastMsg" class="text-sm font-semibold text-center">Updated successfully</span>
@@ -187,7 +204,6 @@
 
         <!-- TAB 1: MOBILE UPDATE VIEW (AQ & DD) -->
         <section id="view-mobile" class="space-y-5 no-print">
-            <!-- Quick Summary Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div class="bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20">
                     <p id="lblTotalLots" class="text-xs font-semibold text-blue-300/80 uppercase">Total Lots</p>
@@ -211,7 +227,6 @@
                 </div>
             </div>
 
-            <!-- Search & Add Part Controls -->
             <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -223,7 +238,6 @@
                 </button>
             </div>
 
-            <!-- Mobile Cards List -->
             <div id="mobileCardsContainer" class="space-y-6"></div>
         </section>
 
@@ -332,12 +346,10 @@
                     <tbody id="vmiMainBody"></tbody>
                 </table>
 
-                <!-- VMI / IDL GROUP -->
                 <table class="vmi-table text-[11px] -mt-px">
                     <tbody id="vmiGroupBody"></tbody>
                 </table>
 
-                <!-- PACKING (Formerly OTHERS) -->
                 <table class="vmi-table text-[11px] -mt-px">
                     <thead>
                         <tr class="bg-slate-300 text-black font-extrabold">
@@ -350,12 +362,10 @@
                     <tbody id="vmiPackingBody"></tbody>
                 </table>
 
-                <!-- SUPPORT A / B / C -->
                 <table class="vmi-table text-[11px] -mt-px">
                     <tbody id="vmiSupportBody"></tbody>
                 </table>
 
-                <!-- TAK MAL (Absent List) -->
                 <table class="vmi-table text-[11px] -mt-px">
                     <thead>
                         <tr class="bg-slate-700 text-white font-extrabold">
@@ -366,6 +376,76 @@
                     </thead>
                     <tbody id="vmiTakMalBody"></tbody>
                 </table>
+            </div>
+        </section>
+
+        <!-- TAB 2C: SEPARATE DD WIP STOCK & SHIPMENT A4 SHEET -->
+        <section id="view-wip" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-white">DD WIP — Stock, FG Store & Shipment</h2>
+                    <p class="text-xs text-slate-400">Adding a Shipment automatically deducts from FG (store); deleting/editing restores & recalculates</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="syncWipDateToToday()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">
+                        Auto Date (Today)
+                    </button>
+                    <button type="button" onclick="printSheet('wip')" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        Print DD WIP A4
+                    </button>
+                </div>
+            </div>
+
+            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto space-y-4">
+                <div class="flex items-center justify-between border-b-2 border-black pb-1.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress & FG Store</div>
+                    <div class="text-xs font-extrabold">
+                        DATE :
+                        <input id="wipDate" type="text" onchange="updateWipDate(this.value)" class="wip-input font-extrabold w-28 text-right" placeholder="24/12/2026">
+                    </div>
+                </div>
+
+                <table class="wip-table text-[10px]">
+                    <thead>
+                        <tr class="bg-slate-800 text-white font-bold">
+                            <th class="w-8 p-1">S/N</th>
+                            <th class="p-1 text-left min-w-[140px]">P/N</th>
+                            <th class="p-1 text-right">A/W (VMI)</th>
+                            <th class="p-1 text-right">A/W (packing)</th>
+                            <th class="p-1 text-right">(FG) waiting send to store</th>
+                            <th class="p-1 text-right">FG (store)</th>
+                            <th class="p-1 text-right">Balance Stock</th>
+                            <th class="p-1 text-right">On Hand</th>
+                            <th class="p-1 text-right">A.W Rework</th>
+                            <th class="p-1 text-right bg-slate-900">DD WIP</th>
+                            <th class="p-1 w-12 no-print">Del</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wipTableBody"></tbody>
+                </table>
+
+                <!-- SHIPMENT SECTION -->
+                <div class="space-y-2 pt-1">
+                    <div class="relative flex items-center justify-center">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border border-slate-900 bg-slate-100 px-6 py-1">SHIPMENT</h3>
+                        <button type="button" onclick="addShipmentRow()" class="no-print absolute right-0 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                            + Add Shipment
+                        </button>
+                    </div>
+                    <table class="wip-table text-[10px] max-w-2xl mx-auto">
+                        <thead>
+                            <tr class="bg-slate-700 text-white font-bold">
+                                <th class="p-1 w-24">Date</th>
+                                <th class="p-1 w-32">P/N</th>
+                                <th class="p-1 w-28">Location</th>
+                                <th class="p-1 w-28 text-right">Total Qty(Pcs)</th>
+                                <th class="p-1 w-14 no-print">Del</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wipShipmentBody"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -546,6 +626,7 @@
                 tabMobile: 'Update Lots (AQ/DD)',
                 tabReport: 'A4 Report & Print',
                 tabVmi: 'DD VMI',
+                tabWip: 'DD WIP',
                 tabLogs: 'Audit Log (History)',
                 tabUsers: 'Manage Users',
                 totalLots: 'Total Lots',
@@ -562,8 +643,6 @@
                 aqModalLabel: 'Add Lots (+)',
                 ddConfirm: 'Deduct',
                 aqConfirm: 'Add',
-                cancel: 'Cancel',
-                current: 'Current',
                 logsTitle: 'Admin Audit Log',
                 logsDesc: 'Tracks who updated which Part Number, with exact date and time.',
                 usersTitle: 'Add New Operator / Leader',
@@ -574,6 +653,7 @@
                 tabMobile: 'Lot ပြင်ရန် (AQ/DD)',
                 tabReport: 'A4 Report & Print',
                 tabVmi: 'DD VMI',
+                tabWip: 'DD WIP',
                 tabLogs: 'မှတ်တမ်း (History)',
                 tabUsers: 'အသုံးပြုသူများ',
                 totalLots: 'စုစုပေါင်း Lot',
@@ -590,8 +670,6 @@
                 aqModalLabel: 'ပေါင်းမည့် Lot (+)',
                 ddConfirm: 'Auto နှုတ်မယ်',
                 aqConfirm: 'Auto ပေါင်းမယ်',
-                cancel: 'ပယ်ဖျက်',
-                current: 'လက်ရှိ',
                 logsTitle: 'Admin Audit Log (မှတ်တမ်း)',
                 logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။',
                 usersTitle: 'Operator / Leader အသစ်ထည့်ရန်',
@@ -602,6 +680,7 @@
                 tabMobile: 'Kemas Kini Lot (AQ/DD)',
                 tabReport: 'Laporan A4 & Cetak',
                 tabVmi: 'DD VMI',
+                tabWip: 'DD WIP',
                 tabLogs: 'Log Audit (Sejarah)',
                 tabUsers: 'Urus Pengguna',
                 totalLots: 'Jumlah Lot',
@@ -618,8 +697,6 @@
                 aqModalLabel: 'Tambah Lot (+)',
                 ddConfirm: 'Tolak',
                 aqConfirm: 'Tambah',
-                cancel: 'Batal',
-                current: 'Semasa',
                 logsTitle: 'Log Audit Admin',
                 logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.',
                 usersTitle: 'Tambah Operator / Ketua Baru',
@@ -639,17 +716,16 @@
             ['en', 'mm', 'my'].forEach(code => {
                 const btn = document.getElementById(`lang-${code}`);
                 if (!btn) return;
-                if (code === lang) {
-                    btn.className = 'px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors';
-                } else {
-                    btn.className = 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors';
-                }
+                btn.className = code === lang
+                    ? 'px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors'
+                    : 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors';
             });
 
             document.getElementById('lblActiveUser').textContent = t('activeUser');
             document.getElementById('lblTabMobile').textContent = t('tabMobile');
             document.getElementById('lblTabReport').textContent = t('tabReport');
             document.getElementById('lblTabVmi').textContent = t('tabVmi');
+            document.getElementById('lblTabWip').textContent = t('tabWip');
             document.getElementById('lblTabLogs').textContent = t('tabLogs');
             document.getElementById('lblTabUsers').textContent = t('tabUsers');
             document.getElementById('lblTotalLots').textContent = t('totalLots');
@@ -666,8 +742,9 @@
         }
 
         let reportDate = "24/12/2026";
+        let pendingDeletePartId = null;
+        let adjustContext = { id: null, mode: 'DD' };
 
-        // Separate DD VMI Shiftly Task Status state (does not touch NCP inventory)
         let vmiState = {
             shift: "MORNING",
             preparedTo: "ZUL",
@@ -706,21 +783,44 @@
             ]
         };
 
+        let wipState = {
+            date: "24/12/2026",
+            rows: [
+                { sn: 1, group: "ALU (SEAGATE)", pn: "100528900", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 79200, balanceStock: 1332, onHand: 0, awRework: 0 },
+                { sn: 2, group: "ALU (SEAGATE)", pn: "728395100", awVmi: 0, awPacking: 60450, fgWaiting: 30600, fgStore: 57600, balanceStock: 0, onHand: 37620, awRework: 0 },
+                { sn: 3, group: "ALU (WD)", pn: "13G0724", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 612, onHand: 0, awRework: 0 },
+                { sn: 4, group: "ALU (WD)", pn: "OF42956", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
+                { sn: 5, group: "ALU (WD)", pn: "OF40961", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
+                { sn: 6, group: "ALU (WD)", pn: "M041-0028", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 171000, balanceStock: 993, onHand: 0, awRework: 0 },
+                { sn: 7, group: "ALU (WD)", pn: "M041-00003", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1467, onHand: 76908, awRework: 0 },
+                { sn: 8, group: "ALU (WD)", pn: "M041-00003 (thickness control)", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 45000, balanceStock: 1287, onHand: 0, awRework: 0 },
+                { sn: 9, group: "ALU (TOSHIBA)", pn: "GMB4010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1048, onHand: 0, awRework: 0 },
+                { sn: 10, group: "ALU (TOSHIBA)", pn: "GMB8010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1463, onHand: 0, awRework: 0 },
+                { sn: 11, group: "ALU (TOSHIBA)", pn: "GMBB010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 161, onHand: 0, awRework: 0 },
+                { sn: 12, group: "ALU (TOSHIBA)", pn: "GMA1010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
+                { sn: 13, group: "ALU (TOSHIBA)", pn: "GMA3010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1725, onHand: 0, awRework: 0 },
+                { sn: 14, group: "DAIDO", pn: "76599-202", awVmi: 1300, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 216, onHand: 0, awRework: 0 },
+                { sn: 15, group: "DAIDO", pn: "OF42957", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
+                { sn: 16, group: "DAIDO", pn: "OF45591", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 }
+            ],
+            shipments: [
+                { id: 'sh-1', date: '24-12-26', pn: '100528900', location: 'DWZ', qty: 57600 },
+                { id: 'sh-2', date: '24-12-26', pn: 'GMB4010', location: 'Ebel', qty: 57600 }
+            ]
+        };
+
         let users = [
             { id: 'u-admin', name: 'Admin', role: 'ADMIN' },
-            // DD Leaders
             { id: 'u-dd-1', name: 'ချစ်ဦး', role: 'DD' },
             { id: 'u-dd-2', name: 'Aswad', role: 'DD' },
             { id: 'u-dd-3', name: 'Naim', role: 'DD' },
             { id: 'u-dd-4', name: 'Remam', role: 'DD' },
-            // AQ Operators
             { id: 'u-aq-1', name: 'KAKA SITI', role: 'AQ' },
             { id: 'u-aq-2', name: 'YAYA', role: 'AQ' }
         ];
 
         let activeUserId = 'u-admin';
 
-        // Audit Logs array
         let auditLogs = [
             {
                 id: 'log-init',
@@ -732,7 +832,6 @@
             }
         ];
 
-        // Category Order: ALUMINIUM SPACER moved to the very bottom as requested
         const CATEGORY_ORDER = [
             "TITANIUM",
             "DAIDO",
@@ -742,7 +841,6 @@
         ];
 
         let inventory = [
-            // --- TITANIUM ---
             { id: 1, category: "TITANIUM", partNumber: "1601-Ti", lot: 32, location: "DD", lotSize: 1300, remark: "" },
             { id: 2, category: "TITANIUM", partNumber: "FD010-Ti", lot: 191, location: "DD", lotSize: 1300, remark: "" },
             { id: 3, category: "TITANIUM", partNumber: "1600-Ti", lot: 330, location: "DD", lotSize: 1300, remark: "" },
@@ -753,13 +851,9 @@
             { id: 8, category: "TITANIUM", partNumber: "M041-016", lot: 13, location: "DD", lotSize: 1300, remark: "" },
             { id: 9, category: "TITANIUM", partNumber: "89500", lot: 2, location: "DD", lotSize: 1300, remark: "" },
             { id: 10, category: "TITANIUM", partNumber: "M041-021", lot: 1, location: "DD", lotSize: 1300, remark: "" },
-
-            // --- DAIDO ---
             { id: 11, category: "DAIDO", partNumber: "76599-Daido", lot: 33, location: "DD", lotSize: 800, remark: "" },
             { id: 12, category: "DAIDO", partNumber: "OF42957-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
             { id: 13, category: "DAIDO", partNumber: "0F45591-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
-
-            // --- WAITING REWORK NCP-2ND ---
             { id: 14, category: "WAITING REWORK NCP-2ND", partNumber: "1600-Ti", lot: 30, location: "DD", lotSize: 1300, remark: "" },
             { id: 15, category: "WAITING REWORK NCP-2ND", partNumber: "1602-Ti", lot: 14, location: "DD", lotSize: 1300, remark: "" },
             { id: 16, category: "WAITING REWORK NCP-2ND", partNumber: "FD010-Ti", lot: 4, location: "DD", lotSize: 1300, remark: "" },
@@ -767,12 +861,8 @@
             { id: 18, category: "WAITING REWORK NCP-2ND", partNumber: "M041-016", lot: 6, location: "DD", lotSize: 1300, remark: "" },
             { id: 19, category: "WAITING REWORK NCP-2ND", partNumber: "89500", lot: 24, location: "DD", lotSize: 1300, remark: "" },
             { id: 20, category: "WAITING REWORK NCP-2ND", partNumber: "1601-Ti", lot: 3, location: "DD", lotSize: 1300, remark: "" },
-
-            // --- BALANCE QTY ---
             { id: 21, category: "BALANCE QTY", partNumber: "", lot: 0, location: "", lotSize: 1300, remark: "" },
             { id: 22, category: "BALANCE QTY", partNumber: "", lot: 0, location: "", lotSize: 1300, remark: "" },
-
-            // --- ALUMINIUM SPACER (Moved to Bottom) ---
             { id: 23, category: "ALUMINIUM SPACER", partNumber: "A3010", lot: 0, location: "", lotSize: 1300, remark: "" },
             { id: 24, category: "ALUMINIUM SPACER", partNumber: "B4010", lot: 0, location: "", lotSize: 1300, remark: "" },
             { id: 25, category: "ALUMINIUM SPACER", partNumber: "BB010", lot: 0, location: "", lotSize: 1300, remark: "" },
@@ -857,12 +947,16 @@
             return Number(num || 0).toLocaleString('en-US');
         }
 
+        function escapeAttr(val) {
+            return String(val || '').replace(/"/g, '&quot;');
+        }
+
         function calculateTotals() {
             let totalLot = 0;
             let totalQty = 0;
             inventory.forEach(item => {
-                const l = parseInt(item.lot) || 0;
-                const s = parseInt(item.lotSize) || 0;
+                const l = parseInt(item.lot, 10) || 0;
+                const s = parseInt(item.lotSize, 10) || 0;
                 totalLot += l;
                 totalQty += (l * s);
             });
@@ -945,18 +1039,258 @@
         }
 
         function printSheet(mode) {
-            document.body.classList.remove('print-mode-ncp', 'print-mode-vmi');
-            document.body.classList.add(mode === 'vmi' ? 'print-mode-vmi' : 'print-mode-ncp');
+            document.body.classList.remove('print-mode-ncp', 'print-mode-vmi', 'print-mode-wip');
+            if (mode === 'vmi') document.body.classList.add('print-mode-vmi');
+            else if (mode === 'wip') document.body.classList.add('print-mode-wip');
+            else document.body.classList.add('print-mode-ncp');
             window.print();
         }
 
         // ==========================================
-        // 3. DD VMI SEPARATE SHEET RENDER & MUTATIONS
+        // 3. MOBILE CARDS RENDER & MUTATIONS
         // ==========================================
-        function escapeAttr(val) {
-            return String(val || '').replace(/"/g, '&quot;');
+        function renderMobileCards() {
+            const container = document.getElementById('mobileCardsContainer');
+            if (!container) return;
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+            const grouped = {};
+            CATEGORY_ORDER.forEach(cat => { grouped[cat] = []; });
+            inventory.forEach(item => {
+                if (!grouped[item.category]) grouped[item.category] = [];
+                if (!q || (item.partNumber || '').toLowerCase().includes(q) || (item.remark || '').toLowerCase().includes(q)) {
+                    grouped[item.category].push(item);
+                }
+            });
+
+            let html = '';
+            CATEGORY_ORDER.forEach(cat => {
+                const items = grouped[cat] || [];
+                if (items.length === 0) return;
+                const catLots = items.reduce((s, i) => s + (parseInt(i.lot, 10) || 0), 0);
+
+                html += `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between px-1">
+                            <h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2">
+                                <span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>
+                                ${cat}
+                            </h2>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                `;
+
+                items.forEach(item => {
+                    const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
+                    html += `
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-extrabold text-base text-white">${item.partNumber || '(Empty Row)'}</div>
+                                    <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
+                                        <select onchange="updateField(${item.id}, 'location', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-200">
+                                            <option value="" ${item.location === '' ? 'selected' : ''}>Loc: -</option>
+                                            <option value="DD" ${item.location === 'DD' ? 'selected' : ''}>Loc: DD</option>
+                                            <option value="AQ" ${item.location === 'AQ' ? 'selected' : ''}>Loc: AQ</option>
+                                        </select>
+                                        <span>Size: ${formatNumber(item.lotSize)}</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[10px] font-bold uppercase text-slate-400">Total PCS</div>
+                                    <div class="text-lg font-extrabold text-cyan-400 tabular-nums">${formatNumber(qty)}</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-2.5 flex items-center gap-2">
+                                <button type="button" onclick="openAdjustModal(${item.id}, 'DD')" class="px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">
+                                    DD<br><span class="text-[10px]">${t('ddAction')}</span>
+                                </button>
+                                <div class="flex-1 text-center">
+                                    <div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div>
+                                    <input type="number" inputmode="numeric" value="${item.lot}" onchange="setLot(${item.id}, this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none">
+                                </div>
+                                <button type="button" onclick="openAdjustModal(${item.id}, 'AQ')" class="px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">
+                                    AQ<br><span class="text-[10px]">${t('aqAction')}</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="${t('remarkPlaceholder')}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                <button type="button" onclick="openDeletePartModal(${item.id})" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            });
+
+            container.innerHTML = html || `<div class="text-center text-slate-400 py-8 text-sm">No matching parts found.</div>`;
+            updateSummaries();
+            lucide.createIcons();
         }
 
+        function openAdjustModal(id, mode) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            adjustContext = { id, mode };
+            const isDd = mode === 'DD';
+            document.getElementById('adjustModalBadge').textContent = mode;
+            document.getElementById('adjustModalBadge').className = isDd
+                ? 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                : 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 bg-blue-500/20 text-blue-300 border border-blue-500/30';
+            document.getElementById('adjustModalTitle').textContent = isDd ? t('ddModalTitle') : t('aqModalTitle');
+            document.getElementById('adjustModalPart').textContent = `Part: ${item.partNumber || '(Empty Row)'}`;
+            document.getElementById('adjustModalCurrent').textContent = formatNumber(item.lot);
+            document.getElementById('adjustModalLabel').textContent = isDd ? t('ddModalLabel') : t('aqModalLabel');
+            const submitBtn = document.getElementById('adjustModalSubmitBtn');
+            submitBtn.textContent = isDd ? t('ddConfirm') : t('aqConfirm');
+            submitBtn.className = isDd
+                ? 'flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold'
+                : 'flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold';
+            const input = document.getElementById('adjustModalInput');
+            input.value = '';
+            document.getElementById('adjustLotModal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeAdjustModal() {
+            document.getElementById('adjustLotModal').classList.add('hidden');
+            adjustContext = { id: null, mode: 'DD' };
+        }
+
+        function submitAdjustModal(e) {
+            e.preventDefault();
+            const val = parseInt(document.getElementById('adjustModalInput').value, 10);
+            if (!val || val <= 0 || adjustContext.id === null) return;
+            const delta = adjustContext.mode === 'DD' ? -val : val;
+            adjustLot(adjustContext.id, delta);
+            closeAdjustModal();
+        }
+
+        function adjustLot(id, delta) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            const prev = parseInt(item.lot, 10) || 0;
+            const next = Math.max(0, prev + delta);
+            item.lot = next;
+            item.location = delta < 0 ? 'DD' : 'AQ';
+            renderMobileCards();
+            addAuditLog(item.partNumber, `${delta < 0 ? 'DD Deduct' : 'AQ Add'} ${Math.abs(delta)} (${prev} → ${next})`);
+            showToast(`${item.partNumber}: ${next} Lots`);
+        }
+
+        function setLot(id, val) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            const prev = parseInt(item.lot, 10) || 0;
+            const next = Math.max(0, parseInt(val, 10) || 0);
+            item.lot = next;
+            renderMobileCards();
+            addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`);
+        }
+
+        function updateField(id, field, val) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            item[field] = val;
+            renderMobileCards();
+            addAuditLog(item.partNumber, `Updated ${field}: ${val}`);
+        }
+
+        function openAddRowModal() {
+            document.getElementById('addRowModal').classList.remove('hidden');
+        }
+
+        function closeAddRowModal() {
+            document.getElementById('addRowModal').classList.add('hidden');
+        }
+
+        function handleAddRow(e) {
+            e.preventDefault();
+            const category = document.getElementById('newPartCategory').value;
+            const partNumber = document.getElementById('newPartNumber').value.trim();
+            const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value, 10) || 0);
+            const lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value, 10) || 1300);
+            const location = document.getElementById('newPartLocation').value;
+            const remark = document.getElementById('newPartRemark').value.trim();
+            if (!partNumber) return;
+
+            const nextId = inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1;
+            inventory.push({ id: nextId, category, partNumber, lot, location, lotSize, remark });
+            document.getElementById('newPartNumber').value = '';
+            document.getElementById('newPartRemark').value = '';
+            closeAddRowModal();
+            renderMobileCards();
+            addAuditLog(partNumber, `Added new part (${category}, ${lot} Lots)`);
+            showToast(`Added ${partNumber}`);
+        }
+
+        function openDeletePartModal(id) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            pendingDeletePartId = id;
+            document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${item.category}?`;
+            document.getElementById('deletePartModal').classList.remove('hidden');
+        }
+
+        function closeDeletePartModal() {
+            pendingDeletePartId = null;
+            document.getElementById('deletePartModal').classList.add('hidden');
+        }
+
+        function deletePart(id) {
+            const idx = inventory.findIndex(i => i.id === id);
+            if (idx === -1) return;
+            const removed = inventory[idx];
+            inventory.splice(idx, 1);
+            renderMobileCards();
+            addAuditLog(removed.partNumber, `Deleted part from ${removed.category}`);
+            showToast(`Deleted ${removed.partNumber}`);
+        }
+
+        function confirmDeletePart() {
+            if (pendingDeletePartId !== null) deletePart(pendingDeletePartId);
+            closeDeletePartModal();
+        }
+
+        // ==========================================
+        // 4. PRINT TABLE RENDER
+        // ==========================================
+        function renderPrintTable() {
+            const tbody = document.getElementById('printTableBody');
+            if (!tbody) return;
+            let html = '';
+            CATEGORY_ORDER.forEach(cat => {
+                const items = inventory.filter(i => i.category === cat);
+                if (items.length === 0) return;
+                html += `<tr class="bg-slate-200 font-extrabold"><td colspan="7" class="px-2 py-1 text-left">${cat}</td></tr>`;
+                items.forEach(item => {
+                    const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
+                    html += `
+                        <tr>
+                            <td class="text-center font-bold">${cat.slice(0, 2)}</td>
+                            <td class="part-num-cell px-1.5 font-semibold">${item.partNumber || ''}</td>
+                            <td class="text-center font-bold">${formatNumber(item.lot)}</td>
+                            <td class="text-center">${item.location || ''}</td>
+                            <td class="text-center">${formatNumber(item.lotSize)}</td>
+                            <td class="text-right pr-2 font-bold">${formatNumber(qty)}</td>
+                            <td class="px-1.5">${item.remark || ''}</td>
+                        </tr>
+                    `;
+                });
+            });
+            tbody.innerHTML = html;
+            updateSummaries();
+        }
+
+        // ==========================================
+        // 5. DD VMI SEPARATE SHEET RENDER & MUTATIONS
+        // ==========================================
         function renderVmiSheet() {
             const shiftEl = document.getElementById('vmiShift');
             const prepEl = document.getElementById('vmiPreparedTo');
@@ -1063,394 +1397,259 @@
             showToast('DD VMI sheet cleared');
         }
 
-        function renderMobileCards() {
-            const container = document.getElementById('mobileCardsContainer');
-            const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            container.innerHTML = '';
-
-            CATEGORY_ORDER.forEach(cat => {
-                const items = inventory.filter(item => 
-                    item.category === cat && 
-                    (item.partNumber.toLowerCase().includes(query) || cat.toLowerCase().includes(query))
-                );
-
-                if (items.length === 0) return;
-
-                const section = document.createElement('div');
-                section.className = 'space-y-3';
-
-                const catLotTotal = items.reduce((sum, i) => sum + (parseInt(i.lot) || 0), 0);
-                
-                section.innerHTML = `
-                    <div class="flex items-center justify-between px-1">
-                        <h3 class="text-sm font-extrabold text-blue-200 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-4 bg-blue-500 rounded-full"></span>
-                            ${cat}
-                        </h3>
-                        <span class="text-xs font-semibold text-cyan-200 bg-blue-950/90 border border-blue-500/30 px-2.5 py-0.5 rounded-full">
-                            ${catLotTotal} Lots
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        ${items.map(item => `
-                            <div class="bg-slate-900/90 rounded-2xl p-4 shadow-lg border border-slate-800 hover:border-blue-500/50 transition-colors flex flex-col justify-between gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div>
-                                        <span class="font-bold text-base text-white">${item.partNumber || '<span class="text-slate-500 italic">Empty Slot</span>'}</span>
-                                        <div class="flex items-center gap-2 mt-1">
-                                            <select onchange="updateField(${item.id}, 'location', this.value)" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-blue-200">
-                                                <option value="DD" ${item.location === 'DD' ? 'selected' : ''}>Loc: DD</option>
-                                                <option value="AQ" ${item.location === 'AQ' ? 'selected' : ''}>Loc: AQ</option>
-                                                <option value="" ${item.location === '' ? 'selected' : ''}>Loc: -</option>
-                                            </select>
-                                            <span class="text-[11px] font-medium text-slate-400">Size: ${formatNumber(item.lotSize)}</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-right">
-                                        <p class="text-[10px] font-bold text-slate-400 uppercase">Total Pcs</p>
-                                        <p class="text-sm font-extrabold text-cyan-400">${formatNumber(item.lot * item.lotSize)}</p>
-                                    </div>
-                                </div>
-
-                                <!-- Locked Total Lot + DD (Minus) / AQ (Auto Add) Controls -->
-                                <div class="flex items-center justify-between bg-slate-950/90 p-1.5 rounded-xl border border-slate-800 gap-2">
-                                    <button onclick="openAdjustModal(${item.id}, 'DD')" class="px-3.5 h-11 flex flex-col items-center justify-center bg-rose-950/80 hover:bg-rose-900 text-rose-300 rounded-lg border border-rose-500/40 font-extrabold text-xs active:scale-95 transition leading-tight" title="DD Deduct Lots">
-                                        <span>DD</span>
-                                        <span class="text-[10px] opacity-80">${t('ddAction')}</span>
-                                    </button>
-                                    <div class="flex flex-col items-center flex-1 select-none" aria-disabled="true">
-                                        <span class="text-[9px] font-bold text-blue-300/70 uppercase tracking-wider leading-none flex items-center gap-1">
-                                            <i data-lucide="lock" class="w-2.5 h-2.5"></i>
-                                            TOTAL LOT
-                                        </span>
-                                        <span class="font-extrabold text-2xl text-white mt-0.5 tabular-nums">${formatNumber(item.lot)}</span>
-                                    </div>
-                                    <button onclick="openAdjustModal(${item.id}, 'AQ')" class="px-3.5 h-11 flex flex-col items-center justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-lg shadow-sm font-extrabold text-xs active:scale-95 transition leading-tight" title="AQ Auto Add Lots">
-                                        <span>AQ</span>
-                                        <span class="text-[10px] opacity-90">${t('aqAction')}</span>
-                                    </button>
-                                </div>
-
-                                <!-- Remark Input + Delete Button -->
-                                <div class="flex items-center gap-2">
-                                    <input type="text" value="${item.remark}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="${t('remarkPlaceholder')}" class="flex-1 text-xs px-3 py-1.5 bg-slate-950 text-slate-200 placeholder-slate-500 border border-slate-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500">
-                                    <button onclick="openDeletePartModal(${item.id})" class="p-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-400 border border-rose-500/30 transition active:scale-95 shrink-0" title="Delete Part Number">
-                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                container.appendChild(section);
-            });
-            updateSummaries();
-            lucide.createIcons();
+        // ==========================================
+        // 6. DD WIP STOCK & SHIPMENT LOGIC
+        // ==========================================
+        function normalizePn(pn) {
+            return String(pn || '').trim().toUpperCase();
         }
 
-        function renderPrintTable() {
-            const tbody = document.getElementById('printTableBody');
-            tbody.innerHTML = '';
+        function getShippedQtyForPn(pn) {
+            const target = normalizePn(pn);
+            if (!target) return 0;
+            return (wipState.shipments || []).reduce((sum, s) => {
+                return normalizePn(s.pn) === target ? sum + (parseInt(s.qty, 10) || 0) : sum;
+            }, 0);
+        }
 
-            CATEGORY_ORDER.forEach(cat => {
-                const items = inventory.filter(i => i.category === cat);
-                if (items.length === 0) return;
+        function computeDdWip(row) {
+            const awVmi = parseInt(row.awVmi, 10) || 0;
+            const awPacking = parseInt(row.awPacking, 10) || 0;
+            const fgWaiting = parseInt(row.fgWaiting, 10) || 0;
+            const fgStore = parseInt(row.fgStore, 10) || 0;
+            const balanceStock = parseInt(row.balanceStock, 10) || 0;
+            const onHand = parseInt(row.onHand, 10) || 0;
+            const awRework = parseInt(row.awRework, 10) || 0;
+            const shipped = getShippedQtyForPn(row.pn);
+            const effectiveFgStore = Math.max(0, fgStore - shipped);
+            return awVmi + awPacking + fgWaiting + effectiveFgStore + balanceStock + onHand + awRework;
+        }
 
-                if (cat === "WAITING REWORK NCP-2ND" || cat === "BALANCE QTY") {
-                    const banner = document.createElement('tr');
-                    banner.className = "bg-slate-600 text-white font-bold text-center";
-                    banner.innerHTML = `
-                        <td class="bg-slate-200 border-black"></td>
-                        <td colspan="5" class="py-1 tracking-wider text-xs">${cat}</td>
-                        <td class="bg-slate-200"></td>
-                    `;
-                    tbody.appendChild(banner);
-                }
+        function renderWipSheet() {
+            const dateEl = document.getElementById('wipDate');
+            if (dateEl) dateEl.value = wipState.date || getTodayFormatted();
 
-                const verticalLabel = (cat === "WAITING REWORK NCP-2ND" || cat === "BALANCE QTY") ? "TITANIUM" : cat;
-
-                items.forEach((item, idx) => {
-                    const tr = document.createElement('tr');
-                    tr.className = "text-center";
-                    const qty = (parseInt(item.lot) || 0) * (parseInt(item.lotSize) || 0);
-
-                    let html = '';
-                    if (idx === 0) {
-                        html += `<td rowspan="${items.length}" class="bg-slate-200 text-black font-bold border-black p-0 w-6">
-                                    <div class="vertical-text mx-auto">${verticalLabel}</div>
-                                 </td>`;
-                    }
-
+            const tbody = document.getElementById('wipTableBody');
+            if (tbody) {
+                const groups = ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"];
+                let html = '';
+                groups.forEach(groupName => {
+                    const groupRows = wipState.rows.filter(r => r.group === groupName);
                     html += `
-                        <td class="part-num-cell bg-slate-700 text-white font-bold text-left px-2 py-1">${item.partNumber}</td>
-                        <td class="bg-slate-400 text-black font-bold border border-slate-700">${item.lot > 0 ? formatNumber(item.lot) : ''}</td>
-                        <td class="bg-white font-medium border border-slate-700">${item.lot > 0 ? item.location : ''}</td>
-                        <td class="bg-white font-medium border border-slate-700">${item.lot > 0 ? formatNumber(item.lotSize) : ''}</td>
-                        <td class="bg-white font-bold text-right pr-2 border border-slate-700">${qty > 0 ? formatNumber(qty) : ''}</td>
-                        <td class="bg-slate-200 text-black font-semibold text-[10px] border border-slate-700">${item.remark}</td>
+                        <tr class="bg-slate-200 text-slate-900 font-extrabold">
+                            <td colspan="10" class="px-2 py-1 text-left">${groupName}</td>
+                            <td class="p-0.5 text-center no-print">
+                                <button type="button" onclick="addWipRow('${escapeAttr(groupName)}')" class="px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[9px] font-bold" title="Add Part to ${groupName}">+ P/N</button>
+                            </td>
+                        </tr>
                     `;
-                    tr.innerHTML = html;
-                    tbody.appendChild(tr);
+                    groupRows.forEach(row => {
+                        const idx = wipState.rows.findIndex(r => r.sn === row.sn);
+                        const shipped = getShippedQtyForPn(row.pn);
+                        const effectiveFgStore = Math.max(0, (parseInt(row.fgStore, 10) || 0) - shipped);
+                        const ddWip = computeDdWip(row);
+                        html += `
+                            <tr class="bg-white text-slate-900">
+                                <td class="text-center font-bold">${row.sn}</td>
+                                <td class="p-0.5">
+                                    <input type="text" value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx}, this.value)" class="wip-input w-full px-1 font-bold" placeholder="Part Number">
+                                </td>
+                                <td class="p-0.5"><input type="number" value="${row.awVmi}" onchange="updateWipRow(${idx}, 'awVmi', this.value)" class="wip-input w-full text-right font-semibold"></td>
+                                <td class="p-0.5"><input type="number" value="${row.awPacking}" onchange="updateWipRow(${idx}, 'awPacking', this.value)" class="wip-input w-full text-right font-semibold"></td>
+                                <td class="p-0.5"><input type="number" value="${row.fgWaiting}" onchange="updateWipRow(${idx}, 'fgWaiting', this.value)" class="wip-input w-full text-right font-semibold"></td>
+                                <td class="p-0.5 bg-emerald-50/70">
+                                    <input type="number" value="${row.fgStore}" onchange="updateWipRow(${idx}, 'fgStore', this.value)" class="wip-input w-full text-right font-bold text-emerald-900">
+                                    ${shipped > 0 ? `<div class="text-[8px] text-rose-600 font-bold text-right">-${formatNumber(shipped)} → ${formatNumber(effectiveFgStore)}</div>` : ''}
+                                </td>
+                                <td class="p-0.5"><input type="number" value="${row.balanceStock}" onchange="updateWipRow(${idx}, 'balanceStock', this.value)" class="wip-input w-full text-right font-semibold"></td>
+                                <td class="p-0.5"><input type="number" value="${row.onHand}" onchange="updateWipRow(${idx}, 'onHand', this.value)" class="wip-input w-full text-right font-semibold"></td>
+                                <td class="p-0.5"><input type="number" value="${row.awRework}" onchange="updateWipRow(${idx}, 'awRework', this.value)" class="wip-input w-full text-right font-semibold"></td>
+                                <td class="text-right font-extrabold px-1.5 bg-slate-100">${formatNumber(ddWip)}</td>
+                                <td class="text-center no-print">
+                                    <button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1" title="Delete Part">✕</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
                 });
-            });
+                tbody.innerHTML = html;
+            }
 
-            updateSummaries();
+            const shipBody = document.getElementById('wipShipmentBody');
+            if (shipBody) {
+                shipBody.innerHTML = (wipState.shipments || []).map((s, idx) => `
+                    <tr class="bg-white text-slate-900">
+                        <td class="p-0.5"><input type="text" value="${escapeAttr(s.date)}" onchange="updateShipmentRow(${idx}, 'date', this.value)" class="wip-input w-full text-center font-semibold"></td>
+                        <td class="p-0.5"><input type="text" value="${escapeAttr(s.pn)}" onchange="updateShipmentRow(${idx}, 'pn', this.value)" class="wip-input w-full font-bold uppercase" placeholder="e.g. 100528900"></td>
+                        <td class="p-0.5"><input type="text" value="${escapeAttr(s.location)}" onchange="updateShipmentRow(${idx}, 'location', this.value)" class="wip-input w-full text-center font-semibold" placeholder="DWZ"></td>
+                        <td class="p-0.5"><input type="number" value="${s.qty}" onchange="updateShipmentRow(${idx}, 'qty', this.value)" class="wip-input w-full text-right font-extrabold"></td>
+                        <td class="text-center no-print">
+                            <button type="button" onclick="deleteShipmentRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1.5">✕</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
         }
 
+        function syncWipDateToToday() {
+            wipState.date = getTodayFormatted();
+            renderWipSheet();
+            addAuditLog('DD WIP', `Synced WIP date to ${wipState.date}`);
+            showToast(`DD WIP Date: ${wipState.date}`);
+        }
+
+        function updateWipDate(val) {
+            wipState.date = val;
+            addAuditLog('DD WIP', `Updated WIP date to ${val}`);
+        }
+
+        function updateWipRow(idx, field, val) {
+            if (!wipState.rows[idx]) return;
+            wipState.rows[idx][field] = parseInt(val, 10) || 0;
+            renderWipSheet();
+            addAuditLog('DD WIP', `Updated ${wipState.rows[idx].pn} ${field} → ${wipState.rows[idx][field]}`);
+        }
+
+        function updateWipPn(idx, val) {
+            if (!wipState.rows[idx]) return;
+            const oldPn = wipState.rows[idx].pn;
+            const newPn = String(val || '').trim();
+            wipState.rows[idx].pn = newPn;
+            renderWipSheet();
+            addAuditLog('DD WIP', `Renamed P/N: "${oldPn}" → "${newPn}"`);
+            showToast(`Updated P/N: ${newPn || '(Empty)'}`);
+        }
+
+        function addWipRow(groupName) {
+            const maxSn = wipState.rows.reduce((max, r) => Math.max(max, parseInt(r.sn, 10) || 0), 0);
+            wipState.rows.push({
+                sn: maxSn + 1,
+                group: groupName || 'ALU (WD)',
+                pn: '',
+                awVmi: 0,
+                awPacking: 0,
+                fgWaiting: 0,
+                fgStore: 0,
+                balanceStock: 0,
+                onHand: 0,
+                awRework: 0
+            });
+            renderWipSheet();
+            addAuditLog('DD WIP', `Added new P/N row to ${groupName}`);
+            showToast(`Added P/N row to ${groupName}`);
+        }
+
+        function deleteWipRow(idx) {
+            const row = wipState.rows[idx];
+            if (!row) return;
+            const label = row.pn || `S/N ${row.sn}`;
+            wipState.rows.splice(idx, 1);
+            wipState.rows.forEach((r, i) => { r.sn = i + 1; });
+            renderWipSheet();
+            addAuditLog('DD WIP', `Deleted P/N row: ${label}`);
+            showToast(`Deleted ${label}`);
+        }
+
+        function addShipmentRow() {
+            const todayShort = getTodayVmiFormatted();
+            wipState.shipments.push({
+                id: 'sh-' + Date.now(),
+                date: todayShort,
+                pn: '',
+                location: '',
+                qty: 0
+            });
+            renderWipSheet();
+            addAuditLog('DD WIP', 'Added new Shipment row');
+        }
+
+        function updateShipmentRow(idx, field, val) {
+            if (!wipState.shipments[idx]) return;
+            wipState.shipments[idx][field] = field === 'qty' ? (parseInt(val, 10) || 0) : val;
+            renderWipSheet();
+            addAuditLog('DD WIP', `Updated shipment[${idx}] ${field}`);
+        }
+
+        function deleteShipmentRow(idx) {
+            const s = wipState.shipments[idx];
+            if (!s) return;
+            wipState.shipments.splice(idx, 1);
+            renderWipSheet();
+            addAuditLog('DD WIP', `Deleted shipment ${s.pn} (${s.qty} PCS)`);
+            showToast('Shipment deleted & FG Store restored');
+        }
+
+        // ==========================================
+        // 7. AUDIT LOG & USER MANAGEMENT
+        // ==========================================
         function renderAuditLogs() {
             const tbody = document.getElementById('auditLogTableBody');
-            const emptyMsg = document.getElementById('noLogsMessage');
-            
-            if (auditLogs.length === 0) {
+            const noMsg = document.getElementById('noLogsMessage');
+            if (!tbody) return;
+            if (!auditLogs || auditLogs.length === 0) {
                 tbody.innerHTML = '';
-                emptyMsg.classList.remove('hidden');
+                if (noMsg) noMsg.classList.remove('hidden');
                 return;
             }
-            emptyMsg.classList.add('hidden');
-
-            tbody.innerHTML = auditLogs.map(log => {
-                let badgeClass = 'bg-slate-100 text-slate-700';
-                if (log.userRole === 'DD') badgeClass = 'bg-amber-100 text-amber-800';
-                else if (log.userRole === 'AQ') badgeClass = 'bg-emerald-100 text-emerald-800';
-                else if (log.userRole === 'ADMIN') badgeClass = 'bg-blue-100 text-blue-800';
-
-                return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="px-4 py-3 text-xs font-mono text-slate-500 whitespace-nowrap">${log.timestamp}</td>
-                        <td class="px-4 py-3 whitespace-nowrap">
-                            <span class="font-semibold text-slate-900">${log.userName}</span>
-                            <span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeClass}">${log.userRole}</span>
-                        </td>
-                        <td class="px-4 py-3 font-bold text-slate-800 whitespace-nowrap">${log.partNumber}</td>
-                        <td class="px-4 py-3 text-slate-600">${log.change}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderUsersManagement() {
-            const ddList = document.getElementById('ddUsersList');
-            const aqList = document.getElementById('aqUsersList');
-
-            const makeUserCard = (u) => `
-                <div class="flex items-center justify-between bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-slate-600">
-                            ${u.name.charAt(0).toUpperCase()}
-                        </div>
-                        <span class="font-semibold text-sm text-slate-800">${u.name}</span>
-                    </div>
-                    <button onclick="removeUser('${u.id}')" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1 rounded-lg transition">Remove</button>
-                </div>
-            `;
-
-            ddList.innerHTML = users.filter(u => u.role === 'DD').map(makeUserCard).join('') || '<p class="text-xs text-slate-400">No DD Leaders</p>';
-            aqList.innerHTML = users.filter(u => u.role === 'AQ').map(makeUserCard).join('') || '<p class="text-xs text-slate-400">No AQ Operators</p>';
-        }
-
-        // ==========================================
-        // 4. INTERACTIONS & MUTATIONS
-        // ==========================================
-        let pendingAdjust = { id: null, role: null };
-
-        function openAdjustModal(id, sourceRole) {
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-
-            pendingAdjust = { id, role: sourceRole };
-            const isAQ = sourceRole === 'AQ';
-
-            const badge = document.getElementById('adjustModalBadge');
-            badge.textContent = isAQ ? 'AQ (Auto Add)' : 'DD (Auto Deduct)';
-            badge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 ' +
-                (isAQ ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40');
-
-            document.getElementById('adjustModalTitle').textContent = isAQ ? t('aqModalTitle') : t('ddModalTitle');
-            document.getElementById('adjustModalPart').textContent = `Part: ${item.partNumber || 'Empty Slot'}`;
-            document.getElementById('adjustModalCurrent').textContent = formatNumber(item.lot);
-            document.getElementById('adjustModalLabel').textContent = isAQ ? t('aqModalLabel') : t('ddModalLabel');
-
-            const submitBtn = document.getElementById('adjustModalSubmitBtn');
-            submitBtn.textContent = isAQ ? t('aqConfirm') : t('ddConfirm');
-            submitBtn.className = 'flex-1 py-2.5 rounded-xl text-white text-sm font-extrabold ' +
-                (isAQ ? 'bg-blue-600 hover:bg-blue-500' : 'bg-rose-600 hover:bg-rose-500');
-
-            const input = document.getElementById('adjustModalInput');
-            input.value = '';
-
-            document.getElementById('adjustLotModal').classList.remove('hidden');
-            setTimeout(() => input.focus(), 80);
-            lucide.createIcons();
-        }
-
-        function closeAdjustModal() {
-            document.getElementById('adjustLotModal').classList.add('hidden');
-            pendingAdjust = { id: null, role: null };
-        }
-
-        function submitAdjustModal(e) {
-            e.preventDefault();
-            const amount = parseInt(document.getElementById('adjustModalInput').value, 10);
-            if (!amount || amount <= 0) {
-                showToast('Please enter a valid number');
-                return;
-            }
-            const { id, role } = pendingAdjust;
-            closeAdjustModal();
-            adjustLotByRole(id, role, amount);
-        }
-
-        function adjustLotByRole(id, sourceRole, amount = 1) {
-            const qty = Math.max(1, parseInt(amount, 10) || 1);
-            const delta = sourceRole === 'AQ' ? qty : -qty;
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-
-            const oldLot = item.lot;
-            const newLot = Math.max(0, oldLot + delta);
-            if (oldLot === newLot) {
-                showToast(`${item.partNumber}: Already 0 Lots`);
-                return;
-            }
-
-            item.lot = newLot;
-            if (sourceRole === 'AQ') {
-                item.location = 'AQ';
-            }
-            const actionLabel = sourceRole === 'AQ' ? `AQ Auto Added +${qty}` : `DD Deducted -${qty}`;
-            addAuditLog(item.partNumber, `${actionLabel} (${oldLot} → ${newLot})`);
-            showToast(`${sourceRole} → ${item.partNumber}: ${oldLot} → ${newLot} Lots`);
-            renderMobileCards();
-            renderPrintTable();
-        }
-
-        function adjustLot(id, delta) {
-            const role = delta >= 0 ? 'AQ' : 'DD';
-            adjustLotByRole(id, role);
-        }
-
-        function setLot(id, val) {
-            const item = inventory.find(i => i.id === id);
-            if (item) {
-                showToast(`TOTAL LOT is locked. Use DD or AQ.`);
-            }
-            renderMobileCards();
-        }
-
-        function updateField(id, field, val) {
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-            const oldVal = item[field];
-            if (oldVal === val) return;
-
-            item[field] = val;
-            addAuditLog(item.partNumber, `Changed ${field}: "${oldVal}" → "${val}"`);
-            renderPrintTable();
-        }
-
-        function handleAddUser(e) {
-            e.preventDefault();
-            const nameInput = document.getElementById('newUserName');
-            const roleSelect = document.getElementById('newUserRole');
-            const name = nameInput.value.trim();
-            const role = roleSelect.value;
-
-            if (!name) return;
-            users.push({ id: 'u-' + Date.now(), name, role });
-            nameInput.value = '';
-            renderUserDropdown();
-            renderUsersManagement();
-            addAuditLog('USER MGMT', `Added new ${role} user: ${name}`);
-            showToast(`Added ${name} (${role})`);
-        }
-
-        function removeUser(id) {
-            if (id === 'u-admin') return;
-            const u = users.find(x => x.id === id);
-            if (!u) return;
-            users = users.filter(x => x.id !== id);
-            if (activeUserId === id) activeUserId = 'u-admin';
-            renderUserDropdown();
-            renderUsersManagement();
-            addAuditLog('USER MGMT', `Removed user: ${u.name}`);
-            showToast(`Removed ${u.name}`);
+            if (noMsg) noMsg.classList.add('hidden');
+            tbody.innerHTML = auditLogs.slice(0, 100).map(log => `
+                <tr>
+                    <td class="px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">${log.timestamp}</td>
+                    <td class="px-4 py-2.5 text-xs font-bold text-slate-800">${log.userName} <span class="text-[10px] text-slate-400">(${log.userRole})</span></td>
+                    <td class="px-4 py-2.5 text-xs font-bold text-blue-700">${log.partNumber}</td>
+                    <td class="px-4 py-2.5 text-xs text-slate-700">${log.change}</td>
+                </tr>
+            `).join('');
         }
 
         function clearLogsConfirm() {
             auditLogs = [];
             renderAuditLogs();
-            showToast('Audit log cleared');
+            showToast('Audit logs cleared');
         }
 
-        // Modal Controls
-        function openAddRowModal() {
-            document.getElementById('addRowModal').classList.remove('hidden');
+        function renderUsersManagement() {
+            const ddEl = document.getElementById('ddUsersList');
+            const aqEl = document.getElementById('aqUsersList');
+            if (!ddEl || !aqEl) return;
+
+            const renderList = (role) => users.filter(u => u.role === role).map(u => `
+                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <span class="text-sm font-bold text-slate-800">${u.name}</span>
+                    <button type="button" onclick="removeUser('${u.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800">Remove</button>
+                </div>
+            `).join('') || `<p class="text-xs text-slate-400">None</p>`;
+
+            ddEl.innerHTML = renderList('DD');
+            aqEl.innerHTML = renderList('AQ');
         }
-        function closeAddRowModal() {
-            document.getElementById('addRowModal').classList.add('hidden');
-        }
-        function handleAddRow(e) {
+
+        function handleAddUser(e) {
             e.preventDefault();
-            const category = document.getElementById('newPartCategory').value;
-            const partNumber = document.getElementById('newPartNumber').value.trim();
-            const lot = parseInt(document.getElementById('newPartLot').value) || 0;
-            const lotSize = parseInt(document.getElementById('newPartLotSize').value) || 1300;
-            const location = document.getElementById('newPartLocation').value;
-            const remark = document.getElementById('newPartRemark').value.trim();
-
-            inventory.push({
-                id: Date.now(),
-                category, partNumber, lot, location, lotSize, remark
-            });
-
-            addAuditLog(partNumber, `Added new part to ${category} (${lot} Lots)`);
-            closeAddRowModal();
-            document.getElementById('newPartNumber').value = '';
-            document.getElementById('newPartRemark').value = '';
-            renderMobileCards();
-            renderPrintTable();
-            showToast(`Added ${partNumber}`);
+            const nameInput = document.getElementById('newUserName');
+            const roleInput = document.getElementById('newUserRole');
+            const name = nameInput.value.trim();
+            const role = roleInput.value;
+            if (!name) return;
+            users.push({ id: 'u-' + Date.now(), name, role });
+            nameInput.value = '';
+            renderUserDropdown();
+            renderUsersManagement();
+            addAuditLog('USERS', `Added ${role}: ${name}`);
+            showToast(`Added ${name}`);
         }
 
-        // Delete Part Modal & Action
-        let pendingDeletePartId = null;
-
-        function openDeletePartModal(id) {
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-            pendingDeletePartId = id;
-            const label = item.partNumber || 'Empty Slot';
-            document.getElementById('deletePartModalText').textContent = `Delete "${label}" (${item.category}) permanently?`;
-            document.getElementById('deletePartModal').classList.remove('hidden');
-            lucide.createIcons();
+        function removeUser(id) {
+            if (id === 'u-admin') return;
+            users = users.filter(u => u.id !== id);
+            if (activeUserId === id) activeUserId = 'u-admin';
+            renderUserDropdown();
+            renderUsersManagement();
+            addAuditLog('USERS', `Removed user ${id}`);
         }
 
-        function closeDeletePartModal() {
-            pendingDeletePartId = null;
-            document.getElementById('deletePartModal').classList.add('hidden');
-        }
-
-        function deletePart(id) {
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-            const label = item.partNumber || '(Empty Row)';
-            inventory = inventory.filter(i => i.id !== id);
-            addAuditLog(label, `Deleted part from ${item.category}`);
-            renderMobileCards();
-            renderPrintTable();
-            showToast(`Deleted ${label}`);
-        }
-
-        function confirmDeletePart() {
-            if (pendingDeletePartId !== null) {
-                deletePart(pendingDeletePartId);
-            }
-            closeDeletePartModal();
-        }
-
-        // Tab Switching
         function switchTab(tabName) {
-            ['mobile', 'report', 'vmi', 'logs', 'users'].forEach(t => {
+            ['mobile', 'report', 'vmi', 'wip', 'logs', 'users'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.add('hidden');
                 const btn = document.getElementById(`tab-${t}`);
                 btn.classList.remove('border-blue-500', 'text-blue-400');
@@ -1462,16 +1661,18 @@
             activeBtn.classList.remove('border-transparent', 'text-slate-400');
             activeBtn.classList.add('border-blue-500', 'text-blue-400');
 
-            document.body.classList.remove('print-mode-ncp', 'print-mode-vmi');
-            document.body.classList.add(tabName === 'vmi' ? 'print-mode-vmi' : 'print-mode-ncp');
+            document.body.classList.remove('print-mode-ncp', 'print-mode-vmi', 'print-mode-wip');
+            if (tabName === 'vmi') document.body.classList.add('print-mode-vmi');
+            else if (tabName === 'wip') document.body.classList.add('print-mode-wip');
+            else document.body.classList.add('print-mode-ncp');
 
             if (tabName === 'report') renderPrintTable();
             if (tabName === 'vmi') renderVmiSheet();
+            if (tabName === 'wip') renderWipSheet();
             if (tabName === 'logs') renderAuditLogs();
             if (tabName === 'users') renderUsersManagement();
         }
 
-        // Init on Load
         window.onload = function() {
             reportDate = getTodayFormatted();
             const dateInput = document.getElementById('reportDateInput');
@@ -1480,18 +1681,18 @@
             if (printDate) printDate.textContent = reportDate;
 
             vmiState.date = getTodayVmiFormatted();
+            wipState.date = reportDate;
 
             setLanguage(currentLang);
             renderUserDropdown();
             renderMobileCards();
             renderPrintTable();
             renderVmiSheet();
+            renderWipSheet();
             renderAuditLogs();
             renderUsersManagement();
             lucide.createIcons();
-            if (window.initFirebaseSync) {
-                window.initFirebaseSync();
-            }
+            if (window.initFirebaseSync) window.initFirebaseSync();
         };
     </script>
 
@@ -1538,6 +1739,7 @@
                     inventory: inventory,
                     auditLogs: auditLogs,
                     vmiState: vmiState,
+                    wipState: wipState,
                     updatedAt: Date.now()
                 });
                 updateSyncBadge("Live Synced");
@@ -1560,16 +1762,10 @@
                     }
                     if (Array.isArray(data.users) && data.users.length > 0) {
                         users = data.users.map(u => u.id === 'u-admin' ? { ...u, name: 'Admin' } : u);
-                        if (!users.some(u => u.id === activeUserId)) {
-                            activeUserId = users[0].id;
-                        }
+                        if (!users.some(u => u.id === activeUserId)) activeUserId = users[0].id;
                     }
-                    if (Array.isArray(data.inventory)) {
-                        inventory = data.inventory;
-                    }
-                    if (Array.isArray(data.auditLogs)) {
-                        auditLogs = data.auditLogs;
-                    }
+                    if (Array.isArray(data.inventory)) inventory = data.inventory;
+                    if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
                     if (data.vmiState && typeof data.vmiState === 'object') {
                         const todayVmi = getTodayVmiFormatted();
                         vmiState = {
@@ -1580,10 +1776,22 @@
                                 : (data.vmiState.date || todayVmi)
                         };
                     }
+                    if (data.wipState && typeof data.wipState === 'object') {
+                        const todayStr = getTodayFormatted();
+                        const updatedDayStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('en-GB') : null;
+                        wipState = {
+                            ...wipState,
+                            ...data.wipState,
+                            date: (updatedDayStr && updatedDayStr !== todayStr)
+                                ? todayStr
+                                : (data.wipState.date || todayStr)
+                        };
+                    }
                     renderUserDropdown();
                     renderMobileCards();
                     renderPrintTable();
                     renderVmiSheet();
+                    renderWipSheet();
                     renderAuditLogs();
                     renderUsersManagement();
                     updateSyncBadge("Live Synced");
@@ -1596,89 +1804,24 @@
             });
         };
 
-        const _origUpdateDate = window.updateDate;
-        window.updateDate = function(val) {
-            _origUpdateDate(val);
-            pushToCloud();
+        const wrapSync = (fnName) => {
+            const orig = window[fnName];
+            if (typeof orig === 'function') {
+                window[fnName] = function(...args) {
+                    const res = orig.apply(this, args);
+                    pushToCloud();
+                    return res;
+                };
+            }
         };
 
-        const _origAdjustLotByRole = window.adjustLotByRole;
-        window.adjustLotByRole = function(id, sourceRole, amount = 1) {
-            _origAdjustLotByRole(id, sourceRole, amount);
-            pushToCloud();
-        };
-
-        const _origAdjustLot = window.adjustLot;
-        window.adjustLot = function(id, delta) {
-            _origAdjustLot(id, delta);
-            pushToCloud();
-        };
-
-        const _origSetLot = window.setLot;
-        window.setLot = function(id, val) {
-            _origSetLot(id, val);
-            pushToCloud();
-        };
-
-        const _origUpdateField = window.updateField;
-        window.updateField = function(id, field, val) {
-            _origUpdateField(id, field, val);
-            pushToCloud();
-        };
-
-        const _origHandleAddUser = window.handleAddUser;
-        window.handleAddUser = function(e) {
-            _origHandleAddUser(e);
-            pushToCloud();
-        };
-
-        const _origRemoveUser = window.removeUser;
-        window.removeUser = function(id) {
-            _origRemoveUser(id);
-            pushToCloud();
-        };
-
-        const _origClearLogsConfirm = window.clearLogsConfirm;
-        window.clearLogsConfirm = function() {
-            _origClearLogsConfirm();
-            pushToCloud();
-        };
-
-        const _origHandleAddRow = window.handleAddRow;
-        window.handleAddRow = function(e) {
-            _origHandleAddRow(e);
-            pushToCloud();
-        };
-
-        const _origDeletePart = window.deletePart;
-        window.deletePart = function(id) {
-            _origDeletePart(id);
-            pushToCloud();
-        };
-
-        const _origUpdateVmiMeta = window.updateVmiMeta;
-        window.updateVmiMeta = function(field, val) {
-            _origUpdateVmiMeta(field, val);
-            pushToCloud();
-        };
-
-        const _origUpdateVmiRow = window.updateVmiRow;
-        window.updateVmiRow = function(section, idx, field, val) {
-            _origUpdateVmiRow(section, idx, field, val);
-            pushToCloud();
-        };
-
-        const _origResetVmiSheetConfirm = window.resetVmiSheetConfirm;
-        window.resetVmiSheetConfirm = function() {
-            _origResetVmiSheetConfirm();
-            pushToCloud();
-        };
-
-        const _origSyncVmiDateToToday = window.syncVmiDateToToday;
-        window.syncVmiDateToToday = function() {
-            _origSyncVmiDateToToday();
-            pushToCloud();
-        };
+        [
+            'updateDate', 'adjustLot', 'setLot', 'updateField',
+            'handleAddUser', 'removeUser', 'clearLogsConfirm', 'handleAddRow', 'deletePart',
+            'updateVmiMeta', 'updateVmiRow', 'resetVmiSheetConfirm', 'syncVmiDateToToday',
+            'updateWipDate', 'updateWipRow', 'updateWipPn', 'addWipRow', 'deleteWipRow',
+            'addShipmentRow', 'updateShipmentRow', 'deleteShipmentRow', 'syncWipDateToToday'
+        ].forEach(wrapSync);
 
         if (document.readyState === "complete" || document.readyState === "interactive") {
             window.initFirebaseSync();
