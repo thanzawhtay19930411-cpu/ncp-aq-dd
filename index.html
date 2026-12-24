@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCP - Waiting Rework DD Tracker</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom Print Styles for A4 Report */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            table.report-table th, table.report-table td {
+                padding: 3px 5px !important;
+                font-size: 10px !important;
+                border: 1px solid #000 !important;
+            }
+            .vertical-text {
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
+                text-align: center;
+                white-space: nowrap;
+                font-size: 9px !important;
+                font-weight: 800;
+                letter-spacing: 0.5px;
+            }
+        }
+        /* Vertical text for screen preview as well */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-align: center;
+            white-space: nowrap;
+        }
+        table.report-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        table.report-table th, table.report-table td {
+            border: 1px solid #374151;
+        }
+        /* PART NUMBER ကော်လံအတွက် လိုင်းဖြူထင်ရှားစေရန် */
+        table.report-table td.part-num-cell {
+            border-bottom: 1px solid #e2e8f0 !important;
+            border-top: 1px solid #e2e8f0 !important;
+        }
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top App Header (Hidden on Print) -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-blue-600 p-2 rounded-lg">
+                        <i data-lucide="clipboard-check" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight">NCP - WAITING REWORK DD</h1>
+                        <div class="flex items-center gap-2">
+                            <p class="text-xs text-slate-400">AQ & DD Live Tracking System</p>
+                            <span id="syncStatus" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                                Connecting...
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current User Selector -->
+            <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                <i data-lucide="user-circle" class="w-5 h-5 text-blue-400 shrink-0"></i>
+                <div class="flex flex-col flex-1 min-w-[140px]">
+                    <span class="text-[10px] text-slate-400 uppercase font-semibold tracking-wider leading-none">Active User</span>
+                    <select id="activeUserSelect" onchange="handleUserChange()" class="bg-transparent text-sm font-semibold text-white focus:outline-none cursor-pointer pr-2 mt-0.5">
+                        <!-- Populated via JS -->
+                    </select>
+                </div>
+                <span id="activeRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase">
+                    ADMIN
+                </span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-800">
+            <button onclick="switchTab('mobile')" id="tab-mobile" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-blue-500 text-blue-400 whitespace-nowrap transition-colors">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                Update Lots (AQ/DD)
+            </button>
+            <button onclick="switchTab('report')" id="tab-report" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                A4 Report & Print
+            </button>
+            <button onclick="switchTab('logs')" id="tab-logs" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
+                <i data-lucide="history" class="w-4 h-4"></i>
+                Audit Log (History)
+            </button>
+            <button onclick="switchTab('users')" id="tab-users" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                Manage Users
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5">
+
+        <!-- Notification Toast -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2.5 no-print">
+            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toastMsg" class="text-sm font-medium">Updated successfully</span>
+        </div>
+
+        <!-- TAB 1: MOBILE UPDATE VIEW (AQ & DD) -->
+        <section id="view-mobile" class="space-y-5 no-print">
+            <!-- Quick Summary Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Total Lots</p>
+                    <p id="summaryTotalLot" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Total Qty (PCS)</p>
+                    <p id="summaryTotalQty" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">0</p>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-semibold text-slate-500 uppercase">Report Date</p>
+                        <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <input type="text" id="reportDateInput" value="24/12/2026" onchange="updateDate(this.value)" class="text-lg font-bold text-slate-900 mt-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- Search & Add Row Bar -->
+            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
+                </div>
+                <button onclick="openAddRowModal()" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-sm transition-colors">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Add New Part / Row
+                </button>
+            </div>
+
+            <!-- Categories List (Cards) -->
+            <div id="mobileCardsContainer" class="space-y-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: A4 REPORT & PRINT VIEW -->
+        <section id="view-report" class="hidden space-y-4">
+            <!-- Print Toolbar (Hidden on Print) -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+                <div>
+                    <h2 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-blue-600"></i>
+                        A4 Print Preview
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Formatted to fit cleanly on a single A4 portrait sheet. (Aluminium Spacer moved to bottom)</p>
+                </div>
+                <button onclick="window.print()" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md transition-colors">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    Print A4 Report
+                </button>
+            </div>
+
+            <!-- Printable Sheet -->
+            <div class="print-container bg-white shadow-lg border border-slate-300 mx-auto max-w-[210mm] p-4 sm:p-6">
+                <!-- Report Header -->
+                <div class="bg-slate-900 text-white text-center py-1.5 font-bold text-sm tracking-wider">
+                    DATE <span id="printDateDisplay">24/12/2026</span>
+                </div>
+                <div class="grid grid-cols-12 border-x border-b border-black bg-slate-100 font-bold text-xs text-center py-1">
+                    <div class="col-span-6 text-right pr-4">NCP</div>
+                    <div class="col-span-6 text-left pl-4">WAITING REWORK DD</div>
+                </div>
+
+                <!-- Main Report Table -->
+                <table class="report-table text-xs">
+                    <thead>
+                        <tr class="bg-slate-600 text-white text-center font-bold">
+                            <th class="w-6 bg-slate-200 text-black border-black"></th>
+                            <th class="w-36 py-2">PART<br>NUMBER</th>
+                            <th class="w-20">TOTAL LOT</th>
+                            <th class="w-16">Location</th>
+                            <th class="w-20">LOT SIZE</th>
+                            <th class="w-28">TOTAL QTY BY PCS</th>
+                            <th class="w-32">REMARK</th>
+                        </tr>
+                    </thead>
+                    <tbody id="printTableBody">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-slate-200 font-extrabold text-black text-center border-t-2 border-black">
+                            <td colspan="2" class="py-2 text-left pl-2">TOTAL LOT</td>
+                            <td id="printGrandLot" class="py-2 text-sm">0</td>
+                            <td class="py-2">0</td>
+                            <td class="py-2">TOTAL QTY</td>
+                            <td id="printGrandQty" class="py-2 text-sm">0</td>
+                            <td class="py-2"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 3: AUDIT LOG (HISTORY) -->
+        <section id="view-logs" class="hidden space-y-4 no-print">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
+                        Admin Audit Log (မှတ်တမ်း)
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။</p>
+                </div>
+                <button onclick="clearLogsConfirm()" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg border border-red-200 transition-colors self-start sm:self-auto">
+                    Clear History
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-bold">
+                                <th class="px-4 py-3">Date & Time</th>
+                                <th class="px-4 py-3">User (Role)</th>
+                                <th class="px-4 py-3">Part Number</th>
+                                <th class="px-4 py-3">Action / Change</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditLogTableBody" class="divide-y divide-slate-100">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noLogsMessage" class="hidden p-8 text-center text-slate-400 text-sm">
+                    <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
+                    No changes recorded yet. Start updating lots to see history here.
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: MANAGE USERS (ADMIN) -->
+        <section id="view-users" class="hidden space-y-5 no-print">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2 mb-1">
+                    <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i>
+                    Add New Operator / Leader
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။</p>
+                
+                <form onsubmit="handleAddUser(event)" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="newUserName" required placeholder="Enter Name (e.g. Kyaw Kyaw)" class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="newUserRole" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="DD">DD Leader</option>
+                        <option value="AQ">AQ Operator</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow-sm transition-colors whitespace-nowrap">
+                        + Add User
+                    </button>
+                </form>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- DD Leaders List -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        DD Leaders
+                    </h3>
+                    <div id="ddUsersList" class="space-y-2"></div>
+                </div>
+                <!-- AQ Operators List -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        AQ Operators
+                    </h3>
+                    <div id="aqUsersList" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Add New Part Modal -->
+    <div id="addRowModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-slate-900">Add New Part Number</h3>
+                <button onclick="closeAddRowModal()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddRow(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                    <select id="newPartCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                        <option value="TITANIUM">TITANIUM</option>
+                        <option value="DAIDO">DAIDO</option>
+                        <option value="WAITING REWORK NCP-2ND">WAITING REWORK NCP-2ND</option>
+                        <option value="BALANCE QTY">BALANCE QTY</option>
+                        <option value="ALUMINIUM SPACER">ALUMINIUM SPACER</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Part Number</label>
+                    <input type="text" id="newPartNumber" required placeholder="e.g. 1605-Ti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Initial Lot</label>
+                        <input type="number" id="newPartLot" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Lot Size</label>
+                        <select id="newPartLotSize" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                            <option value="1300">1,300</option>
+                            <option value="800">800</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Location</label>
+                        <select id="newPartLocation" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                            <option value="DD">DD</option>
+                            <option value="AQ">AQ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Remark</label>
+                        <input type="text" id="newPartRemark" placeholder="Optional" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeAddRowModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Save Part</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. INITIAL DATA (Ordered with Aluminium Spacer at bottom)
+        // ==========================================
+        let reportDate = "24/12/2026";
+
+        let users = [
+            { id: 'u-admin', name: 'Admin (Manager)', role: 'ADMIN' },
+            // DD Leaders
+            { id: 'u-dd-1', name: 'ချစ်ဦး', role: 'DD' },
+            { id: 'u-dd-2', name: 'Aswad', role: 'DD' },
+            { id: 'u-dd-3', name: 'Naim', role: 'DD' },
+            { id: 'u-dd-4', name: 'Remam', role: 'DD' },
+            // AQ Operators
+            { id: 'u-aq-1', name: 'KAKA SITI', role: 'AQ' },
+            { id: 'u-aq-2', name: 'YAYA', role: 'AQ' }
+        ];
+
+        let activeUserId = 'u-admin';
+
+        // Audit Logs array
+        let auditLogs = [
+            {
+                id: 'log-init',
+                timestamp: '24/12/2026 08:00 AM',
+                userName: 'Admin (Manager)',
+                userRole: 'ADMIN',
+                partNumber: 'SYSTEM',
+                change: 'Initial sheet loaded (M041-021 corrected)'
+            }
+        ];
+
+        // Category Order: ALUMINIUM SPACER moved to the very bottom as requested
+        const CATEGORY_ORDER = [
+            "TITANIUM",
+            "DAIDO",
+            "WAITING REWORK NCP-2ND",
+            "BALANCE QTY",
+            "ALUMINIUM SPACER"
+        ];
+
+        let inventory = [
+            // --- TITANIUM ---
+            { id: 1, category: "TITANIUM", partNumber: "1601-Ti", lot: 32, location: "DD", lotSize: 1300, remark: "" },
+            { id: 2, category: "TITANIUM", partNumber: "FD010-Ti", lot: 191, location: "DD", lotSize: 1300, remark: "" },
+            { id: 3, category: "TITANIUM", partNumber: "1600-Ti", lot: 330, location: "DD", lotSize: 1300, remark: "" },
+            { id: 4, category: "TITANIUM", partNumber: "9300-Ti", lot: 2, location: "AQ", lotSize: 1300, remark: "" },
+            { id: 5, category: "TITANIUM", partNumber: "1602-Ti", lot: 37, location: "DD", lotSize: 1300, remark: "" },
+            { id: 6, category: "TITANIUM", partNumber: "5900-Ti", lot: 78, location: "DD", lotSize: 800, remark: "" },
+            { id: 7, category: "TITANIUM", partNumber: "3400-Ti", lot: 11, location: "DD", lotSize: 800, remark: "" },
+            { id: 8, category: "TITANIUM", partNumber: "M041-016", lot: 13, location: "DD", lotSize: 1300, remark: "" },
+            { id: 9, category: "TITANIUM", partNumber: "89500", lot: 2, location: "DD", lotSize: 1300, remark: "" },
+            // Corrected part number: M041-021
+            { id: 10, category: "TITANIUM", partNumber: "M041-021", lot: 1, location: "DD", lotSize: 1300, remark: "" },
+
+            // --- DAIDO ---
+            { id: 11, category: "DAIDO", partNumber: "76599-Daido", lot: 33, location: "DD", lotSize: 800, remark: "" },
+            { id: 12, category: "DAIDO", partNumber: "OF42957-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
+            { id: 13, category: "DAIDO", partNumber: "0F45591-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
+
+            // --- WAITING REWORK NCP-2ND ---
+            { id: 14, category: "WAITING REWORK NCP-2ND", partNumber: "1600-Ti", lot: 30, location: "DD", lotSize: 1300, remark: "" },
+            { id: 15, category: "WAITING REWORK NCP-2ND", partNumber: "1602-Ti", lot: 14, location: "DD", lotSize: 1300, remark: "" },
+            { id: 16, category: "WAITING REWORK NCP-2ND", partNumber: "FD010-Ti", lot: 4, location: "DD", lotSize: 1300, remark: "" },
+            { id: 17, category: "WAITING REWORK NCP-2ND", partNumber: "9300-Ti", lot: 3, location: "DD", lotSize: 1300, remark: "" },
+            { id: 18, category: "WAITING REWORK NCP-2ND", partNumber: "M041-016", lot: 6, location: "DD", lotSize: 1300, remark: "" },
+            { id: 19, category: "WAITING REWORK NCP-2ND", partNumber: "89500", lot: 24, location: "DD", lotSize: 1300, remark: "" },
+            { id: 20, category: "WAITING REWORK NCP-2ND", partNumber: "1601-Ti", lot: 3, location: "DD", lotSize: 1300, remark: "" },
+
+            // --- BALANCE QTY ---
+            { id: 21, category: "BALANCE QTY", partNumber: "", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 22, category: "BALANCE QTY", partNumber: "", lot: 0, location: "", lotSize: 1300, remark: "" },
+
+            // --- ALUMINIUM SPACER (Moved to Bottom) ---
+            { id: 23, category: "ALUMINIUM SPACER", partNumber: "A3010", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 24, category: "ALUMINIUM SPACER", partNumber: "B4010", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 25, category: "ALUMINIUM SPACER", partNumber: "BB010", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 26, category: "ALUMINIUM SPACER", partNumber: "B8010", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 27, category: "ALUMINIUM SPACER", partNumber: "5100", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 28, category: "ALUMINIUM SPACER", partNumber: "8900", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 29, category: "ALUMINIUM SPACER", partNumber: "0F63067", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 30, category: "ALUMINIUM SPACER", partNumber: "0F42956", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 31, category: "ALUMINIUM SPACER", partNumber: "13G0724", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 32, category: "ALUMINIUM SPACER", partNumber: "0F40961", lot: 0, location: "", lotSize: 1300, remark: "" },
+            { id: 33, category: "ALUMINIUM SPACER", partNumber: "M041-003(Thickness Ok)", lot: 362, location: "DD", lotSize: 1300, remark: "WAITING REWORK" },
+            { id: 34, category: "ALUMINIUM SPACER", partNumber: "M041-003", lot: 0, location: "", lotSize: 1300, remark: "Waiting Sorting" }
+        ];
+
+        // ==========================================
+        // 2. HELPER FUNCTIONS
+        // ==========================================
+        function getActiveUser() {
+            return users.find(u => u.id === activeUserId) || users[0];
+        }
+
+        function getFormattedTimestamp() {
+            const now = new Date();
+            const d = String(now.getDate()).padStart(2, '0');
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const y = now.getFullYear();
+            let hours = now.getHours();
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12;
+            return `${d}/${m}/${y} ${hours}:${mins} ${ampm}`;
+        }
+
+        function addAuditLog(partNumber, changeText) {
+            const user = getActiveUser();
+            auditLogs.unshift({
+                id: 'log-' + Date.now(),
+                timestamp: getFormattedTimestamp(),
+                userName: user.name,
+                userRole: user.role,
+                partNumber: partNumber || '(Empty Row)',
+                change: changeText
+            });
+            renderAuditLogs();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        function formatNumber(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function calculateTotals() {
+            let totalLot = 0;
+            let totalQty = 0;
+            inventory.forEach(item => {
+                const l = parseInt(item.lot) || 0;
+                const s = parseInt(item.lotSize) || 0;
+                totalLot += l;
+                totalQty += (l * s);
+            });
+            return { totalLot, totalQty };
+        }
+
+        // ==========================================
+        // 3. UI RENDERING
+        // ==========================================
+        function renderUserDropdown() {
+            const select = document.getElementById('activeUserSelect');
+            select.innerHTML = users.map(u => 
+                `<option value="${u.id}" class="text-slate-900" ${u.id === activeUserId ? 'selected' : ''}>${u.name}</option>`
+            ).join('');
+
+            const active = getActiveUser();
+            const badge = document.getElementById('activeRoleBadge');
+            badge.textContent = active.role;
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md uppercase border ';
+            if (active.role === 'ADMIN') badge.className += 'bg-blue-500/20 text-blue-300 border-blue-500/30';
+            else if (active.role === 'DD') badge.className += 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+            else badge.className += 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+        }
+
+        function handleUserChange() {
+            activeUserId = document.getElementById('activeUserSelect').value;
+            renderUserDropdown();
+            const u = getActiveUser();
+            showToast(`Switched to ${u.name} (${u.role})`);
+        }
+
+        function updateDate(val) {
+            reportDate = val;
+            document.getElementById('printDateDisplay').textContent = val;
+            addAuditLog('DATE', `Report date updated to ${val}`);
+        }
+
+        function updateSummaries() {
+            const { totalLot, totalQty } = calculateTotals();
+            document.getElementById('summaryTotalLot').textContent = formatNumber(totalLot);
+            document.getElementById('summaryTotalQty').textContent = formatNumber(totalQty);
+            document.getElementById('printGrandLot').textContent = formatNumber(totalLot);
+            document.getElementById('printGrandQty').textContent = formatNumber(totalQty);
+        }
+
+        function renderMobileCards() {
+            const container = document.getElementById('mobileCardsContainer');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            container.innerHTML = '';
+
+            CATEGORY_ORDER.forEach(cat => {
+                const items = inventory.filter(item => 
+                    item.category === cat && 
+                    (item.partNumber.toLowerCase().includes(query) || cat.toLowerCase().includes(query))
+                );
+
+                if (items.length === 0) return;
+
+                const section = document.createElement('div');
+                section.className = 'space-y-3';
+
+                const catLotTotal = items.reduce((sum, i) => sum + (parseInt(i.lot) || 0), 0);
+                
+                section.innerHTML = `
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-sm font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-slate-800 rounded-full"></span>
+                            ${cat}
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-200/70 px-2.5 py-0.5 rounded-full">
+                            ${catLotTotal} Lots
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        ${items.map(item => `
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 hover:border-blue-300 transition-colors flex flex-col justify-between gap-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="font-bold text-base text-slate-900">${item.partNumber || '<span class="text-slate-400 italic">Empty Slot</span>'}</span>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <select onchange="updateField(${item.id}, 'location', this.value)" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">
+                                                <option value="DD" ${item.location === 'DD' ? 'selected' : ''}>Loc: DD</option>
+                                                <option value="AQ" ${item.location === 'AQ' ? 'selected' : ''}>Loc: AQ</option>
+                                                <option value="" ${item.location === '' ? 'selected' : ''}>Loc: -</option>
+                                            </select>
+                                            <span class="text-[11px] font-medium text-slate-500">Size: ${formatNumber(item.lotSize)}</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase">Total Pcs</p>
+                                        <p class="text-sm font-extrabold text-blue-600">${formatNumber(item.lot * item.lotSize)}</p>
+                                    </div>
+                                </div>
+
+                                <!-- Lot Counter Controls -->
+                                <div class="flex items-center justify-between bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                                    <button onclick="adjustLot(${item.id}, -1)" class="w-10 h-10 flex items-center justify-center bg-white hover:bg-red-50 text-red-600 rounded-lg shadow-sm border border-slate-200 font-bold text-lg active:scale-95 transition">
+                                        -
+                                    </button>
+                                    <div class="flex flex-col items-center">
+                                        <span class="text-[9px] font-bold text-slate-400 uppercase leading-none">TOTAL LOT</span>
+                                        <input type="number" min="0" value="${item.lot}" onchange="setLot(${item.id}, this.value)" class="w-16 text-center font-extrabold text-xl bg-transparent focus:outline-none text-slate-900">
+                                    </div>
+                                    <button onclick="adjustLot(${item.id}, 1)" class="w-10 h-10 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm font-bold text-lg active:scale-95 transition">
+                                        +
+                                    </button>
+                                </div>
+
+                                <!-- Remark Input -->
+                                <input type="text" value="${item.remark}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="Add remark..." class="w-full text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500">
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+            updateSummaries();
+            lucide.createIcons();
+        }
+
+        function renderPrintTable() {
+            const tbody = document.getElementById('printTableBody');
+            tbody.innerHTML = '';
+
+            CATEGORY_ORDER.forEach(cat => {
+                const items = inventory.filter(i => i.category === cat);
+                if (items.length === 0) return;
+
+                // Section Header Banner for 2nd Rework & Balance Qty
+                if (cat === "WAITING REWORK NCP-2ND" || cat === "BALANCE QTY") {
+                    const banner = document.createElement('tr');
+                    banner.className = "bg-slate-600 text-white font-bold text-center";
+                    banner.innerHTML = `
+                        <td class="bg-slate-200 border-black"></td>
+                        <td colspan="5" class="py-1 tracking-wider text-xs">${cat}</td>
+                        <td class="bg-slate-200"></td>
+                    `;
+                    tbody.appendChild(banner);
+                }
+
+                const verticalLabel = (cat === "WAITING REWORK NCP-2ND" || cat === "BALANCE QTY") ? "TITANIUM" : cat;
+
+                items.forEach((item, idx) => {
+                    const tr = document.createElement('tr');
+                    tr.className = "text-center";
+                    const qty = (parseInt(item.lot) || 0) * (parseInt(item.lotSize) || 0);
+                    const isEmpty = (item.lot === 0 && !item.partNumber);
+
+                    let html = '';
+                    // Vertical Category Cell (Rowspan on first row of group)
+                    if (idx === 0) {
+                        html += `<td rowspan="${items.length}" class="bg-slate-200 text-black font-bold border-black p-0 w-6">
+                                    <div class="vertical-text mx-auto">${verticalLabel}</div>
+                                 </td>`;
+                    }
+
+                    html += `
+                        <td class="part-num-cell bg-slate-700 text-white font-bold text-left px-2 py-1">${item.partNumber}</td>
+                        <td class="bg-slate-400 text-black font-bold border border-slate-700">${item.lot > 0 ? formatNumber(item.lot) : ''}</td>
+                        <td class="bg-white font-medium border border-slate-700">${item.lot > 0 ? item.location : ''}</td>
+                        <td class="bg-white font-medium border border-slate-700">${item.lot > 0 ? formatNumber(item.lotSize) : ''}</td>
+                        <td class="bg-white font-bold text-right pr-2 border border-slate-700">${qty > 0 ? formatNumber(qty) : ''}</td>
+                        <td class="bg-slate-200 text-black font-semibold text-[10px] border border-slate-700">${item.remark}</td>
+                    `;
+                    tr.innerHTML = html;
+                    tbody.appendChild(tr);
+                });
+            });
+
+            updateSummaries();
+        }
+
+        function renderAuditLogs() {
+            const tbody = document.getElementById('auditLogTableBody');
+            const emptyMsg = document.getElementById('noLogsMessage');
+            
+            if (auditLogs.length === 0) {
+                tbody.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            tbody.innerHTML = auditLogs.map(log => {
+                let badgeClass = 'bg-slate-100 text-slate-700';
+                if (log.userRole === 'DD') badgeClass = 'bg-amber-100 text-amber-800';
+                else if (log.userRole === 'AQ') badgeClass = 'bg-emerald-100 text-emerald-800';
+                else if (log.userRole === 'ADMIN') badgeClass = 'bg-blue-100 text-blue-800';
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 text-xs font-mono text-slate-500 whitespace-nowrap">${log.timestamp}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                            <span class="font-semibold text-slate-900">${log.userName}</span>
+                            <span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeClass}">${log.userRole}</span>
+                        </td>
+                        <td class="px-4 py-3 font-bold text-slate-800 whitespace-nowrap">${log.partNumber}</td>
+                        <td class="px-4 py-3 text-slate-600">${log.change}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderUsersManagement() {
+            const ddList = document.getElementById('ddUsersList');
+            const aqList = document.getElementById('aqUsersList');
+
+            const makeUserCard = (u) => `
+                <div class="flex items-center justify-between bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-slate-600">
+                            ${u.name.charAt(0).toUpperCase()}
+                        </div>
+                        <span class="font-semibold text-sm text-slate-800">${u.name}</span>
+                    </div>
+                    <button onclick="removeUser('${u.id}')" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1 rounded-lg transition">Remove</button>
+                </div>
+            `;
+
+            ddList.innerHTML = users.filter(u => u.role === 'DD').map(makeUserCard).join('') || '<p class="text-xs text-slate-400">No DD Leaders</p>';
+            aqList.innerHTML = users.filter(u => u.role === 'AQ').map(makeUserCard).join('') || '<p class="text-xs text-slate-400">No AQ Operators</p>';
+        }
+
+        // ==========================================
+        // 4. INTERACTIONS & MUTATIONS
+        // ==========================================
+        function adjustLot(id, delta) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            const oldLot = item.lot;
+            const newLot = Math.max(0, oldLot + delta);
+            if (oldLot === newLot) return;
+
+            item.lot = newLot;
+            const actionWord = delta > 0 ? 'Added' : 'Deducted';
+            addAuditLog(item.partNumber, `${actionWord} ${Math.abs(delta)} Lot (${oldLot} → ${newLot})`);
+            showToast(`${item.partNumber}: ${oldLot} → ${newLot} Lots`);
+            renderMobileCards();
+            renderPrintTable();
+        }
+
+        function setLot(id, val) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            const oldLot = item.lot;
+            const newLot = Math.max(0, parseInt(val) || 0);
+            if (oldLot === newLot) return;
+
+            item.lot = newLot;
+            addAuditLog(item.partNumber, `Updated Lot manually (${oldLot} → ${newLot})`);
+            showToast(`${item.partNumber}: Updated to ${newLot} Lots`);
+            renderMobileCards();
+            renderPrintTable();
+        }
+
+        function updateField(id, field, val) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            const oldVal = item[field];
+            if (oldVal === val) return;
+
+            item[field] = val;
+            addAuditLog(item.partNumber, `Changed ${field}: "${oldVal}" → "${val}"`);
+            renderPrintTable();
+        }
+
+        function handleAddUser(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('newUserName');
+            const roleSelect = document.getElementById('newUserRole');
+            const name = nameInput.value.trim();
+            const role = roleSelect.value;
+
+            if (!name) return;
+            users.push({ id: 'u-' + Date.now(), name, role });
+            nameInput.value = '';
+            renderUserDropdown();
+            renderUsersManagement();
+            addAuditLog('USER MGMT', `Added new ${role} user: ${name}`);
+            showToast(`Added ${name} (${role})`);
+        }
+
+        function removeUser(id) {
+            if (id === 'u-admin') return;
+            const u = users.find(x => x.id === id);
+            if (!u) return;
+            users = users.filter(x => x.id !== id);
+            if (activeUserId === id) activeUserId = 'u-admin';
+            renderUserDropdown();
+            renderUsersManagement();
+            addAuditLog('USER MGMT', `Removed user: ${u.name}`);
+            showToast(`Removed ${u.name}`);
+        }
+
+        function clearLogsConfirm() {
+            auditLogs = [];
+            renderAuditLogs();
+            showToast('Audit log cleared');
+        }
+
+        // Modal Controls
+        function openAddRowModal() {
+            document.getElementById('addRowModal').classList.remove('hidden');
+        }
+        function closeAddRowModal() {
+            document.getElementById('addRowModal').classList.add('hidden');
+        }
+        function handleAddRow(e) {
+            e.preventDefault();
+            const category = document.getElementById('newPartCategory').value;
+            const partNumber = document.getElementById('newPartNumber').value.trim();
+            const lot = parseInt(document.getElementById('newPartLot').value) || 0;
+            const lotSize = parseInt(document.getElementById('newPartLotSize').value) || 1300;
+            const location = document.getElementById('newPartLocation').value;
+            const remark = document.getElementById('newPartRemark').value.trim();
+
+            inventory.push({
+                id: Date.now(),
+                category, partNumber, lot, location, lotSize, remark
+            });
+
+            addAuditLog(partNumber, `Added new part to ${category} (${lot} Lots)`);
+            closeAddRowModal();
+            document.getElementById('newPartNumber').value = '';
+            document.getElementById('newPartRemark').value = '';
+            renderMobileCards();
+            renderPrintTable();
+            showToast(`Added ${partNumber}`);
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            ['mobile', 'report', 'logs', 'users'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('border-blue-500', 'text-blue-400');
+                btn.classList.add('border-transparent', 'text-slate-400');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            activeBtn.classList.add('border-blue-500', 'text-blue-400');
+
+            if (tabName === 'report') renderPrintTable();
+            if (tabName === 'logs') renderAuditLogs();
+            if (tabName === 'users') renderUsersManagement();
+        }
+
+        // Init on Load
+        window.onload = function() {
+            renderUserDropdown();
+            renderMobileCards();
+            renderPrintTable();
+            renderAuditLogs();
+            renderUsersManagement();
+            lucide.createIcons();
+            // Trigger Firebase sync if module is ready
+            if (window.initFirebaseSync) {
+                window.initFirebaseSync();
+            }
+        };
+    </script>
+
+    <!-- Firebase Real-Time Sync Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBzYx45PhDrjjw6xV96ZYEuYX_XcyKvFvs",
+            authDomain: "ncp-aq-dd.firebaseapp.com",
+            projectId: "ncp-aq-dd",
+            storageBucket: "ncp-aq-dd.firebasestorage.app",
+            messagingSenderId: "771092072795",
+            appId: "1:771092072795:web:9686befd627f724bc2727e",
+            measurementId: "G-7G0BBH43S3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const stateDocRef = doc(db, "ncp_tracker", "live_state");
+
+        function updateSyncBadge(status, isError = false) {
+            const el = document.getElementById("syncStatus");
+            if (!el) return;
+            if (isError) {
+                el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30";
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> ${status}`;
+            } else if (status === "Live Synced") {
+                el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${status}`;
+            } else {
+                el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30";
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> ${status}`;
+            }
+        }
+
+        async function pushToCloud() {
+            try {
+                updateSyncBadge("Saving...");
+                await setDoc(stateDocRef, {
+                    reportDate: reportDate,
+                    users: users,
+                    inventory: inventory,
+                    auditLogs: auditLogs,
+                    updatedAt: Date.now()
+                });
+                updateSyncBadge("Live Synced");
+            } catch (err) {
+                console.error("Firestore save error:", err);
+                updateSyncBadge("Sync Error", true);
+            }
+        }
+
+        window.initFirebaseSync = function() {
+            onSnapshot(stateDocRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.reportDate) {
+                        reportDate = data.reportDate;
+                        const dateInput = document.getElementById('reportDateInput');
+                        if (dateInput) dateInput.value = reportDate;
+                        const printDate = document.getElementById('printDateDisplay');
+                        if (printDate) printDate.textContent = reportDate;
+                    }
+                    if (Array.isArray(data.users) && data.users.length > 0) {
+                        users = data.users;
+                        if (!users.some(u => u.id === activeUserId)) {
+                            activeUserId = users[0].id;
+                        }
+                    }
+                    if (Array.isArray(data.inventory)) {
+                        inventory = data.inventory;
+                    }
+                    if (Array.isArray(data.auditLogs)) {
+                        auditLogs = data.auditLogs;
+                    }
+                    renderUserDropdown();
+                    renderMobileCards();
+                    renderPrintTable();
+                    renderAuditLogs();
+                    renderUsersManagement();
+                    updateSyncBadge("Live Synced");
+                } else {
+                    // First time setup: push initial data to Firestore
+                    pushToCloud();
+                }
+            }, (err) => {
+                console.error("Firestore listen error:", err);
+                updateSyncBadge("Check Rules", true);
+            });
+        };
+
+        // Wrap existing mutation functions so every change saves to Firestore automatically
+        const _origUpdateDate = window.updateDate;
+        window.updateDate = function(val) {
+            _origUpdateDate(val);
+            pushToCloud();
+        };
+
+        const _origAdjustLot = window.adjustLot;
+        window.adjustLot = function(id, delta) {
+            _origAdjustLot(id, delta);
+            pushToCloud();
+        };
+
+        const _origSetLot = window.setLot;
+        window.setLot = function(id, val) {
+            _origSetLot(id, val);
+            pushToCloud();
+        };
+
+        const _origUpdateField = window.updateField;
+        window.updateField = function(id, field, val) {
+            _origUpdateField(id, field, val);
+            pushToCloud();
+        };
+
+        const _origHandleAddUser = window.handleAddUser;
+        window.handleAddUser = function(e) {
+            _origHandleAddUser(e);
+            pushToCloud();
+        };
+
+        const _origRemoveUser = window.removeUser;
+        window.removeUser = function(id) {
+            _origRemoveUser(id);
+            pushToCloud();
+        };
+
+        const _origClearLogsConfirm = window.clearLogsConfirm;
+        window.clearLogsConfirm = function() {
+            _origClearLogsConfirm();
+            pushToCloud();
+        };
+
+        const _origHandleAddRow = window.handleAddRow;
+        window.handleAddRow = function(e) {
+            _origHandleAddRow(e);
+            pushToCloud();
+        };
+
+        // Start listener immediately if DOM is already loaded
+        if (document.readyState === "complete" || document.readyState === "interactive") {
+            window.initFirebaseSync();
+        }
+    </script>
+</body>
+</html>
