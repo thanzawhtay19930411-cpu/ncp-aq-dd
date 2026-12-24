@@ -266,9 +266,9 @@
                 <div>
                     <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2">
                         <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
-                        Admin Audit Log (မှတ်တမ်း)
+                        <span id="lblLogsTitle">Admin Audit Log</span>
                     </h2>
-                    <p class="text-xs text-slate-500 mt-0.5">ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။</p>
+                    <p id="lblLogsDesc" class="text-xs text-slate-500 mt-0.5">Tracks who updated which Part Number, with exact date and time.</p>
                 </div>
                 <button onclick="clearLogsConfirm()" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg border border-red-200 transition-colors self-start sm:self-auto">
                     Clear History
@@ -303,9 +303,9 @@
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
                 <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2 mb-1">
                     <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i>
-                    Add New Operator / Leader
+                    <span id="lblUsersTitle">Add New Operator / Leader</span>
                 </h2>
-                <p class="text-xs text-slate-500 mb-4">AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။</p>
+                <p id="lblUsersDesc" class="text-xs text-slate-500 mb-4">Admin can add new AQ Operators or DD Leaders here.</p>
                 
                 <form onsubmit="handleAddUser(event)" class="flex flex-col sm:flex-row gap-3">
                     <input type="text" id="newUserName" required placeholder="Enter Name (e.g. Kyaw Kyaw)" class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -477,7 +477,11 @@
                 ddConfirm: 'Deduct',
                 aqConfirm: 'Add',
                 cancel: 'Cancel',
-                current: 'Current'
+                current: 'Current',
+                logsTitle: 'Admin Audit Log',
+                logsDesc: 'Tracks who updated which Part Number, with exact date and time.',
+                usersTitle: 'Add New Operator / Leader',
+                usersDesc: 'Admin can add new AQ Operators or DD Leaders here.'
             },
             mm: {
                 activeUser: 'အသုံးပြုသူ',
@@ -500,7 +504,11 @@
                 ddConfirm: 'Auto နှုတ်မယ်',
                 aqConfirm: 'Auto ပေါင်းမယ်',
                 cancel: 'ပယ်ဖျက်',
-                current: 'လက်ရှိ'
+                current: 'လက်ရှိ',
+                logsTitle: 'Admin Audit Log (မှတ်တမ်း)',
+                logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။',
+                usersTitle: 'Operator / Leader အသစ်ထည့်ရန်',
+                usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။'
             },
             my: {
                 activeUser: 'Pengguna Aktif',
@@ -523,7 +531,11 @@
                 ddConfirm: 'Tolak',
                 aqConfirm: 'Tambah',
                 cancel: 'Batal',
-                current: 'Semasa'
+                current: 'Semasa',
+                logsTitle: 'Log Audit Admin',
+                logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.',
+                usersTitle: 'Tambah Operator / Ketua Baru',
+                usersDesc: 'Admin boleh menambah Operator AQ atau Ketua DD baharu di sini.'
             }
         };
 
@@ -556,6 +568,10 @@
             document.getElementById('lblReportDate').textContent = t('reportDate');
             document.getElementById('searchInput').placeholder = t('searchPlaceholder');
             document.getElementById('lblAddPartBtn').textContent = t('addPartBtn');
+            document.getElementById('lblLogsTitle').textContent = t('logsTitle');
+            document.getElementById('lblLogsDesc').textContent = t('logsDesc');
+            document.getElementById('lblUsersTitle').textContent = t('usersTitle');
+            document.getElementById('lblUsersDesc').textContent = t('usersDesc');
 
             renderMobileCards();
         }
