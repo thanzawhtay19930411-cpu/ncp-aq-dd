@@ -13,7 +13,8 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
+            background: radial-gradient(circle at top, #0f172a 0%, #060b19 65%, #020617 100%);
+            color: #e2e8f0;
         }
         /* Custom Print Styles for A4 Report */
         @media print {
@@ -157,30 +158,30 @@
         <section id="view-mobile" class="space-y-5 no-print">
             <!-- Quick Summary Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs font-semibold text-slate-500 uppercase">Total Lots</p>
-                    <p id="summaryTotalLot" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                <div class="bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20">
+                    <p class="text-xs font-semibold text-blue-300/80 uppercase">Total Lots</p>
+                    <p id="summaryTotalLot" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</p>
                 </div>
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs font-semibold text-slate-500 uppercase">Total Qty (PCS)</p>
-                    <p id="summaryTotalQty" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">0</p>
+                <div class="bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-cyan-500/20">
+                    <p class="text-xs font-semibold text-cyan-300/80 uppercase">Total Qty (PCS)</p>
+                    <p id="summaryTotalQty" class="text-2xl sm:text-3xl font-extrabold text-cyan-400 mt-1">0</p>
                 </div>
-                <div class="col-span-2 sm:col-span-1 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                <div class="col-span-2 sm:col-span-1 bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <p class="text-xs font-semibold text-slate-500 uppercase">Report Date</p>
-                        <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i>
+                        <p class="text-xs font-semibold text-blue-300/80 uppercase">Report Date</p>
+                        <i data-lucide="calendar" class="w-4 h-4 text-blue-400"></i>
                     </div>
-                    <input type="text" id="reportDateInput" value="24/12/2026" onchange="updateDate(this.value)" class="text-lg font-bold text-slate-900 mt-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="reportDateInput" value="24/12/2026" onchange="updateDate(this.value)" class="text-lg font-bold text-white mt-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
             </div>
 
             <!-- Search & Add Row Bar -->
             <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                 <div class="relative flex-1">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="searchInput" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
+                    <i data-lucide="search" class="w-4 h-4 text-blue-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="renderMobileCards()" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
                 </div>
-                <button onclick="openAddRowModal()" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-sm transition-colors">
+                <button onclick="openAddRowModal()" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-md shadow-blue-950/50 transition-colors">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     Add New Part / Row
                 </button>
@@ -390,6 +391,36 @@
         </div>
     </div>
 
+    <!-- DD / AQ Bulk Adjust Modal (Auto Number Pad) -->
+    <div id="adjustLotModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span id="adjustModalBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1">DD</span>
+                    <h3 id="adjustModalTitle" class="font-bold text-lg text-white leading-tight">Deduct Lots</h3>
+                    <p id="adjustModalPart" class="text-xs text-slate-400 mt-0.5">Part: -</p>
+                </div>
+                <button onclick="closeAdjustModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitAdjustModal(event)" class="space-y-4">
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
+                        <span id="adjustModalLabel">Enter Lots</span>
+                        <span>Current: <b id="adjustModalCurrent" class="text-white">0</b></span>
+                    </div>
+                    <input type="number" id="adjustModalInput" inputmode="numeric" pattern="[0-9]*" min="1" required placeholder="0"
+                        class="w-full px-4 py-3 bg-slate-950 border border-slate-600 rounded-xl text-center text-3xl font-extrabold text-white focus:outline-none focus:ring-2 focus:ring-blue-500 tabular-nums">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeAdjustModal()" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                    <button type="submit" id="adjustModalSubmitBtn" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // ==========================================
         // 1. INITIAL DATA (Ordered with Aluminium Spacer at bottom)
@@ -397,7 +428,7 @@
         let reportDate = "24/12/2026";
 
         let users = [
-            { id: 'u-admin', name: 'Admin (Manager)', role: 'ADMIN' },
+            { id: 'u-admin', name: 'Admin', role: 'ADMIN' },
             // DD Leaders
             { id: 'u-dd-1', name: 'ချစ်ဦး', role: 'DD' },
             { id: 'u-dd-2', name: 'Aswad', role: 'DD' },
@@ -415,7 +446,7 @@
             {
                 id: 'log-init',
                 timestamp: '24/12/2026 08:00 AM',
-                userName: 'Admin (Manager)',
+                userName: 'Admin',
                 userRole: 'ADMIN',
                 partNumber: 'SYSTEM',
                 change: 'Initial sheet loaded (M041-021 corrected)'
@@ -594,51 +625,56 @@
                 
                 section.innerHTML = `
                     <div class="flex items-center justify-between px-1">
-                        <h3 class="text-sm font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-4 bg-slate-800 rounded-full"></span>
+                        <h3 class="text-sm font-extrabold text-blue-200 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-blue-500 rounded-full"></span>
                             ${cat}
                         </h3>
-                        <span class="text-xs font-semibold text-slate-500 bg-slate-200/70 px-2.5 py-0.5 rounded-full">
+                        <span class="text-xs font-semibold text-cyan-200 bg-blue-950/90 border border-blue-500/30 px-2.5 py-0.5 rounded-full">
                             ${catLotTotal} Lots
                         </span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         ${items.map(item => `
-                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 hover:border-blue-300 transition-colors flex flex-col justify-between gap-3">
+                            <div class="bg-slate-900/90 rounded-2xl p-4 shadow-lg border border-slate-800 hover:border-blue-500/50 transition-colors flex flex-col justify-between gap-3">
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
-                                        <span class="font-bold text-base text-slate-900">${item.partNumber || '<span class="text-slate-400 italic">Empty Slot</span>'}</span>
+                                        <span class="font-bold text-base text-white">${item.partNumber || '<span class="text-slate-500 italic">Empty Slot</span>'}</span>
                                         <div class="flex items-center gap-2 mt-1">
-                                            <select onchange="updateField(${item.id}, 'location', this.value)" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">
+                                            <select onchange="updateField(${item.id}, 'location', this.value)" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-blue-200">
                                                 <option value="DD" ${item.location === 'DD' ? 'selected' : ''}>Loc: DD</option>
                                                 <option value="AQ" ${item.location === 'AQ' ? 'selected' : ''}>Loc: AQ</option>
                                                 <option value="" ${item.location === '' ? 'selected' : ''}>Loc: -</option>
                                             </select>
-                                            <span class="text-[11px] font-medium text-slate-500">Size: ${formatNumber(item.lotSize)}</span>
+                                            <span class="text-[11px] font-medium text-slate-400">Size: ${formatNumber(item.lotSize)}</span>
                                         </div>
                                     </div>
                                     <div class="text-right">
                                         <p class="text-[10px] font-bold text-slate-400 uppercase">Total Pcs</p>
-                                        <p class="text-sm font-extrabold text-blue-600">${formatNumber(item.lot * item.lotSize)}</p>
+                                        <p class="text-sm font-extrabold text-cyan-400">${formatNumber(item.lot * item.lotSize)}</p>
                                     </div>
                                 </div>
 
-                                <!-- Lot Counter Controls -->
-                                <div class="flex items-center justify-between bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-                                    <button onclick="adjustLot(${item.id}, -1)" class="w-10 h-10 flex items-center justify-center bg-white hover:bg-red-50 text-red-600 rounded-lg shadow-sm border border-slate-200 font-bold text-lg active:scale-95 transition">
-                                        -
+                                <!-- Locked Total Lot + DD (Minus) / AQ (Auto Add) Controls -->
+                                <div class="flex items-center justify-between bg-slate-950/90 p-1.5 rounded-xl border border-slate-800 gap-2">
+                                    <button onclick="openAdjustModal(${item.id}, 'DD')" class="px-3.5 h-11 flex flex-col items-center justify-center bg-rose-950/80 hover:bg-rose-900 text-rose-300 rounded-lg border border-rose-500/40 font-extrabold text-xs active:scale-95 transition leading-tight" title="DD Deduct Lots">
+                                        <span>DD</span>
+                                        <span class="text-[10px] opacity-80">− နှုတ်</span>
                                     </button>
-                                    <div class="flex flex-col items-center">
-                                        <span class="text-[9px] font-bold text-slate-400 uppercase leading-none">TOTAL LOT</span>
-                                        <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" value="${item.lot}" onchange="setLot(${item.id}, this.value)" class="w-16 text-center font-extrabold text-xl bg-transparent focus:outline-none text-slate-900">
+                                    <div class="flex flex-col items-center flex-1 select-none" aria-disabled="true">
+                                        <span class="text-[9px] font-bold text-blue-300/70 uppercase tracking-wider leading-none flex items-center gap-1">
+                                            <i data-lucide="lock" class="w-2.5 h-2.5"></i>
+                                            TOTAL LOT
+                                        </span>
+                                        <span class="font-extrabold text-2xl text-white mt-0.5 tabular-nums">${formatNumber(item.lot)}</span>
                                     </div>
-                                    <button onclick="adjustLot(${item.id}, 1)" class="w-10 h-10 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm font-bold text-lg active:scale-95 transition">
-                                        +
+                                    <button onclick="openAdjustModal(${item.id}, 'AQ')" class="px-3.5 h-11 flex flex-col items-center justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-lg shadow-sm font-extrabold text-xs active:scale-95 transition leading-tight" title="AQ Auto Add Lots">
+                                        <span>AQ</span>
+                                        <span class="text-[10px] opacity-90">+ ပေါင်း</span>
                                     </button>
                                 </div>
 
                                 <!-- Remark Input -->
-                                <input type="text" value="${item.remark}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="Add remark..." class="w-full text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                <input type="text" value="${item.remark}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="Add remark..." class="w-full text-xs px-3 py-1.5 bg-slate-950 text-slate-200 placeholder-slate-500 border border-slate-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500">
                             </div>
                         `).join('')}
                     </div>
@@ -755,33 +791,91 @@
         // ==========================================
         // 4. INTERACTIONS & MUTATIONS
         // ==========================================
-        function adjustLot(id, delta) {
+        let pendingAdjust = { id: null, role: null };
+
+        function openAdjustModal(id, sourceRole) {
             const item = inventory.find(i => i.id === id);
             if (!item) return;
+
+            pendingAdjust = { id, role: sourceRole };
+            const isAQ = sourceRole === 'AQ';
+
+            const badge = document.getElementById('adjustModalBadge');
+            badge.textContent = isAQ ? 'AQ (Auto Add)' : 'DD (Auto Deduct)';
+            badge.className = 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 ' +
+                (isAQ ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40');
+
+            document.getElementById('adjustModalTitle').textContent = isAQ ? 'ပေါင်းထည့်မည့် Lot အရေအတွက်' : 'နှုတ်မည့် Lot အရေအတွက်';
+            document.getElementById('adjustModalPart').textContent = `Part: ${item.partNumber || 'Empty Slot'}`;
+            document.getElementById('adjustModalCurrent').textContent = formatNumber(item.lot);
+            document.getElementById('adjustModalLabel').textContent = isAQ ? 'Add Lots (+)' : 'Deduct Lots (−)';
+
+            const submitBtn = document.getElementById('adjustModalSubmitBtn');
+            submitBtn.textContent = isAQ ? 'Auto ပေါင်းမယ်' : 'Auto နှုတ်မယ်';
+            submitBtn.className = 'flex-1 py-2.5 rounded-xl text-white text-sm font-extrabold ' +
+                (isAQ ? 'bg-blue-600 hover:bg-blue-500' : 'bg-rose-600 hover:bg-rose-500');
+
+            const input = document.getElementById('adjustModalInput');
+            input.value = '';
+
+            document.getElementById('adjustLotModal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 80);
+            lucide.createIcons();
+        }
+
+        function closeAdjustModal() {
+            document.getElementById('adjustLotModal').classList.add('hidden');
+            pendingAdjust = { id: null, role: null };
+        }
+
+        function submitAdjustModal(e) {
+            e.preventDefault();
+            const amount = parseInt(document.getElementById('adjustModalInput').value, 10);
+            if (!amount || amount <= 0) {
+                showToast('Please enter a valid number');
+                return;
+            }
+            const { id, role } = pendingAdjust;
+            closeAdjustModal();
+            adjustLotByRole(id, role, amount);
+        }
+
+        function adjustLotByRole(id, sourceRole, amount = 1) {
+            const qty = Math.max(1, parseInt(amount, 10) || 1);
+            const delta = sourceRole === 'AQ' ? qty : -qty;
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+
             const oldLot = item.lot;
             const newLot = Math.max(0, oldLot + delta);
-            if (oldLot === newLot) return;
+            if (oldLot === newLot) {
+                showToast(`${item.partNumber}: Already 0 Lots`);
+                return;
+            }
 
             item.lot = newLot;
-            const actionWord = delta > 0 ? 'Added' : 'Deducted';
-            addAuditLog(item.partNumber, `${actionWord} ${Math.abs(delta)} Lot (${oldLot} → ${newLot})`);
-            showToast(`${item.partNumber}: ${oldLot} → ${newLot} Lots`);
+            if (sourceRole === 'AQ') {
+                item.location = 'AQ';
+            }
+            const actionLabel = sourceRole === 'AQ' ? `AQ Auto Added +${qty}` : `DD Deducted -${qty}`;
+            addAuditLog(item.partNumber, `${actionLabel} (${oldLot} → ${newLot})`);
+            showToast(`${sourceRole} → ${item.partNumber}: ${oldLot} → ${newLot} Lots`);
             renderMobileCards();
             renderPrintTable();
         }
 
-        function setLot(id, val) {
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-            const oldLot = item.lot;
-            const newLot = Math.max(0, parseInt(val) || 0);
-            if (oldLot === newLot) return;
+        function adjustLot(id, delta) {
+            const role = delta >= 0 ? 'AQ' : 'DD';
+            adjustLotByRole(id, role);
+        }
 
-            item.lot = newLot;
-            addAuditLog(item.partNumber, `Updated Lot manually (${oldLot} → ${newLot})`);
-            showToast(`${item.partNumber}: Updated to ${newLot} Lots`);
+        function setLot(id, val) {
+            // Direct manual editing of TOTAL LOT is intentionally locked.
+            const item = inventory.find(i => i.id === id);
+            if (item) {
+                showToast(`TOTAL LOT is locked. Use DD (-1) or AQ (+1).`);
+            }
             renderMobileCards();
-            renderPrintTable();
         }
 
         function updateField(id, field, val) {
@@ -956,7 +1050,7 @@
                         if (printDate) printDate.textContent = reportDate;
                     }
                     if (Array.isArray(data.users) && data.users.length > 0) {
-                        users = data.users;
+                        users = data.users.map(u => u.id === 'u-admin' ? { ...u, name: 'Admin' } : u);
                         if (!users.some(u => u.id === activeUserId)) {
                             activeUserId = users[0].id;
                         }
@@ -987,6 +1081,12 @@
         const _origUpdateDate = window.updateDate;
         window.updateDate = function(val) {
             _origUpdateDate(val);
+            pushToCloud();
+        };
+
+        const _origAdjustLotByRole = window.adjustLotByRole;
+        window.adjustLotByRole = function(id, sourceRole, amount = 1) {
+            _origAdjustLotByRole(id, sourceRole, amount);
             pushToCloud();
         };
 
