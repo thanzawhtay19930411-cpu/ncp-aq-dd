@@ -284,9 +284,9 @@
 
             <div class="flex items-center gap-2 flex-wrap">
                 <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-[11px] font-bold">
-                    <button type="button" onclick="setLanguage('en')" id="lang-en" class="lift-btn px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors">EN</button>
-                    <button type="button" onclick="setLanguage('mm')" id="lang-mm" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">MM</button>
-                    <button type="button" onclick="setLanguage('my')" id="lang-my" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">MY</button>
+                    <button type="button" onclick="setLanguage('en')" id="lang-en" class="lift-btn px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors">🇬🇧 EN</button>
+                    <button type="button" onclick="setLanguage('mm')" id="lang-mm" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">🇲🇲 MM</button>
+                    <button type="button" onclick="setLanguage('my')" id="lang-my" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">🇲🇾 MY</button>
                 </div>
 
                 <div class="lift-card flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
@@ -805,12 +805,28 @@
         </div>
     </div>
 
+    <div id="duplicateWarningModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4 no-print">
+        <div class="lift-card bg-slate-900 border border-amber-500/50 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="bg-amber-500/20 p-2 rounded-xl text-amber-400 shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+                <div>
+                    <h3 id="duplicateWarningTitle" class="font-bold text-base text-amber-300">Duplicate Warning</h3>
+                    <p id="duplicateWarningText" class="text-xs text-slate-200 mt-1.5 leading-relaxed">-</p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" id="duplicateWarningCancelBtn" onclick="closeDuplicateWarningModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                <button type="button" id="duplicateWarningProceedBtn" onclick="confirmDuplicateWarningProceed()" class="lift-btn flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-extrabold">Proceed Anyway</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let currentLang = localStorage.getItem('ncp_lang') || 'en';
         const I18N = {
-            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add new AQ Operators or DD Leaders here.', backupTitle: 'Backup & Restore Data', exportBackup: 'Export Backup (JSON)', importBackup: 'Restore Backup (JSON)' },
-            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။', backupTitle: 'စာရင်းများ Backup သိမ်းရန် / ပြန်ထည့်ရန်', exportBackup: 'စာရင်း Backup ထုတ်သိမ်းရန်', importBackup: 'Backup စာရင်း ပြန်ထည့်ရန်' },
-            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ atau Ketua DD baharu di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)' }
+            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add new AQ Operators or DD Leaders here.', backupTitle: 'Backup & Restore Data', exportBackup: 'Export Backup (JSON)', importBackup: 'Restore Backup (JSON)', dupTitle: 'Duplicate Warning', dupCancel: 'Cancel', dupProceed: 'Proceed Anyway', dupMsg: '{pn} was already updated by {user} ({role}) today at {time} ({delta}). Are you sure you want to update again?' },
+            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။', backupTitle: 'စာရင်းများ Backup သိမ်းရန် / ပြန်ထည့်ရန်', exportBackup: 'စာရင်း Backup ထုတ်သိမ်းရန်', importBackup: 'Backup စာရင်း ပြန်ထည့်ရန်', dupTitle: 'သတိပေးချက် (Duplicate Warning)', dupCancel: 'မလုပ်တော့ပါ', dupProceed: 'ဆက်လုပ်မယ်', dupMsg: '{pn} ကို {user} ({role}) က ဒီနေ့ {time} က ({delta}) ပြင်ထားပြီးပါပြီ။ ထပ်ပြင်မှာ သေချာပါသလား?' },
+            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ atau Ketua DD baharu di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)', dupTitle: 'Amaran Pendua (Duplicate Warning)', dupCancel: 'Batal', dupProceed: 'Teruskan', dupMsg: '{pn} telah dikemas kini oleh {user} ({role}) hari ini pada {time} ({delta}). Adakah anda pasti mahu mengemas kini lagi?' }
         };
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
         function setLanguage(lang) {
@@ -827,6 +843,9 @@
                 const map = { ActiveUser:'activeUser', TabMobile:'tabMobile', TabVmi:'tabVmi', TabWip:'tabWip', TabLogs:'tabLogs', TabUsers:'tabUsers', TotalLots:'totalLots', TotalQty:'totalQty', ReportDate:'reportDate', AddPartBtn:'addPartBtn', PrintNcpBtn:'printNcpBtn', LogsTitle:'logsTitle', LogsDesc:'logsDesc', UsersTitle:'usersTitle', UsersDesc:'usersDesc', BackupTitle:'backupTitle', ExportBackup:'exportBackup', ImportBackup:'importBackup' };
                 if (el && map[key]) el.textContent = t(map[key]);
             });
+            const dTitle = document.getElementById('duplicateWarningTitle'); if (dTitle) dTitle.textContent = t('dupTitle');
+            const dCancel = document.getElementById('duplicateWarningCancelBtn'); if (dCancel) dCancel.textContent = t('dupCancel');
+            const dProceed = document.getElementById('duplicateWarningProceedBtn'); if (dProceed) dProceed.textContent = t('dupProceed');
             document.getElementById('searchInput').placeholder = t('searchPlaceholder');
             renderMobileCards();
         }
@@ -835,6 +854,7 @@
         let appTitle = "NCP - WAITING REWORK DD";
         let pendingDeletePartId = null;
         let pendingWipDelete = null;
+        let pendingDuplicateAdjust = null;
         let adjustContext = { id: null, mode: 'DD' };
         let auditLogs = [];
 
@@ -1177,7 +1197,7 @@
                 try { sessionStorage.setItem('ncp_session_user', activeUserId); } catch (_) {}
                 err.classList.add('hidden'); input.value = '';
                 document.getElementById('roleGateOverlay').classList.add('hidden');
-                renderUserDropdown(); renderUsersManagement(); renderVmiSheet(); renderWipSheet();
+                renderUserDropdown(); renderUsersManagement(); renderVmiSheet(); renderWipSheet(); renderMobileCards();
                 showToast(`Logged in as ${targetUser.name} (${roleKey})`);
             } else { err.classList.remove('hidden'); input.value = ''; input.focus(); }
         }
@@ -1363,6 +1383,11 @@
             const d = String(now.getDate()).padStart(2, '0'), m = String(now.getMonth() + 1).padStart(2, '0'), y = now.getFullYear();
             let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
             return `${d}/${m}/${y} ${h}:${mins} ${ampm}`;
+        }
+        function getShortTime() {
+            const now = new Date();
+            let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+            return `${h}:${mins} ${ampm}`;
         }
         function addAuditLog(partNumber, changeText) {
             const user = getActiveUser() || { name: 'System', role: 'VIEW' };
@@ -1573,6 +1598,45 @@
                     const deleteBtn = isBalanceCat
                         ? `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition font-extrabold text-xs leading-none" title="Delete Balance">✕</button>`
                         : `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
+                    const todayStr = getTodayFormatted();
+                    const activeRole = getUserRole();
+                    const renderLastLine = (prefix, rec, side = 'DD') => {
+                        if (!rec || !rec.by) return '';
+                        const isToday = rec.date === todayStr;
+                        const themeCls = isToday
+                            ? (side === 'AQ'
+                                ? 'bg-blue-500/15 border-blue-500/45 text-blue-200'
+                                : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
+                            : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
+                        return `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span class="truncate">${prefix}: ${rec.by} (${rec.role || '-'}) · ${rec.time || ''} (${rec.delta || ''})</span>
+                                </div>`;
+                    };
+                    let lastBanner = '';
+                    if (activeRole === 'ADMIN') {
+                        const ddLine = renderLastLine('DD Last', item.lastDd, 'DD');
+                        const aqLine = renderLastLine('AQ Last', item.lastAq, 'AQ');
+                        if (ddLine || aqLine) {
+                            lastBanner = `<div class="space-y-1">${ddLine}${aqLine}</div>`;
+                        } else if (item.lastUpdatedAt && item.lastUpdatedBy) {
+                            const isToday = item.lastUpdatedDate === todayStr;
+                            const side = item.lastUpdatedRole === 'AQ' ? 'AQ' : 'DD';
+                            const themeCls = isToday
+                                ? (side === 'AQ'
+                                    ? 'bg-blue-500/15 border-blue-500/45 text-blue-200'
+                                    : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
+                                : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
+                            lastBanner = `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span class="truncate">Last: ${item.lastUpdatedBy} (${item.lastUpdatedRole || '-'}) · ${item.lastUpdatedTime || ''} (${item.lastUpdatedDelta || ''})</span>
+                               </div>`;
+                        }
+                    } else if (activeRole === 'DD') {
+                        lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
+                    } else if (activeRole === 'AQ') {
+                        lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
+                    }
                     block += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
                         <div class="flex items-start justify-between gap-2">
                             <div><div class="font-extrabold text-base text-white">${item.partNumber || '(Empty Row)'}</div>
@@ -1585,6 +1649,7 @@
                             </div></div>
                             <div class="text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Total PCS</div><div class="text-lg font-extrabold text-cyan-400 tabular-nums">${formatNumber(qty)}</div></div>
                         </div>
+                        ${lastBanner}
                         <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-2.5 flex items-center gap-2">
                             <button type="button" onclick="openAdjustModal(${item.id}, 'DD')" class="lift-btn px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${t('ddAction')}</span></button>
                             <div class="flex-1 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div><input type="number" inputmode="numeric" value="${item.lot}" onchange="setLot(${item.id}, this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none"></div>
@@ -1629,8 +1694,69 @@
             document.getElementById('adjustLotModal').classList.remove('hidden'); setTimeout(() => input.focus(), 50);
         }
         function closeAdjustModal() { document.getElementById('adjustLotModal').classList.add('hidden'); adjustContext = { id: null, mode: 'DD' }; }
-        function submitAdjustModal(e) { e.preventDefault(); const val = parseInt(document.getElementById('adjustModalInput').value, 10); if (!val || val <= 0 || adjustContext.id === null) return; adjustLot(adjustContext.id, adjustContext.mode === 'DD' ? -val : val); closeAdjustModal(); }
-        function adjustLot(id, delta) { const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot, 10) || 0; const next = Math.max(0, prev + delta); item.lot = next; item.location = delta < 0 ? 'DD' : 'AQ'; renderMobileCards(); addAuditLog(item.partNumber, `${delta < 0 ? 'DD Deduct' : 'AQ Add'} ${Math.abs(delta)} (${prev} → ${next})`); showToast(`${item.partNumber}: ${next} Lots`); }
+        function submitAdjustModal(e) {
+            e.preventDefault();
+            const val = parseInt(document.getElementById('adjustModalInput').value, 10);
+            if (!val || val <= 0 || adjustContext.id === null) return;
+            const id = adjustContext.id;
+            const mode = adjustContext.mode;
+            const delta = mode === 'DD' ? -val : val;
+            const item = inventory.find(i => i.id === id);
+            closeAdjustModal();
+            const todayStr = getTodayFormatted();
+            const lastRec = item ? (mode === 'DD' ? item.lastDd : item.lastAq) : null;
+            if (lastRec && lastRec.date === todayStr) {
+                pendingDuplicateAdjust = { id, delta };
+                const msg = t('dupMsg')
+                    .replace('{pn}', item.partNumber || '(Empty Row)')
+                    .replace('{user}', lastRec.by || 'User')
+                    .replace('{role}', lastRec.role || mode)
+                    .replace('{time}', lastRec.time || '')
+                    .replace('{delta}', lastRec.delta || '');
+                const tEl = document.getElementById('duplicateWarningTitle'); if (tEl) tEl.textContent = t('dupTitle');
+                const cEl = document.getElementById('duplicateWarningCancelBtn'); if (cEl) cEl.textContent = t('dupCancel');
+                const pEl = document.getElementById('duplicateWarningProceedBtn'); if (pEl) pEl.textContent = t('dupProceed');
+                const txtEl = document.getElementById('duplicateWarningText'); if (txtEl) txtEl.textContent = msg;
+                document.getElementById('duplicateWarningModal')?.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+            adjustLot(id, delta);
+        }
+        function closeDuplicateWarningModal() {
+            pendingDuplicateAdjust = null;
+            document.getElementById('duplicateWarningModal')?.classList.add('hidden');
+        }
+        function confirmDuplicateWarningProceed() {
+            if (!pendingDuplicateAdjust) return closeDuplicateWarningModal();
+            const { id, delta } = pendingDuplicateAdjust;
+            closeDuplicateWarningModal();
+            adjustLot(id, delta);
+        }
+        function adjustLot(id, delta) {
+            const item = inventory.find(i => i.id === id); if (!item) return;
+            const prev = parseInt(item.lot, 10) || 0;
+            const next = Math.max(0, prev + delta);
+            const user = getActiveUser() || { name: 'System', role: 'VIEW' };
+            const nowTs = Date.now();
+            const todayStr = getTodayFormatted();
+            const shortTime = getShortTime();
+            const deltaText = `${delta < 0 ? '-' : '+'}${Math.abs(delta)} Lots`;
+            const rec = { at: nowTs, date: todayStr, time: shortTime, by: user.name, role: user.role, delta: deltaText };
+            item.lot = next;
+            item.location = delta < 0 ? 'DD' : 'AQ';
+            item.lastUpdatedAt = nowTs;
+            item.lastUpdatedDate = todayStr;
+            item.lastUpdatedBy = user.name;
+            item.lastUpdatedRole = user.role;
+            item.lastUpdatedTime = shortTime;
+            item.lastUpdatedDelta = deltaText;
+            if (delta < 0) item.lastDd = rec;
+            else item.lastAq = rec;
+            renderMobileCards();
+            addAuditLog(item.partNumber, `${delta < 0 ? 'DD Deduct' : 'AQ Add'} ${Math.abs(delta)} (${prev} → ${next})`);
+            showToast(`${item.partNumber}: ${next} Lots`);
+        }
         function setLot(id, val) { if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot, 10) || 0; const next = Math.max(0, parseInt(val, 10) || 0); item.lot = next; renderMobileCards(); addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`); }
         function updateField(id, field, val) { if (!requirePermission(canEditAdmin(), 'Edit field: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; item[field] = val; renderMobileCards(); addAuditLog(item.partNumber, `Updated ${field}: ${val}`); }
         function openAddRowModal() { if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
