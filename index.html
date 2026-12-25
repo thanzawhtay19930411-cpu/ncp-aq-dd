@@ -77,7 +77,53 @@
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 9px;
+            font-size: 9.8px;
+            color: #000000;
+        }
+        .wip-a4-table th, .wip-a4-table td {
+            border: 1px solid #000000;
+            padding: 5.5px 4px;
+            line-height: 1.25;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            color: #000000;
+        }
+        .wip-a4-table thead th {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 7px 4px;
+            color: #ffffff;
+        }
+        .wip-a4-table tfoot td {
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 6.5px 4px;
+            color: #000000;
+        }
+        .wip-a4-ship-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 9.8px;
+            color: #000000;
+        }
+        .wip-a4-ship-table th, .wip-a4-ship-table td {
+            border: 1px solid #000000;
+            padding: 6px 6px;
+            height: 28px;
+            color: #000000;
+        }
+        .wip-a4-ship-table thead th {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 7px 6px;
+            color: #ffffff;
+        }
+        .wip-a4-ship-table tfoot td {
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 6.5px 6px;
+            color: #000000;
         }
         .wip-a4-table th, .wip-a4-table td {
             border: 1px solid #000000;
@@ -1441,16 +1487,16 @@
                     totals.awRework += (parseInt(row.awRework, 10) || 0);
                     totals.ddWip += rowWip;
                     rowsHtml += `<tr>
-                        <td style="text-align:center;font-weight:700;">${row.sn}</td>
-                        <td style="text-align:left;font-weight:700;">${row.pn || ''}</td>
-                        <td style="text-align:right;">${formatNumber(row.awVmi)}</td>
-                        <td style="text-align:right;">${formatNumber(row.awPacking)}</td>
-                        <td style="text-align:right;">${formatNumber(row.fgWaiting)}</td>
-                        <td style="text-align:right;font-weight:700;">${formatNumber(effFg)}</td>
-                        <td style="text-align:right;">${formatNumber(row.balanceStock)}</td>
-                        <td style="text-align:right;">${formatNumber(row.onHand)}</td>
-                        <td style="text-align:right;">${formatNumber(row.awRework)}</td>
-                        <td style="text-align:right;font-weight:800;background:#f1f5f9;">${formatNumber(rowWip)}</td>
+                        <td style="text-align:center;font-weight:800;">${row.sn}</td>
+                        <td style="text-align:left;font-weight:800;">${row.pn || ''}</td>
+                        <td style="text-align:right;font-weight:700;">${formatNumber(row.awVmi)}</td>
+                        <td style="text-align:right;font-weight:700;">${formatNumber(row.awPacking)}</td>
+                        <td style="text-align:right;font-weight:700;">${formatNumber(row.fgWaiting)}</td>
+                        <td style="text-align:right;font-weight:800;">${formatNumber(effFg)}</td>
+                        <td style="text-align:right;font-weight:700;">${formatNumber(row.balanceStock)}</td>
+                        <td style="text-align:right;font-weight:700;">${formatNumber(row.onHand)}</td>
+                        <td style="text-align:right;font-weight:700;">${formatNumber(row.awRework)}</td>
+                        <td style="text-align:right;font-weight:900;background:#f1f5f9;">${formatNumber(rowWip)}</td>
                     </tr>`;
                 });
             });
@@ -1458,10 +1504,10 @@
             const shipments = wipState.shipments || [];
             const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
             let shipRows = shipments.map(s => `<tr>
-                <td style="text-align:center;">${s.date || ''}</td>
-                <td style="text-align:center;font-weight:700;">${s.pn || ''}</td>
-                <td style="text-align:center;">${s.location || ''}</td>
-                <td style="text-align:right;font-weight:700;">${formatNumber(s.qty)}</td>
+                <td style="text-align:center;font-weight:700;">${s.date || ''}</td>
+                <td style="text-align:center;font-weight:800;">${s.pn || ''}</td>
+                <td style="text-align:center;font-weight:700;">${s.location || ''}</td>
+                <td style="text-align:right;font-weight:800;">${formatNumber(s.qty)}</td>
             </tr>`).join('');
             const blankCount = Math.max(4, 10 - shipments.length);
             for (let i = 0; i < blankCount; i++) {
@@ -1469,9 +1515,9 @@
             }
 
             return `
-                <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #000;padding-bottom:4px;margin-bottom:6px;">
-                    <div style="font-size:12px;font-weight:800;text-transform:uppercase;">DD WIP — WORK IN PROGRESS & FG STORE</div>
-                    <div style="font-size:11px;font-weight:800;">DATE: ${wipState.date || getTodayFormatted()}</div>
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:7px;text-align:center;">
+                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#0f172a;">DD WIP — WORK IN PROGRESS & FG STORE</div>
+                    <div style="font-size:18px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${wipState.date || getTodayFormatted()}</div>
                 </div>
                 <div>
                 <table class="wip-a4-table">
