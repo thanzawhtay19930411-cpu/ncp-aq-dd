@@ -634,6 +634,25 @@
                 </form>
             </div>
 
+            <!-- BACKUP & RESTORE CARD (ADMIN ONLY) -->
+            <div id="adminBackupCard" class="lift-card bg-slate-900/95 border border-slate-700/80 text-white rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
+                <div class="flex items-center gap-2 text-amber-400 font-extrabold text-sm sm:text-base">
+                    <span>💾</span>
+                    <span id="lblBackupTitle">Backup & Restore Data</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="exportBackupJson()" class="lift-btn w-full py-3 px-4 rounded-2xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <span>📤</span>
+                        <span id="lblExportBackup">Export Backup (JSON)</span>
+                    </button>
+                    <label class="lift-btn w-full py-3 px-4 rounded-2xl bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-400/40 text-indigo-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition text-center">
+                        <span>📥</span>
+                        <span id="lblImportBackup">Restore Backup (JSON)</span>
+                        <input type="file" id="restoreBackupInput" accept="application/json,.json" onchange="importBackupJson(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
             <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div>
                     <h2 id="lblUsersTitle" class="font-bold text-base text-slate-900 flex items-center gap-2">
@@ -779,9 +798,9 @@
     <script>
         let currentLang = localStorage.getItem('ncp_lang') || 'en';
         const I18N = {
-            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add new AQ Operators or DD Leaders here.' },
-            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။' },
-            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ atau Ketua DD baharu di sini.' }
+            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add new AQ Operators or DD Leaders here.', backupTitle: 'Backup & Restore Data', exportBackup: 'Export Backup (JSON)', importBackup: 'Restore Backup (JSON)' },
+            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။', backupTitle: 'စာရင်းများ Backup သိမ်းရန် / ပြန်ထည့်ရန်', exportBackup: 'စာရင်း Backup ထုတ်သိမ်းရန်', importBackup: 'Backup စာရင်း ပြန်ထည့်ရန်' },
+            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ atau Ketua DD baharu di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)' }
         };
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
         function setLanguage(lang) {
@@ -792,10 +811,10 @@
                 const btn = document.getElementById(`lang-${code}`);
                 if (btn) btn.className = code === lang ? 'lift-btn px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors' : 'lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors';
             });
-            ['lblActiveUser','lblTabMobile','lblTabVmi','lblTabWip','lblTabLogs','lblTabUsers','lblTotalLots','lblTotalQty','lblReportDate','lblAddPartBtn','lblPrintNcpBtn','lblLogsTitle','lblLogsDesc','lblUsersTitle','lblUsersDesc'].forEach(id => {
+            ['lblActiveUser','lblTabMobile','lblTabVmi','lblTabWip','lblTabLogs','lblTabUsers','lblTotalLots','lblTotalQty','lblReportDate','lblAddPartBtn','lblPrintNcpBtn','lblLogsTitle','lblLogsDesc','lblUsersTitle','lblUsersDesc','lblBackupTitle','lblExportBackup','lblImportBackup'].forEach(id => {
                 const el = document.getElementById(id);
                 const key = id.replace(/^lbl/, '');
-                const map = { ActiveUser:'activeUser', TabMobile:'tabMobile', TabVmi:'tabVmi', TabWip:'tabWip', TabLogs:'tabLogs', TabUsers:'tabUsers', TotalLots:'totalLots', TotalQty:'totalQty', ReportDate:'reportDate', AddPartBtn:'addPartBtn', PrintNcpBtn:'printNcpBtn', LogsTitle:'logsTitle', LogsDesc:'logsDesc', UsersTitle:'usersTitle', UsersDesc:'usersDesc' };
+                const map = { ActiveUser:'activeUser', TabMobile:'tabMobile', TabVmi:'tabVmi', TabWip:'tabWip', TabLogs:'tabLogs', TabUsers:'tabUsers', TotalLots:'totalLots', TotalQty:'totalQty', ReportDate:'reportDate', AddPartBtn:'addPartBtn', PrintNcpBtn:'printNcpBtn', LogsTitle:'logsTitle', LogsDesc:'logsDesc', UsersTitle:'usersTitle', UsersDesc:'usersDesc', BackupTitle:'backupTitle', ExportBackup:'exportBackup', ImportBackup:'importBackup' };
                 if (el && map[key]) el.textContent = t(map[key]);
             });
             document.getElementById('searchInput').placeholder = t('searchPlaceholder');
@@ -1236,14 +1255,80 @@
         function renderPinSettings() {
             const titleCard = document.getElementById('adminTitleSettingsCard');
             const card = document.getElementById('adminPinSettingsCard');
-            if (!canEditAdmin()) { titleCard?.classList.add('hidden'); card?.classList.add('hidden'); return; }
-            titleCard?.classList.remove('hidden'); card?.classList.remove('hidden');
+            const backupCard = document.getElementById('adminBackupCard');
+            if (!canEditAdmin()) { titleCard?.classList.add('hidden'); card?.classList.add('hidden'); backupCard?.classList.add('hidden'); return; }
+            titleCard?.classList.remove('hidden'); card?.classList.remove('hidden'); backupCard?.classList.remove('hidden');
             renderAppTitle();
             document.getElementById('pinMainInput').value = pinConfig.main || '1234';
             document.getElementById('pinAdminInput').value = pinConfig.ADMIN || '9999';
             document.getElementById('pinDdInput').value = pinConfig.DD || '1111';
             document.getElementById('pinAqInput').value = pinConfig.AQ || '2222';
             document.getElementById('pinWipInput').value = pinConfig.WIP || '3333';
+        }
+        function exportBackupJson() {
+            if (!requirePermission(canEditAdmin(), 'Backup: Admin only')) return;
+            const payload = {
+                appTitle,
+                reportDate,
+                users,
+                pinConfig,
+                inventory,
+                auditLogs,
+                vmiState,
+                wipState,
+                exportedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeDate = String(reportDate || getTodayFormatted()).replace(/\//g, '-');
+            a.href = url;
+            a.download = `NCP-Backup-${safeDate}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            addAuditLog('BACKUP', `Exported backup file (${a.download})`);
+            showToast('Backup file exported successfully');
+        }
+        function restoreBackupData(data) {
+            if (typeof data.appTitle === 'string' && data.appTitle.trim()) appTitle = data.appTitle;
+            if (data.reportDate) {
+                reportDate = data.reportDate;
+                const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate;
+                const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
+            }
+            if (Array.isArray(data.users) && data.users.length > 0) users = data.users;
+            if (data.pinConfig && typeof data.pinConfig === 'object') pinConfig = { ...pinConfig, ...data.pinConfig };
+            if (Array.isArray(data.inventory)) inventory = data.inventory;
+            if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
+            if (data.vmiState && typeof data.vmiState === 'object') vmiState = { ...vmiState, ...data.vmiState };
+            if (data.wipState && typeof data.wipState === 'object') wipState = { ...wipState, ...data.wipState };
+            renderAppTitle(); renderUserDropdown(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
+            addAuditLog('BACKUP', 'Restored full data from Backup JSON');
+            showToast('Backup data restored & synced');
+        }
+        function importBackupJson(event) {
+            if (!requirePermission(canEditAdmin(), 'Restore: Admin only')) { event.target.value = ''; return; }
+            const file = event.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(String(reader.result || '{}'));
+                    if (!data || (!Array.isArray(data.inventory) && !data.wipState && !data.vmiState)) {
+                        showToast('Invalid backup file format');
+                        return;
+                    }
+                    restoreBackupData(data);
+                } catch (err) {
+                    console.error('Restore error:', err);
+                    showToast('Failed to read backup file');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
         }
         function handleSavePins(e) {
             e.preventDefault();
@@ -1820,7 +1905,7 @@
         };
 
         const wrapSync = (fnName) => { const orig = window[fnName]; if (typeof orig === 'function') window[fnName] = function(...args) { const res = orig.apply(this, args); pushToCloud(); return res; }; };
-        ['updateDate','adjustLot','setLot','updateField','handleSaveAppTitle','handleAddUser','removeUser','clearLogsConfirm','handleAddRow','deletePart','handleSavePins','updateVmiMeta','updateVmiRow','resetVmiSheetConfirm','syncVmiDateToToday','updateWipDate','updateWipRow','updateWipPn','addWipRow','confirmDeleteWip','addShipmentRow','updateShipmentRow','syncWipDateToToday'].forEach(wrapSync);
+        ['updateDate','adjustLot','setLot','updateField','handleSaveAppTitle','handleAddUser','removeUser','clearLogsConfirm','handleAddRow','deletePart','handleSavePins','restoreBackupData','updateVmiMeta','updateVmiRow','resetVmiSheetConfirm','syncVmiDateToToday','updateWipDate','updateWipRow','updateWipPn','addWipRow','confirmDeleteWip','addShipmentRow','updateShipmentRow','syncWipDateToToday'].forEach(wrapSync);
         if (document.readyState === "complete" || document.readyState === "interactive") window.initFirebaseSync();
     </script>
 </body>
