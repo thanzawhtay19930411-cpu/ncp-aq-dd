@@ -122,23 +122,6 @@
                 display: block !important;
                 page-break-inside: avoid !important;
             }
-            .no-print { display: none !important; }
-            body.print-mode-wip > *:not(#wipPrintOnlySheet) {
-                display: none !important;
-            }
-            body.print-mode-wip #wipPrintOnlySheet {
-                display: block !important;
-                width: 100% !important;
-            }
-            body.print-mode-wip .wip-a4-paper {
-                width: 100% !important;
-                min-height: 279mm !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-            }
             body.print-mode-ncp #view-vmi, body.print-mode-ncp #view-wip,
             body.print-mode-vmi #view-report, body.print-mode-vmi #view-wip,
             body.print-mode-wip #view-report, body.print-mode-wip #view-vmi { display: none !important; }
