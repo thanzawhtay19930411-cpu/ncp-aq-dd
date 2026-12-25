@@ -1733,9 +1733,8 @@
         function normalizePn(pn) { return String(pn || '').trim().toUpperCase(); }
         function getShippedQtyForPn(pn) { const t = normalizePn(pn); if (!t) return 0; return (wipState.shipments || []).reduce((sum, s) => normalizePn(s.pn) === t ? sum + (parseInt(s.qty, 10) || 0) : sum, 0); }
         function computeDdWip(row) {
-            const shipped = getShippedQtyForPn(row.pn);
-            const effFg = Math.max(0, (parseInt(row.fgStore, 10) || 0) - shipped);
-            return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+effFg+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0);
+            // Exclude FG (store) from DD WIP calculation (SHIPMENT still deducts from FG store display)
+            return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0);
         }
         function renderWipSheet() {
             document.getElementById('wipDate').value = wipState.date || getTodayFormatted();
