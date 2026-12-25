@@ -77,25 +77,41 @@
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 7.5px;
+            font-size: 9px;
         }
         .wip-a4-table th, .wip-a4-table td {
             border: 1px solid #000000;
-            padding: 2.5px 3px;
-            line-height: 1.2;
+            padding: 5.5px 4px;
+            line-height: 1.25;
             word-break: break-word;
             overflow-wrap: anywhere;
+        }
+        .wip-a4-table thead th {
+            font-size: 9.5px;
+            padding: 7px 4px;
+        }
+        .wip-a4-table tfoot td {
+            font-size: 9.5px;
+            padding: 6.5px 4px;
         }
         .wip-a4-ship-table {
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 7.5px;
+            font-size: 9px;
         }
         .wip-a4-ship-table th, .wip-a4-ship-table td {
             border: 1px solid #000000;
-            padding: 3px 5px;
-            height: 16px;
+            padding: 6px 6px;
+            height: 28px;
+        }
+        .wip-a4-ship-table thead th {
+            font-size: 9.5px;
+            padding: 7px 6px;
+        }
+        .wip-a4-ship-table tfoot td {
+            font-size: 9.5px;
+            padding: 6.5px 6px;
         }
 
         @media print {
@@ -135,13 +151,12 @@
         }
         .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; }
         table.report-table, table.vmi-table, table.wip-table { border-collapse: collapse; width: 100%; }
-        table.report-table th, table.report-table td { border: 1px solid #374151; }
+        table.report-table th, table.report-table td { border: 1px solid #000000 !important; }
         table.vmi-table th, table.vmi-table td { border: 1px solid #0f172a; }
         table.wip-table th, table.wip-table td { border: 1px solid #1e293b; }
         table.wip-table th { border-right: 1px solid #64748b !important; border-bottom: 1px solid #0f172a !important; min-width: 78px; white-space: nowrap; }
         table.wip-table td { border: 1px solid #334155 !important; white-space: nowrap; }
         .wip-input { min-width: 72px; white-space: nowrap; }
-        table.report-table th, table.report-table td { border: 1px solid #000000 !important; }
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
     </style>
@@ -1411,7 +1426,7 @@
             const totals = { awVmi: 0, awPacking: 0, fgWaiting: 0, effFg: 0, balanceStock: 0, onHand: 0, awRework: 0, ddWip: 0 };
             let rowsHtml = '';
             ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
-                rowsHtml += `<tr style="background:#e2e8f0;font-weight:800;"><td colspan="10" style="text-align:left;padding:2px 4px;">${groupName}</td></tr>`;
+                rowsHtml += `<tr style="background:#e2e8f0;font-weight:800;"><td colspan="10" style="text-align:left;padding:3px 5px;">${groupName}</td></tr>`;
                 wipState.rows.filter(r => r.group === groupName).forEach(row => {
                     const shipped = getShippedQtyForPn(row.pn);
                     const fgStoreRaw = parseInt(row.fgStore, 10) || 0;
@@ -1491,7 +1506,7 @@
                 </table>
                 </div>
                 <div style="margin-top:12px;padding-bottom:2px;page-break-inside:avoid;">
-                    <div style="text-align:center;font-size:10px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:3px 0;">SHIPMENT</div>
+                    <div style="text-align:center;font-size:10.5px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div>
                     <table class="wip-a4-ship-table">
                         <thead>
                             <tr style="background:#334155;color:#fff;font-weight:700;">
