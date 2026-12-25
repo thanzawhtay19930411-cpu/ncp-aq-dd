@@ -87,21 +87,33 @@
             body.print-mode-wip table.wip-table:first-of-type td:nth-child(6) { width: 14% !important; }
             body.print-mode-wip table.wip-table:first-of-type th:nth-child(7),
             body.print-mode-wip table.wip-table:first-of-type td:nth-child(7) { width: 12% !important; }
-            body.print-mode-wip table.wip-table:first-of-type tbody tr.bg-slate-200 td[colspan] { display: table-cell !important; width: 100% !important; }
+            body.print-mode-wip table.wip-table:first-of-type tbody tr.bg-slate-200 td[colspan] { display: table-cell !important; width: 100% !important; text-align: center !important; }
+            body.print-mode-wip table.wip-table:first-of-type th,
+            body.print-mode-wip table.wip-table:first-of-type td { text-align: center !important; }
             body.print-mode-wip table.wip-table:last-of-type th:nth-child(5),
             body.print-mode-wip table.wip-table:last-of-type td:nth-child(5) { display: none !important; }
+            body.print-mode-wip table.wip-table:last-of-type th,
+            body.print-mode-wip table.wip-table:last-of-type td { text-align: center !important; }
             body.print-mode-wip tfoot { display: none !important; }
-            body.print-mode-wip table.wip-table:last-of-type { max-width: 100% !important; width: 100% !important; }
+            body.print-mode-wip table.wip-table:last-of-type { max-width: 72% !important; width: 72% !important; margin-left: auto !important; margin-right: auto !important; }
             body.print-mode-wip .print-container .space-y-2::after {
                 content: "";
                 display: block;
-                height: 24mm;
+                width: 72%;
+                margin: 0 auto;
+                height: 36mm;
                 border: 1px solid #000;
                 border-top: none;
-                background: #fff;
+                background: repeating-linear-gradient(
+                    to bottom,
+                    #ffffff 0,
+                    #ffffff calc(6mm - 1px),
+                    #000000 calc(6mm - 1px),
+                    #000000 6mm
+                );
             }
             table.wip-table th, table.wip-table td { padding: 3px 4px !important; font-size: 8.5px !important; border: 1px solid #000 !important; min-width: 0 !important; white-space: normal !important; word-break: break-word !important; }
-            .wip-input { min-width: 0 !important; width: 100% !important; white-space: normal !important; border: none !important; background: transparent !important; padding: 0 !important; color: #000 !important; }
+            .wip-input { min-width: 0 !important; width: 100% !important; white-space: normal !important; border: none !important; background: transparent !important; padding: 0 !important; color: #000 !important; text-align: center !important; }
             .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; font-size: 9px !important; font-weight: 800; letter-spacing: 0.5px; }
         }
         .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; }
