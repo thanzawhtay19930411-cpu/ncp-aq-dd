@@ -15,7 +15,6 @@
             background: radial-gradient(circle at top, #0f172a 0%, #060b19 65%, #020617 100%);
             color: #e2e8f0;
         }
-        /* Tactile Hover Lift & Glow (Screen only) */
         @media (hover: hover) {
             .lift-card {
                 transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
@@ -55,6 +54,9 @@
         .tab-btn:hover {
             transform: translateY(-1px);
         }
+
+        #wipPrintOnlySheet { display: none; }
+
         @media print {
             @page { size: A4 portrait; margin: 7mm; }
             body { background-color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -66,52 +68,55 @@
             .lift-card, .lift-btn, .picker-item { transform: none !important; box-shadow: none !important; }
             table.report-table th, table.report-table td { padding: 3px 5px !important; font-size: 10px !important; border: 1px solid #000 !important; }
             table.vmi-table th, table.vmi-table td { padding: 3px 5px !important; font-size: 9.5px !important; border: 1px solid #000 !important; }
-            body.print-mode-wip .print-container { min-height: auto !important; display: block !important; }
-            body.print-mode-wip .print-container > div:first-child { display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; border-bottom: 1.5px solid #000 !important; padding-bottom: 4px !important; margin-bottom: 6px !important; }
-            body.print-mode-wip .print-container > div:first-child > div:first-child { display: none !important; }
-            body.print-mode-wip .print-container > div:first-child > div:last-child { text-align: center !important; width: auto !important; }
-            body.print-mode-wip table.wip-table { table-layout: fixed !important; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(n+8),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(n+8) { display: none !important; }
-            body.print-mode-wip table.wip-table:first-of-type tr.bg-slate-200 td[colspan] { display: table-cell !important; width: 100% !important; text-align: center !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(1),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(1) { width: 6% !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(2),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(2) { width: 24% !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(3),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(3) { width: 13% !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(4),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(4) { width: 14% !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(5),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(5) { width: 17% !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(6),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(6) { width: 14% !important; }
-            body.print-mode-wip table.wip-table:first-of-type th:nth-child(7),
-            body.print-mode-wip table.wip-table:first-of-type td:nth-child(7) { width: 12% !important; }
-            body.print-mode-wip table.wip-table:first-of-type th,
-            body.print-mode-wip table.wip-table:first-of-type td { text-align: center !important; }
-            body.print-mode-wip table.wip-table:last-of-type th:nth-child(5),
-            body.print-mode-wip table.wip-table:last-of-type td:nth-child(5) { display: none !important; }
-            body.print-mode-wip table.wip-table:last-of-type th,
-            body.print-mode-wip table.wip-table:last-of-type td { text-align: center !important; }
-            body.print-mode-wip tfoot { display: none !important; }
-            body.print-mode-wip table.wip-table:last-of-type { max-width: 72% !important; width: 72% !important; margin-left: auto !important; margin-right: auto !important; }
-            body.print-mode-wip .print-container .space-y-2 { margin-top: 12px !important; }
-            body.print-mode-wip .print-container .space-y-2::after {
-                content: "";
-                display: block;
-                width: 72%;
-                margin: 0 auto;
-                height: 30mm;
+
+            body.print-mode-wip > *:not(#wipPrintOnlySheet) { display: none !important; }
+            body.print-mode-wip #wipPrintOnlySheet {
+                display: block !important;
+                width: 100% !important;
+                color: #000 !important;
+                background: #fff !important;
+            }
+            .wip-print-title {
+                text-align: center;
+                font-size: 13px;
+                font-weight: 800;
+                margin-bottom: 8px;
+                letter-spacing: 0.4px;
+            }
+            .wip-print-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+                font-size: 9.5px;
+                margin-bottom: 12px;
+            }
+            .wip-print-table th,
+            .wip-print-table td {
                 border: 1px solid #000;
-                border-top: none;
-                background: repeating-linear-gradient(
-                    to bottom,
-                    #ffffff 0,
-                    #ffffff calc(5mm - 1px),
-                    #000000 calc(5mm - 1px),
-                    #000000 5mm
-                );
+                padding: 3px 5px;
+                word-break: break-word;
+            }
+            .wip-print-table th {
+                background: #1e293b;
+                color: #fff;
+                font-weight: 800;
+                text-align: center;
+            }
+            .wip-print-group td {
+                background: #e2e8f0;
+                color: #000;
+                font-weight: 800;
+                text-align: center;
+            }
+            .wip-print-shipment-label {
+                width: 120px;
+                margin: 0 auto 4px auto;
+                text-align: center;
+                font-size: 9.5px;
+                font-weight: 800;
+                border: 1px solid #000;
+                padding: 2px 6px;
+                background: #f1f5f9;
             }
             table.wip-table th, table.wip-table td { padding: 3px 4px !important; font-size: 8.5px !important; border: 1px solid #000 !important; min-width: 0 !important; white-space: normal !important; word-break: break-word !important; }
             .wip-input { min-width: 0 !important; width: 100% !important; white-space: normal !important; border: none !important; background: transparent !important; padding: 0 !important; color: #000 !important; text-align: center !important; }
@@ -607,6 +612,9 @@
         </section>
     </main>
 
+    <!-- Dedicated Print-Only DD WIP A4 Sheet -->
+    <div id="wipPrintOnlySheet"></div>
+
     <!-- Modals -->
     <div id="addRowModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
@@ -677,7 +685,6 @@
         </div>
     </div>
 
-    <!-- Confirm Delete WIP Row / Shipment Modal -->
     <div id="deleteWipModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="lift-card bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
             <div class="flex items-start gap-3">
@@ -1279,7 +1286,120 @@
             if (typeof picker.showPicker === 'function') picker.showPicker(); else { picker.focus(); picker.click(); }
         }
         function handleDatePickerChange(isoVal) { if (!isoVal) return; const [y,m,d] = isoVal.split('-'); const f = `${d}/${m}/${y}`; const el = document.getElementById('reportDateInput'); if (el) el.value = f; updateDate(f); }
-        function printSheet(mode) { document.body.classList.remove('print-mode-ncp','print-mode-vmi','print-mode-wip'); document.body.classList.add(mode === 'vmi' ? 'print-mode-vmi' : mode === 'wip' ? 'print-mode-wip' : 'print-mode-ncp'); window.print(); }
+
+        function renderWipPrintSheet() {
+            let sheet = document.getElementById('wipPrintOnlySheet');
+            if (!sheet) {
+                sheet = document.createElement('div');
+                sheet.id = 'wipPrintOnlySheet';
+                document.body.appendChild(sheet);
+            }
+
+            const groups = ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"];
+            const bodyRows = [];
+
+            groups.forEach(groupName => {
+                const rows = (wipState.rows || []).filter(r => r.group === groupName);
+                if (!rows.length) return;
+                bodyRows.push(`<tr class="wip-print-group"><td colspan="7">${groupName}</td></tr>`);
+                rows.forEach(r => {
+                    const shipped = getShippedQtyForPn(r.pn);
+                    const effFg = Math.max(0, (parseInt(r.fgStore, 10) || 0) - shipped);
+                    bodyRows.push(`
+                        <tr>
+                            <td style="text-align:center;">${r.sn}</td>
+                            <td>${escapeAttr(r.pn || '')}</td>
+                            <td style="text-align:right;">${formatNumber(r.awVmi)}</td>
+                            <td style="text-align:right;">${formatNumber(r.awPacking)}</td>
+                            <td style="text-align:right;">${formatNumber(r.fgWaiting)}</td>
+                            <td style="text-align:right;">${formatNumber(effFg)}</td>
+                            <td style="text-align:right;">${formatNumber(r.balanceStock)}</td>
+                        </tr>
+                    `);
+                });
+            });
+
+            const shipments = wipState.shipments || [];
+            const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
+            const shipmentRows = shipments.map(s => `
+                <tr>
+                    <td style="text-align:center;">${escapeAttr(s.date || '')}</td>
+                    <td style="text-align:center;">${escapeAttr(s.pn || '')}</td>
+                    <td style="text-align:center;">${escapeAttr(s.location || '')}</td>
+                    <td style="text-align:right;">${formatNumber(s.qty)}</td>
+                </tr>
+            `);
+
+            for (let i = 0; i < 6; i++) {
+                shipmentRows.push(`
+                    <tr>
+                        <td style="height:18px;">&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                `);
+            }
+
+            sheet.innerHTML = `
+                <div class="wip-print-title">DATE : ${escapeAttr(wipState.date || getTodayFormatted())}</div>
+                <table class="wip-print-table">
+                    <colgroup>
+                        <col style="width:6%;">
+                        <col style="width:24%;">
+                        <col style="width:13%;">
+                        <col style="width:14%;">
+                        <col style="width:17%;">
+                        <col style="width:14%;">
+                        <col style="width:12%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>P/N</th>
+                            <th>A/W (VMI)</th>
+                            <th>A/W (packing)</th>
+                            <th>(FG) waiting send to store</th>
+                            <th>FG (store)</th>
+                            <th>Balance Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>${bodyRows.join('')}</tbody>
+                </table>
+
+                <div class="wip-print-shipment-label">SHIPMENT</div>
+                <table class="wip-print-table" style="width:72%; margin:0 auto;">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>P/N</th>
+                            <th>Location</th>
+                            <th>Total Qty(Pcs)</th>
+                        </tr>
+                    </thead>
+                    <tbody>${shipmentRows.join('')}</tbody>
+                    <tfoot>
+                        <tr style="font-weight:800; background:#e2e8f0;">
+                            <td colspan="3" style="text-align:right;">Total Shipped</td>
+                            <td style="text-align:right;">${formatNumber(shipTotal)}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            `;
+        }
+
+        function printSheet(mode) {
+            document.body.classList.remove('print-mode-ncp','print-mode-vmi','print-mode-wip');
+            document.body.classList.add(mode === 'vmi' ? 'print-mode-vmi' : mode === 'wip' ? 'print-mode-wip' : 'print-mode-ncp');
+            if (mode === 'wip') renderWipPrintSheet();
+            window.print();
+        }
+
+        window.addEventListener('beforeprint', () => {
+            if (document.body.classList.contains('print-mode-wip')) {
+                renderWipPrintSheet();
+            }
+        });
 
         function renderMobileCards() {
             const container = document.getElementById('mobileCardsContainer');
