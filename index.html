@@ -1106,6 +1106,7 @@
         function canEditAdmin() { return getUserRole() === 'ADMIN'; }
         function canEditDdDeduct() { const r = getUserRole(); return r === 'ADMIN' || r === 'DD'; }
         function canEditAqAdd() { const r = getUserRole(); return r === 'ADMIN' || r === 'AQ'; }
+        function canEditBalance() { const r = getUserRole(); return r === 'ADMIN' || r === 'AQ'; }
         function canEditVmi() { return getUserRole() === 'ADMIN'; }
         function canEditWip() { const r = getUserRole(); return r === 'ADMIN' || r === 'WIP'; }
 
@@ -1603,11 +1604,19 @@
             });
             let html = '';
             const renderCategoryBlock = (cat, displayTitle = cat) => {
-                const items = grouped[cat] || []; if (!items.length) return '';
+                const items = grouped[cat] || [];
+                const isBalanceCat = cat === 'BALANCE QTY';
+                if (!items.length && !isBalanceCat) return '';
                 const catLots = items.reduce((s, i) => s + (parseInt(i.lot, 10) || 0), 0);
-                let block = `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${displayTitle}</h2><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
+                const balanceAddBtn = isBalanceCat
+                    ? `<button type="button" onclick="openAddBalanceModal()" class="no-print lift-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold shadow transition">+ P/N</button>`
+                    : '';
+                let block = `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${displayTitle}</h2><div class="flex items-center gap-2">${balanceAddBtn}<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
                 items.forEach(item => {
                     const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
+                    const deleteBtn = isBalanceCat
+                        ? `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition font-extrabold text-xs leading-none" title="Delete Balance">✕</button>`
+                        : `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
                     block += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
                         <div class="flex items-start justify-between gap-2">
                             <div><div class="font-extrabold text-base text-white">${item.partNumber || '(Empty Row)'}</div>
@@ -1627,7 +1636,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="${t('remarkPlaceholder')}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-                            <button type="button" onclick="openDeletePartModal(${item.id})" class="lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            ${deleteBtn}
                         </div>
                     </div>`;
                 });
@@ -1669,16 +1678,38 @@
         function setLot(id, val) { if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot, 10) || 0; const next = Math.max(0, parseInt(val, 10) || 0); item.lot = next; renderMobileCards(); addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`); }
         function updateField(id, field, val) { if (!requirePermission(canEditAdmin(), 'Edit field: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; item[field] = val; renderMobileCards(); addAuditLog(item.partNumber, `Updated ${field}: ${val}`); }
         function openAddRowModal() { if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
+        function openAddBalanceModal() {
+            if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
+            const catEl = document.getElementById('newPartCategory');
+            const lotEl = document.getElementById('newPartLot');
+            const sizeEl = document.getElementById('newPartLotSize');
+            const locEl = document.getElementById('newPartLocation');
+            if (catEl) catEl.value = 'BALANCE QTY';
+            if (lotEl) lotEl.value = '1';
+            if (sizeEl) sizeEl.value = '';
+            if (locEl) locEl.value = 'AQ';
+            document.getElementById('addRowModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('newPartNumber')?.focus(), 50);
+        }
         function closeAddRowModal() { document.getElementById('addRowModal').classList.add('hidden'); }
         function handleAddRow(e) {
             e.preventDefault();
             const category = document.getElementById('newPartCategory').value, partNumber = document.getElementById('newPartNumber').value.trim();
+            if (category === 'BALANCE QTY') {
+                if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
+            } else if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return;
             const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value, 10) || 0), lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value, 10) || 1300);
             const location = document.getElementById('newPartLocation').value, remark = document.getElementById('newPartRemark').value.trim();
             if (!partNumber) return;
             inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category, partNumber, lot, location, lotSize, remark });
             document.getElementById('newPartNumber').value = ''; document.getElementById('newPartRemark').value = '';
             closeAddRowModal(); renderMobileCards(); addAuditLog(partNumber, `Added new part (${category}, ${lot} Lots)`); showToast(`Added ${partNumber}`);
+        }
+        function openDeletePartModal(id) {
+            const item = inventory.find(i => i.id === id); if (!item) return;
+            const allowed = item.category === 'BALANCE QTY' ? canEditBalance() : canEditAdmin();
+            if (!requirePermission(allowed, item.category === 'BALANCE QTY' ? 'BALANCE QTY: AQ / Admin only' : 'Delete Part: Admin only')) return;
+            pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${item.category}?`; document.getElementById('deletePartModal').classList.remove('hidden');
         }
         function openDeletePartModal(id) { if (!requirePermission(canEditAdmin(), 'Delete Part: Admin only')) return; const item = inventory.find(i => i.id === id); if (!item) return; pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${item.category}?`; document.getElementById('deletePartModal').classList.remove('hidden'); }
         function closeDeletePartModal() { pendingDeletePartId = null; document.getElementById('deletePartModal').classList.add('hidden'); }
