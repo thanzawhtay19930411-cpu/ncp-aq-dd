@@ -67,11 +67,11 @@
             margin: 0 auto;
             background: #ffffff;
             color: #000000;
-            padding: 11mm 8mm 11mm;
+            padding: 9mm 7mm 9mm;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
         }
         .wip-a4-table {
             width: 100%;
@@ -81,8 +81,8 @@
         }
         .wip-a4-table th, .wip-a4-table td {
             border: 1px solid #000000;
-            padding: 3.5px 3px;
-            line-height: 1.25;
+            padding: 2.5px 3px;
+            line-height: 1.2;
             word-break: break-word;
             overflow-wrap: anywhere;
         }
@@ -94,17 +94,33 @@
         }
         .wip-a4-ship-table th, .wip-a4-ship-table td {
             border: 1px solid #000000;
-            padding: 4px 5px;
-            height: 20px;
+            padding: 3px 5px;
+            height: 16px;
         }
 
         @media print {
-            @page { size: A4 portrait; margin: 9mm 7mm 9mm 7mm; }
+            @page { size: A4 portrait; margin: 7mm; }
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+            }
+            .no-print { display: none !important; }
+            body.print-mode-wip > *:not(#wipPrintOnlySheet) {
+                display: none !important;
+            }
+            body.print-mode-wip #wipPrintOnlySheet {
+                display: block !important;
+                width: 100% !important;
+            }
+            body.print-mode-wip .wip-a4-paper {
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                page-break-inside: avoid !important;
             }
             .no-print { display: none !important; }
             body.print-mode-wip > *:not(#wipPrintOnlySheet) {
@@ -1370,12 +1386,12 @@
             }
 
             return `
-                <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:8px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #000;padding-bottom:4px;margin-bottom:6px;">
                     <div style="font-size:12px;font-weight:800;text-transform:uppercase;">DD WIP — WORK IN PROGRESS & FG STORE</div>
                     <div style="font-size:11px;font-weight:800;">DATE: ${wipState.date || getTodayFormatted()}</div>
                 </div>
-                <div style="flex:1 1 auto;display:flex;flex-direction:column;">
-                <table class="wip-a4-table" style="flex:1 1 auto;">
+                <div>
+                <table class="wip-a4-table">
                     <thead>
                         <tr style="background:#1e293b;color:#fff;font-weight:700;">
                             <th style="width:5%;">S/N</th>
@@ -1406,8 +1422,8 @@
                     </tfoot>
                 </table>
                 </div>
-                <div style="margin-top:16px;padding-bottom:2px;">
-                    <div style="text-align:center;font-size:10px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div>
+                <div style="margin-top:12px;padding-bottom:2px;page-break-inside:avoid;">
+                    <div style="text-align:center;font-size:10px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:3px 0;">SHIPMENT</div>
                     <table class="wip-a4-ship-table">
                         <thead>
                             <tr style="background:#334155;color:#fff;font-weight:700;">
