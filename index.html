@@ -1489,14 +1489,14 @@
                     rowsHtml += `<tr>
                         <td style="text-align:center;font-weight:800;">${row.sn}</td>
                         <td style="text-align:left;font-weight:800;">${row.pn || ''}</td>
-                        <td style="text-align:right;font-weight:700;">${formatNumber(row.awVmi)}</td>
-                        <td style="text-align:right;font-weight:700;">${formatNumber(row.awPacking)}</td>
-                        <td style="text-align:right;font-weight:700;">${formatNumber(row.fgWaiting)}</td>
-                        <td style="text-align:right;font-weight:800;">${formatNumber(effFg)}</td>
-                        <td style="text-align:right;font-weight:700;">${formatNumber(row.balanceStock)}</td>
-                        <td style="text-align:right;font-weight:700;">${formatNumber(row.onHand)}</td>
-                        <td style="text-align:right;font-weight:700;">${formatNumber(row.awRework)}</td>
-                        <td style="text-align:right;font-weight:900;background:#f1f5f9;">${formatNumber(rowWip)}</td>
+                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awVmi)}</td>
+                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awPacking)}</td>
+                        <td style="text-align:center;font-weight:700;">${formatNumber(row.fgWaiting)}</td>
+                        <td style="text-align:center;font-weight:800;">${formatNumber(effFg)}</td>
+                        <td style="text-align:center;font-weight:700;">${formatNumber(row.balanceStock)}</td>
+                        <td style="text-align:center;font-weight:700;">${formatNumber(row.onHand)}</td>
+                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awRework)}</td>
+                        <td style="text-align:center;font-weight:900;background:#f1f5f9;">${formatNumber(rowWip)}</td>
                     </tr>`;
                 });
             });
@@ -1507,7 +1507,7 @@
                 <td style="text-align:center;font-weight:700;">${s.date || ''}</td>
                 <td style="text-align:center;font-weight:800;">${s.pn || ''}</td>
                 <td style="text-align:center;font-weight:700;">${s.location || ''}</td>
-                <td style="text-align:right;font-weight:800;">${formatNumber(s.qty)}</td>
+                <td style="text-align:center;font-weight:800;">${formatNumber(s.qty)}</td>
             </tr>`).join('');
             const blankCount = Math.max(4, 10 - shipments.length);
             for (let i = 0; i < blankCount; i++) {
@@ -1539,14 +1539,14 @@
                     <tfoot>
                         <tr style="background:#e2e8f0;font-weight:800;">
                             <td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td>
-                            <td style="text-align:right;">${formatNumber(totals.awVmi)}</td>
-                            <td style="text-align:right;">${formatNumber(totals.awPacking)}</td>
-                            <td style="text-align:right;">${formatNumber(totals.fgWaiting)}</td>
-                            <td style="text-align:right;">${formatNumber(totals.effFg)}</td>
-                            <td style="text-align:right;">${formatNumber(totals.balanceStock)}</td>
-                            <td style="text-align:right;">${formatNumber(totals.onHand)}</td>
-                            <td style="text-align:right;">${formatNumber(totals.awRework)}</td>
-                            <td style="text-align:right;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td>
+                            <td style="text-align:center;">${formatNumber(totals.awVmi)}</td>
+                            <td style="text-align:center;">${formatNumber(totals.awPacking)}</td>
+                            <td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td>
+                            <td style="text-align:center;">${formatNumber(totals.effFg)}</td>
+                            <td style="text-align:center;">${formatNumber(totals.balanceStock)}</td>
+                            <td style="text-align:center;">${formatNumber(totals.onHand)}</td>
+                            <td style="text-align:center;">${formatNumber(totals.awRework)}</td>
+                            <td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -1566,7 +1566,7 @@
                         <tfoot>
                             <tr style="background:#e2e8f0;font-weight:800;">
                                 <td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td>
-                                <td style="text-align:right;">${formatNumber(shipTotal)}</td>
+                                <td style="text-align:center;">${formatNumber(shipTotal)}</td>
                             </tr>
                         </tfoot>
                     </table>
