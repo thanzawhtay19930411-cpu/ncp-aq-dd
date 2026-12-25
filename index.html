@@ -125,40 +125,6 @@
             padding: 6.5px 6px;
             color: #000000;
         }
-        .wip-a4-table th, .wip-a4-table td {
-            border: 1px solid #000000;
-            padding: 5.5px 4px;
-            line-height: 1.25;
-            word-break: break-word;
-            overflow-wrap: anywhere;
-        }
-        .wip-a4-table thead th {
-            font-size: 9.5px;
-            padding: 7px 4px;
-        }
-        .wip-a4-table tfoot td {
-            font-size: 9.5px;
-            padding: 6.5px 4px;
-        }
-        .wip-a4-ship-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            font-size: 9px;
-        }
-        .wip-a4-ship-table th, .wip-a4-ship-table td {
-            border: 1px solid #000000;
-            padding: 6px 6px;
-            height: 28px;
-        }
-        .wip-a4-ship-table thead th {
-            font-size: 9.5px;
-            padding: 7px 6px;
-        }
-        .wip-a4-ship-table tfoot td {
-            font-size: 9.5px;
-            padding: 6.5px 6px;
-        }
 
         @media print {
             @page { size: A4 portrait; margin: 7mm; }
@@ -209,7 +175,7 @@
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden print-mode-ncp">
 
-    <!-- DEDICATED PRINT-ONLY A4 SHEET FOR DD WIP (ALL 10 COLUMNS UP TO DD WIP + SHIPMENT) -->
+    <!-- DEDICATED PRINT-ONLY A4 SHEET FOR DD WIP -->
     <div id="wipPrintOnlySheet" aria-hidden="true"></div>
 
     <!-- IN-APP A4 PREVIEW MODAL FOR DD WIP -->
@@ -1211,7 +1177,7 @@
                 try { sessionStorage.setItem('ncp_session_user', activeUserId); } catch (_) {}
                 err.classList.add('hidden'); input.value = '';
                 document.getElementById('roleGateOverlay').classList.add('hidden');
-                renderUserDropdown(); renderUsersManagement();
+                renderUserDropdown(); renderUsersManagement(); renderVmiSheet(); renderWipSheet();
                 showToast(`Logged in as ${targetUser.name} (${roleKey})`);
             } else { err.classList.remove('hidden'); input.value = ''; input.focus(); }
         }
@@ -1312,17 +1278,7 @@
         }
         function exportBackupJson() {
             if (!requirePermission(canEditAdmin(), 'Backup: Admin only')) return;
-            const payload = {
-                appTitle,
-                reportDate,
-                users,
-                pinConfig,
-                inventory,
-                auditLogs,
-                vmiState,
-                wipState,
-                exportedAt: new Date().toISOString()
-            };
+            const payload = { appTitle, reportDate, users, pinConfig, inventory, auditLogs, vmiState, wipState, exportedAt: new Date().toISOString() };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1455,7 +1411,7 @@
         function updateDate(val) { reportDate = val; document.getElementById('printDateDisplay').textContent = val; addAuditLog('DATE', `Report date updated to ${val}`); }
         function getTodayFormatted() { const n = new Date(); return `${String(n.getDate()).padStart(2,'0')}/${String(n.getMonth()+1).padStart(2,'0')}/${n.getFullYear()}`; }
         function getTodayVmiFormatted() { const n = new Date(), m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return `${String(n.getDate()).padStart(2,'0')}-${m[n.getMonth()]}-${String(n.getFullYear()).slice(-2)}`; }
-        function syncVmiDateToToday() { vmiState.date = getTodayVmiFormatted(); const el = document.getElementById('vmiDate'); if (el) el.value = vmiState.date; addAuditLog('DD VMI', `Auto date synced to ${vmiState.date}`); showToast(`DD VMI Date: ${vmiState.date}`); }
+        function syncVmiDateToToday() { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return; vmiState.date = getTodayVmiFormatted(); const el = document.getElementById('vmiDate'); if (el) el.value = vmiState.date; addAuditLog('DD VMI', `Auto date synced to ${vmiState.date}`); showToast(`DD VMI Date: ${vmiState.date}`); }
         function openDatePicker() {
             const picker = document.getElementById('reportDatePicker'); if (!picker) return;
             const p = (reportDate || '').split('/'); if (p.length === 3) picker.value = `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;
@@ -1711,7 +1667,6 @@
             if (!requirePermission(allowed, item.category === 'BALANCE QTY' ? 'BALANCE QTY: AQ / Admin only' : 'Delete Part: Admin only')) return;
             pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${item.category}?`; document.getElementById('deletePartModal').classList.remove('hidden');
         }
-        function openDeletePartModal(id) { if (!requirePermission(canEditAdmin(), 'Delete Part: Admin only')) return; const item = inventory.find(i => i.id === id); if (!item) return; pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${item.category}?`; document.getElementById('deletePartModal').classList.remove('hidden'); }
         function closeDeletePartModal() { pendingDeletePartId = null; document.getElementById('deletePartModal').classList.add('hidden'); }
         function deletePart(id) { const idx = inventory.findIndex(i => i.id === id); if (idx === -1) return; const removed = inventory[idx]; inventory.splice(idx, 1); renderMobileCards(); addAuditLog(removed.partNumber, `Deleted part from ${removed.category}`); showToast(`Deleted ${removed.partNumber}`); }
         function confirmDeletePart() { if (pendingDeletePartId !== null) deletePart(pendingDeletePartId); closeDeletePartModal(); }
@@ -1743,6 +1698,17 @@
             document.getElementById('vmiShift').value = vmiState.shift || 'MORNING';
             document.getElementById('vmiPreparedTo').value = vmiState.preparedTo || '';
             document.getElementById('vmiDate').value = vmiState.date || getTodayVmiFormatted();
+            const canVmi = canEditVmi();
+            ['vmiShift', 'vmiPreparedTo', 'vmiDate'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = !canVmi;
+            });
+            document.querySelectorAll('#view-vmi button').forEach(btn => {
+                if (btn.getAttribute('onclick')?.includes('printSheet')) return;
+                btn.disabled = !canVmi;
+                btn.classList.toggle('opacity-50', !canVmi);
+                btn.classList.toggle('pointer-events-none', !canVmi);
+            });
             let html = '';
             vmiState.aluminiumRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-100 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
             vmiState.daidoRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td><td class="bg-slate-200 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
@@ -1751,6 +1717,12 @@
             document.getElementById('vmiPackingBody').innerHTML = vmiState.packingRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.packingRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">PACKING</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-slate-100 w-20 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('packingRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`).join('');
             document.getElementById('vmiSupportBody').innerHTML = vmiState.supportRows.map((r,i)=>`<tr><td class="bg-slate-200 font-extrabold text-center w-8 py-1">${r.code}</td><td class="bg-slate-100 font-bold w-44 px-2 py-1">${r.label}</td><td class="bg-white p-0.5"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input w-full px-2 py-1 font-bold uppercase"></td></tr>`).join('');
             document.getElementById('vmiTakMalBody').innerHTML = vmiState.takMalRows.map((r,i)=>`<tr><td class="bg-slate-100 w-8 py-1"></td><td class="bg-slate-200 w-44 p-0.5"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('takMalRows',${i},'name',this.value)" class="vmi-input w-full px-2 py-1 font-bold"></td><td class="bg-slate-200 p-0.5"><input type="text" value="${escapeAttr(r.remark)}" onchange="updateVmiRow('takMalRows',${i},'remark',this.value)" class="vmi-input w-full px-2 py-1"></td></tr>`).join('');
+            if (!canVmi) {
+                document.querySelectorAll('#view-vmi input, #view-vmi select, #view-vmi textarea').forEach(el => {
+                    el.disabled = true;
+                    el.classList.add('bg-slate-100', 'cursor-not-allowed');
+                });
+            }
         }
         function updateVmiMeta(f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); vmiState[f] = v; addAuditLog('DD VMI', `Updated ${f}: ${v}`); }
         function updateVmiRow(s, i, f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); if (vmiState[s]?.[i]) { vmiState[s][i][f] = v; addAuditLog('DD VMI', `Updated ${s}[${i}] ${f}`); } }
@@ -1764,11 +1736,11 @@
         function normalizePn(pn) { return String(pn || '').trim().toUpperCase(); }
         function getShippedQtyForPn(pn) { const t = normalizePn(pn); if (!t) return 0; return (wipState.shipments || []).reduce((sum, s) => normalizePn(s.pn) === t ? sum + (parseInt(s.qty, 10) || 0) : sum, 0); }
         function computeDdWip(row) {
-            // Exclude FG (store) from DD WIP calculation (SHIPMENT still deducts from FG store display)
             return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0);
         }
         function renderWipSheet() {
             document.getElementById('wipDate').value = wipState.date || getTodayFormatted();
+            const canWip = canEditWip();
             let html = '';
             const totals = { awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, effFg: 0, balanceStock: 0, onHand: 0, awRework: 0, ddWip: 0 };
 
@@ -1820,9 +1792,21 @@
             if (shipFoot) {
                 shipFoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="3" class="px-2 py-1 text-right uppercase">Total Shipped</td><td class="text-right px-1.5 tabular-nums">${formatNumber(shipTotal)}</td><td class="no-print"></td></tr>`;
             }
+            if (!canWip) {
+                document.querySelectorAll('#view-wip input, #view-wip select, #view-wip textarea').forEach(el => {
+                    el.disabled = true;
+                    el.classList.add('bg-slate-100', 'cursor-not-allowed');
+                });
+                document.querySelectorAll('#view-wip button').forEach(btn => {
+                    const oc = btn.getAttribute('onclick') || '';
+                    if (oc.includes('printSheet') || oc.includes('openWipA4Preview')) return;
+                    btn.disabled = true;
+                    btn.classList.add('opacity-40', 'pointer-events-none');
+                });
+            }
             renderWipPrintSheet();
         }
-        function syncWipDateToToday() { wipState.date = getTodayFormatted(); renderWipSheet(); addAuditLog('DD WIP', `Synced WIP date to ${wipState.date}`); showToast(`DD WIP Date: ${wipState.date}`); }
+        function syncWipDateToToday() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.date = getTodayFormatted(); renderWipSheet(); addAuditLog('DD WIP', `Synced WIP date to ${wipState.date}`); showToast(`DD WIP Date: ${wipState.date}`); }
         function updateWipDate(v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); wipState.date = v; addAuditLog('DD WIP', `Updated WIP date to ${v}`); }
         function updateWipRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; wipState.rows[i][f] = parseFormattedNumber(v); renderWipSheet(); addAuditLog('DD WIP', `Updated ${wipState.rows[i].pn} ${f} → ${formatNumber(wipState.rows[i][f])}`); }
         function updateWipPn(i,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; const oldPn = wipState.rows[i].pn; wipState.rows[i].pn = String(v||'').trim(); renderWipSheet(); addAuditLog('DD WIP', `Renamed P/N: "${oldPn}" → "${wipState.rows[i].pn}"`); }
