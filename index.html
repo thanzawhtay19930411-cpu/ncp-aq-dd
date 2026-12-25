@@ -67,8 +67,11 @@
             margin: 0 auto;
             background: #ffffff;
             color: #000000;
-            padding: 6mm 7mm;
+            padding: 11mm 8mm 11mm;
             box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
         .wip-a4-table {
             width: 100%;
@@ -78,8 +81,8 @@
         }
         .wip-a4-table th, .wip-a4-table td {
             border: 1px solid #000000;
-            padding: 2px 2.5px;
-            line-height: 1.15;
+            padding: 3.5px 3px;
+            line-height: 1.25;
             word-break: break-word;
             overflow-wrap: anywhere;
         }
@@ -91,12 +94,12 @@
         }
         .wip-a4-ship-table th, .wip-a4-ship-table td {
             border: 1px solid #000000;
-            padding: 2.5px 4px;
-            height: 16px;
+            padding: 4px 5px;
+            height: 20px;
         }
 
         @media print {
-            @page { size: A4 portrait; margin: 6mm; }
+            @page { size: A4 portrait; margin: 9mm 7mm 9mm 7mm; }
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
@@ -113,9 +116,12 @@
             }
             body.print-mode-wip .wip-a4-paper {
                 width: 100% !important;
-                min-height: auto !important;
+                min-height: 279mm !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
             }
             body.print-mode-ncp #view-vmi, body.print-mode-ncp #view-wip,
             body.print-mode-vmi #view-report, body.print-mode-vmi #view-wip,
@@ -136,7 +142,7 @@
         table.wip-table th { border-right: 1px solid #64748b !important; border-bottom: 1px solid #0f172a !important; min-width: 78px; white-space: nowrap; }
         table.wip-table td { border: 1px solid #334155 !important; white-space: nowrap; }
         .wip-input { min-width: 72px; white-space: nowrap; }
-        table.report-table td.part-num-cell { border-bottom: 1px solid #e2e8f0 !important; border-top: 1px solid #e2e8f0 !important; }
+        table.report-table th, table.report-table td { border: 1px solid #000000 !important; }
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
     </style>
@@ -363,14 +369,10 @@
             </div>
 
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-4 sm:p-6 overflow-x-auto">
-                <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-2">
-                    <div>
-                        <h2 id="printReportTitle" class="text-lg sm:text-xl font-extrabold tracking-tight">NCP - WAITING REWORK DD</h2>
-                        <p class="text-xs font-semibold text-slate-600">AQ & DD Inventory Tracking Report</p>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-[10px] font-bold uppercase text-slate-500">Date</p>
-                        <p id="printDateDisplay" class="text-sm font-extrabold">25/12/2026</p>
+                <div class="flex items-center justify-center border-b-2 border-black pb-2 mb-2">
+                    <div class="text-center">
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-600">DATE</p>
+                        <p id="printDateDisplay" class="text-lg font-extrabold tracking-wide">25/12/2026</p>
                     </div>
                 </div>
 
@@ -1201,7 +1203,7 @@
 
         function renderAppTitle() {
             const titleText = (appTitle || "NCP - WAITING REWORK DD").trim();
-            ['headerAppTitle','lockScreenTitle','roleGateTitle','printReportTitle'].forEach(id => {
+            ['headerAppTitle','lockScreenTitle','roleGateTitle'].forEach(id => {
                 const el = document.getElementById(id); if (el) el.textContent = titleText;
             });
             const inputEl = document.getElementById('appTitleInput');
@@ -1368,11 +1370,12 @@
             }
 
             return `
-                <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #000;padding-bottom:3px;margin-bottom:4px;">
-                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;">DD WIP — WORK IN PROGRESS & FG STORE</div>
-                    <div style="font-size:10px;font-weight:800;">DATE: ${wipState.date || getTodayFormatted()}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:8px;">
+                    <div style="font-size:12px;font-weight:800;text-transform:uppercase;">DD WIP — WORK IN PROGRESS & FG STORE</div>
+                    <div style="font-size:11px;font-weight:800;">DATE: ${wipState.date || getTodayFormatted()}</div>
                 </div>
-                <table class="wip-a4-table">
+                <div style="flex:1 1 auto;display:flex;flex-direction:column;">
+                <table class="wip-a4-table" style="flex:1 1 auto;">
                     <thead>
                         <tr style="background:#1e293b;color:#fff;font-weight:700;">
                             <th style="width:5%;">S/N</th>
@@ -1402,8 +1405,9 @@
                         </tr>
                     </tfoot>
                 </table>
-                <div style="margin-top:8px;">
-                    <div style="text-align:center;font-size:9px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:2px 0;">SHIPMENT</div>
+                </div>
+                <div style="margin-top:16px;padding-bottom:2px;">
+                    <div style="text-align:center;font-size:10px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div>
                     <table class="wip-a4-ship-table">
                         <thead>
                             <tr style="background:#334155;color:#fff;font-weight:700;">
