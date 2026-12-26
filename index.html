@@ -199,6 +199,30 @@
         </div>
     </div>
 
+    <!-- QUICK ACCOUNT SWITCH PIN MODAL -->
+    <div id="switchAccountPinModal" class="fixed inset-0 z-[105] bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
+        <div class="lift-card bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span id="switchPinRoleBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 bg-amber-500/20 text-amber-300 border border-amber-500/40">DD</span>
+                    <h3 id="switchPinTitle" class="font-bold text-base text-white">Switch Account</h3>
+                    <p id="switchPinSubtitle" class="text-xs text-slate-400 mt-0.5">Enter Role PIN to switch immediately</p>
+                </div>
+                <button type="button" onclick="closeSwitchAccountModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitSwitchAccountPin(event)" class="space-y-3">
+                <input type="password" id="switchAccountPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p id="switchAccountPinError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for this role.</p>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeSwitchAccountModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                    <button type="submit" class="lift-btn flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold">Switch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- APP LOCK (MAIN LOGIN PIN) OVERLAY -->
     <div id="appLockOverlay" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto no-print">
         <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs w-full p-6 text-center space-y-5">
@@ -250,7 +274,10 @@
                 <div id="roleGatePinStep" class="hidden space-y-2 pt-1">
                     <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
                         <span id="roleGateSelectedSummary" class="text-xs font-extrabold text-white">-</span>
-                        <button type="button" onclick="backToRoleGateUsers()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">Change</button>
+                        <div class="flex items-center gap-2">
+                            <span id="roleGateAdminChangeRoleLabel" class="hidden text-[10px] font-bold text-slate-400">← Change Role</span>
+                            <button type="button" onclick="backToRoleGateUsers()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">Change</button>
+                        </div>
                     </div>
                     <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">3. PIN Code</label>
                     <input type="password" id="roleGatePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -311,8 +338,8 @@
                             <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
-                    <div id="userSwitchPopover" class="hidden absolute right-0 top-full mt-2 z-50 w-64 bg-slate-900/98 border border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1.5">
-                        <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-800">Switch Account (Lock to Switch)</div>
+                    <div id="userSwitchPopover" class="hidden absolute right-0 top-full mt-2 z-50 w-64 bg-slate-950 border border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1.5">
+                        <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-800">Quick Switch (Role PIN)</div>
                         <div id="userSwitchPopoverList" class="max-h-64 overflow-y-auto space-y-1"></div>
                     </div>
                 </div>
@@ -899,6 +926,7 @@
         let pendingDeletePartId = null;
         let pendingWipDelete = null;
         let pendingDuplicateAdjust = null;
+        let pendingSwitchUser = null;
         let adjustContext = { id: null, mode: 'DD' };
         let auditLogs = [];
 
@@ -1032,8 +1060,12 @@
         function getActiveUser() { return users.find(u => u.id === activeUserId) || null; }
         function getUserRole() { return (getActiveUser() && getActiveUser().role) || 'VIEW'; }
         function updateTabVisibility() {
+            const isVip = getUserRole() === 'VIP';
             const tabUsers = document.getElementById('tab-users');
-            if (tabUsers) tabUsers.classList.toggle('hidden', getUserRole() === 'VIP');
+            if (tabUsers) tabUsers.classList.toggle('hidden', isVip);
+            if (isVip && !document.getElementById('view-users')?.classList.contains('hidden')) {
+                switchTab('mobile');
+            }
         }
 
         function renderRoleGateSelect() {
@@ -1081,6 +1113,12 @@
             document.getElementById('roleGateError')?.classList.add('hidden');
             document.getElementById('roleGatePinStep')?.classList.add('hidden');
             renderRoleGateSelect();
+
+            if (roleKey === 'ADMIN') {
+                const adminUser = users.find(u => String(u.role || '').toUpperCase() === 'ADMIN') || { id: 'u-admin', name: 'Admin', role: 'ADMIN' };
+                document.getElementById('roleGateUserStep')?.classList.add('hidden');
+                pickRoleGateUser(adminUser.id, { skipUserStep: true });
+            }
         }
 
         function backToRoleGateRoles() {
@@ -1090,8 +1128,14 @@
         }
 
         function backToRoleGateUsers() {
+            const wasAdmin = selectedGateRole === 'ADMIN';
             selResetUser();
             document.getElementById('roleGatePinStep')?.classList.add('hidden');
+            if (wasAdmin) {
+                selectedGateRole = null;
+                renderRoleGateSelect();
+                return;
+            }
             if (selectedGateRole) renderRoleGateUsersForRole(selectedGateRole);
         }
 
@@ -1118,20 +1162,25 @@
                         </div>
                         <span class="text-sm font-extrabold truncate">${u.name}</span>
                     </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 shrink-0"></i>
                 </button>`;
             }).join('');
             lucide.createIcons();
         }
-
-        function pickRoleGateUser(userId) {
+        function pickRoleGateUser(userId, opts = {}) {
             const user = users.find(u => u.id === userId);
             if (!user) return;
             const sel = document.getElementById('roleGateUserSelect');
             if (sel) sel.value = user.id;
-            renderRoleGateUsersForRole(selectedGateRole || user.role);
+            if (!opts.skipUserStep) {
+                renderRoleGateUsersForRole(selectedGateRole || user.role);
+            }
             const summary = document.getElementById('roleGateSelectedSummary');
             if (summary) summary.textContent = `${user.name} (${user.role})`;
+            const adminRoleHint = document.getElementById('roleGateAdminChangeRoleLabel');
+            if (adminRoleHint) {
+                adminRoleHint.classList.toggle('hidden', String(user.role || '').toUpperCase() !== 'ADMIN');
+            }
             document.getElementById('roleGatePinStep')?.classList.remove('hidden');
             document.getElementById('roleGateError')?.classList.add('hidden');
             const pinInput = document.getElementById('roleGatePinInput');
@@ -1273,6 +1322,8 @@
         function logoutApp() {
             try { localStorage.removeItem('ncp_app_unlocked'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
             isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null;
+            pendingSwitchUser = null;
+            document.getElementById('switchAccountPinModal')?.classList.add('hidden');
             document.getElementById('userSwitchPopover')?.classList.add('hidden');
             renderUserDropdown(); updateTabVisibility(); checkAppLock(); showToast('App Locked');
         }
@@ -1301,7 +1352,7 @@
             list.innerHTML = users.map(u => {
                 const active = u.id === activeUserId;
                 const cls = badgeCls[u.role] || 'bg-slate-700 text-slate-300 border-slate-600';
-                return `<button type="button" onclick="selectSwitchUser('${u.id}')" class="picker-item w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition ${active ? 'bg-blue-600/20 border-blue-500/60 text-white' : 'bg-slate-950/80 border-slate-800 hover:bg-slate-800 text-slate-200'}">
+                return `<button type="button" onclick="selectSwitchUser('${u.id}')" class="picker-item w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition ${active ? 'bg-blue-600/20 border-blue-500/60 text-white' : 'bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-200'}">
                     <span class="text-xs font-extrabold truncate">${u.name}</span>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase ${cls}">${u.role}</span>
@@ -1315,7 +1366,56 @@
             const target = users.find(u => u.id === userId);
             document.getElementById('userSwitchPopover')?.classList.add('hidden');
             if (!target || target.id === activeUserId) return;
-            logoutApp();
+            pendingSwitchUser = target;
+            const roleKey = String(target.role || '').toUpperCase();
+            const badge = document.getElementById('switchPinRoleBadge');
+            const title = document.getElementById('switchPinTitle');
+            const sub = document.getElementById('switchPinSubtitle');
+            const err = document.getElementById('switchAccountPinError');
+            const input = document.getElementById('switchAccountPinInput');
+            if (badge) badge.textContent = roleKey;
+            if (title) title.textContent = `Switch to ${target.name}`;
+            if (sub) sub.textContent = `Enter ${roleKey} PIN to switch immediately`;
+            if (err) err.classList.add('hidden');
+            if (input) { input.value = ''; }
+            document.getElementById('switchAccountPinModal')?.classList.remove('hidden');
+            lucide.createIcons();
+            setTimeout(() => input?.focus(), 50);
+        }
+        function closeSwitchAccountModal() {
+            pendingSwitchUser = null;
+            document.getElementById('switchAccountPinModal')?.classList.add('hidden');
+            document.getElementById('switchAccountPinError')?.classList.add('hidden');
+        }
+        function submitSwitchAccountPin(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            if (!pendingSwitchUser) return closeSwitchAccountModal();
+            const input = document.getElementById('switchAccountPinInput');
+            const err = document.getElementById('switchAccountPinError');
+            const roleKey = String(pendingSwitchUser.role || '').toUpperCase();
+            const defaultPins = { ADMIN: '9999', DD: '1111', AQ: '2222', WIP: '3333', VIP: '7777' };
+            const expectedPin = String((pinConfig && pinConfig[roleKey]) || defaultPins[roleKey] || '').replace(/\D/g, '').trim();
+            const entered = String(input?.value || '').replace(/\D/g, '').trim();
+            if (entered === expectedPin) {
+                const target = pendingSwitchUser;
+                activeUserId = target.id;
+                isRoleAuthenticated = true;
+                try {
+                    localStorage.setItem('ncp_app_unlocked', '1');
+                    sessionStorage.setItem('ncp_session_user', activeUserId);
+                } catch (_) {}
+                closeSwitchAccountModal();
+                renderUserDropdown();
+                updateTabVisibility();
+                renderUsersManagement();
+                renderVmiSheet();
+                renderWipSheet();
+                renderMobileCards();
+                showToast(`Switched to ${target.name} (${roleKey})`);
+            } else {
+                if (err) err.classList.remove('hidden');
+                if (input) { input.value = ''; input.focus(); }
+            }
         }
 
         function openSearchDropdown() {
