@@ -55,12 +55,8 @@
             transform: translateY(-1px);
         }
 
-        /* Print-only A4 sheet is hidden on screen */
-        #wipPrintOnlySheet {
-            display: none;
-        }
+        #wipPrintOnlySheet { display: none; }
 
-        /* A4 Portrait Paper Styling (used in print and in-app A4 preview modal) */
         .wip-a4-paper {
             width: 210mm;
             min-height: 297mm;
@@ -135,20 +131,11 @@
                 print-color-adjust: exact !important;
             }
             .no-print { display: none !important; }
-            body.print-mode-wip > *:not(#wipPrintOnlySheet) {
-                display: none !important;
-            }
-            body.print-mode-wip #wipPrintOnlySheet {
-                display: block !important;
-                width: 100% !important;
-            }
+            body.print-mode-wip > *:not(#wipPrintOnlySheet) { display: none !important; }
+            body.print-mode-wip #wipPrintOnlySheet { display: block !important; width: 100% !important; }
             body.print-mode-wip .wip-a4-paper {
-                width: 100% !important;
-                min-height: auto !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                display: block !important;
-                page-break-inside: avoid !important;
+                width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 !important;
+                display: block !important; page-break-inside: avoid !important;
             }
             body.print-mode-ncp #view-vmi, body.print-mode-ncp #view-wip,
             body.print-mode-vmi #view-report, body.print-mode-vmi #view-wip,
@@ -175,7 +162,6 @@
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden print-mode-ncp">
 
-    <!-- DEDICATED PRINT-ONLY A4 SHEET FOR DD WIP -->
     <div id="wipPrintOnlySheet" aria-hidden="true"></div>
 
     <!-- IN-APP A4 PREVIEW MODAL FOR DD WIP -->
@@ -325,7 +311,6 @@
                     </button>
                 </div>
 
-                <!-- Active User Card with Switch Account Popover -->
                 <div class="relative w-full sm:w-auto">
                     <div id="activeUserCardTrigger" onclick="toggleUserSwitchPopover(event)" class="lift-card flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 cursor-pointer select-none">
                         <i data-lucide="user-circle" class="w-5 h-5 text-blue-400 shrink-0"></i>
@@ -377,7 +362,7 @@
         </div>
 
         <!-- TAB 1: MOBILE UPDATE VIEW -->
-        <section id="view-mobile" class="space-y-5 no-print">
+        <section id="view-mobile" class="space-y-4 no-print">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div class="lift-card bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20">
                     <p id="lblTotalLots" class="text-xs font-semibold text-blue-300/80 uppercase">Total Lots</p>
@@ -417,6 +402,19 @@
                 </button>
             </div>
 
+            <!-- 1ST (500) / 2ND (600) Filter Chips -->
+            <div class="flex flex-wrap items-center gap-2 px-0.5">
+                <button type="button" data-stage-filter="ALL" onclick="setStageFilter('ALL')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500">
+                    All
+                </button>
+                <button type="button" data-stage-filter="1ST" onclick="setStageFilter('1ST')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+                    1ST (500)
+                </button>
+                <button type="button" data-stage-filter="2ND" onclick="setStageFilter('2ND')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40">
+                    2ND (600)
+                </button>
+            </div>
+
             <div id="mobileCardsContainer" class="space-y-6"></div>
         </section>
 
@@ -444,11 +442,10 @@
                         <p id="printDateDisplay" class="text-lg font-extrabold tracking-wide">26/12/2026</p>
                     </div>
                 </div>
-
                 <table class="report-table text-xs">
                     <thead>
                         <tr class="bg-slate-800 text-white">
-                            <th class="w-6 p-1">CAT</th>
+                            <th class="w-8 p-1">NO.</th>
                             <th class="p-1.5 text-left">PART NUMBER</th>
                             <th class="p-1.5 w-14">LOT</th>
                             <th class="p-1.5 w-14">LOC</th>
@@ -486,7 +483,6 @@
                     </button>
                 </div>
             </div>
-
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto">
                 <div class="min-w-[560px]">
                     <table class="vmi-table text-[11px] table-fixed w-full">
@@ -562,7 +558,6 @@
                     </button>
                 </div>
             </div>
-
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto space-y-4">
                 <div class="flex items-center justify-between border-b-2 border-black pb-1.5">
                     <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress & FG Store</div>
@@ -570,7 +565,6 @@
                         DATE : <input id="wipDate" type="text" onchange="updateWipDate(this.value)" class="wip-input font-extrabold w-28 text-right" placeholder="26/12/2026">
                     </div>
                 </div>
-
                 <table class="wip-table text-[10px]">
                     <thead>
                         <tr class="bg-slate-800 text-white font-bold">
@@ -590,7 +584,6 @@
                     <tbody id="wipTableBody"></tbody>
                     <tfoot id="wipTableFoot"></tfoot>
                 </table>
-
                 <div class="space-y-2 pt-1">
                     <div class="flex flex-wrap items-center justify-center gap-2">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border border-slate-900 bg-slate-100 px-6 py-1">SHIPMENT</h3>
@@ -693,7 +686,6 @@
                 </form>
             </div>
 
-            <!-- BACKUP & RESTORE CARD (ADMIN ONLY) -->
             <div id="adminBackupCard" class="lift-card bg-slate-900/95 border border-slate-700/80 text-white rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
                 <div class="flex items-center gap-2 text-amber-400 font-extrabold text-sm sm:text-base">
                     <span id="lblBackupTitle">Backup & Restore Data</span>
@@ -727,22 +719,10 @@
                     <button type="submit" class="lift-btn py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">+ Add User</button>
                 </form>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-                    <div class="space-y-2">
-                        <h3 class="text-xs font-extrabold uppercase text-amber-700 tracking-wider">DD Leaders</h3>
-                        <div id="ddUsersList" class="space-y-2"></div>
-                    </div>
-                    <div class="space-y-2">
-                        <h3 class="text-xs font-extrabold uppercase text-emerald-700 tracking-wider">AQ Operators</h3>
-                        <div id="aqUsersList" class="space-y-2"></div>
-                    </div>
-                    <div class="space-y-2">
-                        <h3 class="text-xs font-extrabold uppercase text-purple-700 tracking-wider">DD WIP</h3>
-                        <div id="wipUsersList" class="space-y-2"></div>
-                    </div>
-                    <div class="space-y-2">
-                        <h3 class="text-xs font-extrabold uppercase text-yellow-700 tracking-wider">VIP View</h3>
-                        <div id="vipUsersList" class="space-y-2"></div>
-                    </div>
+                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-amber-700 tracking-wider">DD Leaders</h3><div id="ddUsersList" class="space-y-2"></div></div>
+                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-emerald-700 tracking-wider">AQ Operators</h3><div id="aqUsersList" class="space-y-2"></div></div>
+                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-purple-700 tracking-wider">DD WIP</h3><div id="wipUsersList" class="space-y-2"></div></div>
+                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-yellow-700 tracking-wider">VIP View</h3><div id="vipUsersList" class="space-y-2"></div></div>
                 </div>
             </div>
         </section>
@@ -887,11 +867,19 @@
                     img.removeEventListener('error', onLogoError);
                     img.src = LOGO_FALLBACK_SVG;
                 });
-                if (img.complete && img.naturalWidth === 0) {
-                    img.src = LOGO_FALLBACK_SVG;
-                }
+                if (img.complete && img.naturalWidth === 0) img.src = LOGO_FALLBACK_SVG;
             });
         }
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        function escapeAttr(val) { return escapeHtml(val); }
 
         let currentLang = localStorage.getItem('ncp_lang') || 'en';
         const I18N = {
@@ -900,6 +888,11 @@
             my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ, Ketua DD, WIP atau VIP View baharu di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)', dupTitle: 'Amaran Pendua (Duplicate Warning)', dupCancel: 'Batal', dupProceed: 'Teruskan', dupMsg: '{pn} telah dikemas kini oleh {user} ({role}) hari ini pada {time} ({delta}). Adakah anda pasti mahu mengemas kini lagi?' }
         };
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
+        function syncDuplicateModalLabels() {
+            const dTitle = document.getElementById('duplicateWarningTitle'); if (dTitle) dTitle.textContent = t('dupTitle');
+            const dCancel = document.getElementById('duplicateWarningCancelBtn'); if (dCancel) dCancel.textContent = t('dupCancel');
+            const dProceed = document.getElementById('duplicateWarningProceedBtn'); if (dProceed) dProceed.textContent = t('dupProceed');
+        }
         function setLanguage(lang) {
             if (!I18N[lang]) return;
             currentLang = lang;
@@ -914,15 +907,14 @@
                 const map = { ActiveUser:'activeUser', TabMobile:'tabMobile', TabVmi:'tabVmi', TabWip:'tabWip', TabLogs:'tabLogs', TabUsers:'tabUsers', TotalLots:'totalLots', TotalQty:'totalQty', ReportDate:'reportDate', AddPartBtn:'addPartBtn', PrintNcpBtn:'printNcpBtn', LogsTitle:'logsTitle', LogsDesc:'logsDesc', UsersTitle:'usersTitle', UsersDesc:'usersDesc', BackupTitle:'backupTitle', ExportBackup:'exportBackup', ImportBackup:'importBackup' };
                 if (el && map[key]) el.textContent = t(map[key]);
             });
-            const dTitle = document.getElementById('duplicateWarningTitle'); if (dTitle) dTitle.textContent = t('dupTitle');
-            const dCancel = document.getElementById('duplicateWarningCancelBtn'); if (dCancel) dCancel.textContent = t('dupCancel');
-            const dProceed = document.getElementById('duplicateWarningProceedBtn'); if (dProceed) dProceed.textContent = t('dupProceed');
+            syncDuplicateModalLabels();
             document.getElementById('searchInput').placeholder = t('searchPlaceholder');
             renderMobileCards();
         }
 
         let reportDate = "26/12/2026";
         let appTitle = "NCP - WAITING REWORK DD";
+        let activeStageFilter = "ALL";
         let pendingDeletePartId = null;
         let pendingWipDelete = null;
         let pendingDuplicateAdjust = null;
@@ -994,41 +986,13 @@
         ];
 
         let vmiState = {
-            shift: "MORNING",
-            preparedTo: "ZUL",
-            date: "26-Dec-26",
-            aluminiumRows: [
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" }
-            ],
-            daidoRows: [
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "6599", lot: "1 NCP", operator: "" }
-            ],
-            groupRows: [
-                { name: "1.JUNIZAM", task: "visual room control" },
-                { name: "2.ATIKAH", task: "key in data cleaning line & SFT" },
-                { name: "3.SUNA", task: "key in data visual & SFT" }
-            ],
-            packingRows: [
-                { partNo: "5100", lot: "31", operator: "SUPPORT PACKING - NADZMIN" },
-                { partNo: "", lot: "", operator: "" }
-            ],
-            supportRows: [
-                { code: "A", label: "GO TO DD SUPPORT", person: "SUE" },
-                { code: "B", label: "GO TO C.L SUPPORT", person: "THANDAR" },
-                { code: "C", label: "GO TO CNC SUPPORT", person: "" }
-            ],
-            takMalRows: [
-                { name: "(1)SUNA", remark: "" },
-                { name: "", remark: "" },
-                { name: "", remark: "" },
-                { name: "", remark: "" },
-                { name: "", remark: "" }
-            ]
+            shift: "MORNING", preparedTo: "ZUL", date: "26-Dec-26",
+            aluminiumRows: [{ partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }],
+            daidoRows: [{ partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }, { partNo: "6599", lot: "1 NCP", operator: "" }],
+            groupRows: [{ name: "1.JUNIZAM", task: "visual room control" }, { name: "2.ATIKAH", task: "key in data cleaning line & SFT" }, { name: "3.SUNA", task: "key in data visual & SFT" }],
+            packingRows: [{ partNo: "5100", lot: "31", operator: "SUPPORT PACKING - NADZMIN" }, { partNo: "", lot: "", operator: "" }],
+            supportRows: [{ code: "A", label: "GO TO DD SUPPORT", person: "SUE" }, { code: "B", label: "GO TO C.L SUPPORT", person: "THANDAR" }, { code: "C", label: "GO TO CNC SUPPORT", person: "" }],
+            takMalRows: [{ name: "(1)SUNA", remark: "" }, { name: "", remark: "" }, { name: "", remark: "" }, { name: "", remark: "" }, { name: "", remark: "" }]
         };
 
         let wipState = {
@@ -1057,15 +1021,41 @@
             ]
         };
 
+        const LOCAL_PENDING_KEY = 'ncp_pending_cloud_sync_v1';
+        let hasPendingCloudSync = false;
+        let lastLocalMutationTs = 0;
+
+        function markLocalMutation() {
+            lastLocalMutationTs = Date.now();
+            hasPendingCloudSync = true;
+            try { localStorage.setItem(LOCAL_PENDING_KEY, String(lastLocalMutationTs)); } catch (_) {}
+        }
+        function clearLocalMutationFlag() {
+            hasPendingCloudSync = false;
+            try { localStorage.removeItem(LOCAL_PENDING_KEY); } catch (_) {}
+        }
+        function saveLocalSnapshotCache() {
+            try {
+                localStorage.setItem('ncp_local_cache_v1', JSON.stringify({
+                    appTitle, reportDate, users, pinConfig, inventory, auditLogs, vmiState, wipState, updatedAt: Date.now()
+                }));
+            } catch (_) {}
+        }
+        function loadLocalSnapshotCache() {
+            try {
+                const raw = localStorage.getItem('ncp_local_cache_v1');
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (_) { return null; }
+        }
+
         function getActiveUser() { return users.find(u => u.id === activeUserId) || null; }
         function getUserRole() { return (getActiveUser() && getActiveUser().role) || 'VIEW'; }
         function updateTabVisibility() {
             const isVip = getUserRole() === 'VIP';
             const tabUsers = document.getElementById('tab-users');
             if (tabUsers) tabUsers.classList.toggle('hidden', isVip);
-            if (isVip && !document.getElementById('view-users')?.classList.contains('hidden')) {
-                switchTab('mobile');
-            }
+            if (isVip && !document.getElementById('view-users')?.classList.contains('hidden')) switchTab('mobile');
         }
 
         function renderRoleGateSelect() {
@@ -1074,113 +1064,61 @@
             const userStep = document.getElementById('roleGateUserStep');
             const pinStep = document.getElementById('roleGatePinStep');
             if (!sel || !roleCards) return;
-
-            sel.innerHTML = users.map(u => `<option value="${u.id}">${u.name} (${u.role})</option>`).join('');
-
+            sel.innerHTML = users.map(u => `<option value="${escapeAttr(u.id)}">${escapeHtml(u.name)} (${escapeHtml(u.role)})</option>`).join('');
             const roles = [
                 { key: 'ADMIN', label: 'ADMIN', sub: 'Full access', accent: 'border-blue-500/40 text-blue-300' },
                 { key: 'DD', label: 'DD', sub: 'Deduct lots', accent: 'border-amber-500/40 text-amber-300' },
                 { key: 'AQ', label: 'AQ', sub: 'Add lots', accent: 'border-emerald-500/40 text-emerald-300' },
                 { key: 'WIP', label: 'WIP', sub: 'DD WIP & stock', accent: 'border-purple-500/40 text-purple-300' }
             ];
-
             roleCards.innerHTML = roles.map(r => {
                 const isSelected = selectedGateRole === r.key;
                 const count = users.filter(u => String(u.role || '').toUpperCase() === r.key).length;
                 return `<button type="button" onclick="selectRoleGateRole('${r.key}')" class="picker-item w-full text-left p-3 rounded-2xl border transition flex items-center gap-2.5 ${isSelected ? 'bg-slate-800 border-blue-500 ring-2 ring-blue-500/40' : 'bg-slate-950/90 border-slate-800 hover:bg-slate-800/70'}">
-                    <div class="w-9 h-9 rounded-xl bg-slate-900 border ${r.accent} flex items-center justify-center shrink-0">
-                        <i data-lucide="user" class="w-4 h-4"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-sm font-extrabold text-white leading-tight">${r.label}</div>
-                        <div class="text-[10px] text-slate-400 truncate">${count} users · ${r.sub}</div>
-                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 border ${r.accent} flex items-center justify-center shrink-0"><i data-lucide="user" class="w-4 h-4"></i></div>
+                    <div class="min-w-0"><div class="text-sm font-extrabold text-white leading-tight">${r.label}</div><div class="text-[10px] text-slate-400 truncate">${count} users · ${r.sub}</div></div>
                 </button>`;
             }).join('');
-
-            if (selectedGateRole) {
-                renderRoleGateUsersForRole(selectedGateRole);
-                userStep?.classList.remove('hidden');
-            } else {
-                userStep?.classList.add('hidden');
-                pinStep?.classList.add('hidden');
-            }
+            if (selectedGateRole) { renderRoleGateUsersForRole(selectedGateRole); userStep?.classList.remove('hidden'); }
+            else { userStep?.classList.add('hidden'); pinStep?.classList.add('hidden'); }
             lucide.createIcons();
         }
-
         function selectRoleGateRole(roleKey) {
             selectedGateRole = roleKey;
             document.getElementById('roleGateError')?.classList.add('hidden');
             document.getElementById('roleGatePinStep')?.classList.add('hidden');
             renderRoleGateSelect();
-
             if (roleKey === 'ADMIN') {
                 const adminUser = users.find(u => String(u.role || '').toUpperCase() === 'ADMIN') || { id: 'u-admin', name: 'Admin', role: 'ADMIN' };
                 document.getElementById('roleGateUserStep')?.classList.add('hidden');
                 pickRoleGateUser(adminUser.id, { skipUserStep: true });
             }
         }
-
-        function backToRoleGateRoles() {
-            selectedGateRole = null;
-            selResetUser();
-            renderRoleGateSelect();
-        }
-
+        function backToRoleGateRoles() { selectedGateRole = null; selResetUser(); renderRoleGateSelect(); }
         function backToRoleGateUsers() {
             const wasAdmin = selectedGateRole === 'ADMIN';
             selResetUser();
             document.getElementById('roleGatePinStep')?.classList.add('hidden');
-            if (wasAdmin) {
-                selectedGateRole = null;
-                renderRoleGateSelect();
-                return;
-            }
+            if (wasAdmin) { selectedGateRole = null; renderRoleGateSelect(); return; }
             if (selectedGateRole) renderRoleGateUsersForRole(selectedGateRole);
         }
-
-        function selResetUser() {
-            const sel = document.getElementById('roleGateUserSelect');
-            if (sel) sel.value = '';
-        }
-
+        function selResetUser() { const sel = document.getElementById('roleGateUserSelect'); if (sel) sel.value = ''; }
         function renderRoleGateUsersForRole(roleKey) {
             const list = document.getElementById('roleGateUserCards');
             const sel = document.getElementById('roleGateUserSelect');
             if (!list || !sel) return;
             const filtered = users.filter(u => String(u.role || '').toUpperCase() === roleKey);
-            if (!filtered.length) {
-                list.innerHTML = `<div class="text-xs text-slate-400 text-center py-3 bg-slate-950 rounded-2xl border border-slate-800">No users in ${roleKey}</div>`;
-                return;
-            }
-            list.innerHTML = filtered.map(u => {
-                const active = sel.value === u.id;
-                return `<button type="button" onclick="pickRoleGateUser('${u.id}')" class="picker-item w-full px-3.5 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition ${active ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-950/95 border-slate-800 hover:bg-slate-800/80 text-slate-100'}">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="user" class="w-4 h-4 text-slate-300"></i>
-                        </div>
-                        <span class="text-sm font-extrabold truncate">${u.name}</span>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 shrink-0"></i>
-                </button>`;
-            }).join('');
+            if (!filtered.length) { list.innerHTML = `<div class="text-xs text-slate-400 text-center py-3 bg-slate-950 rounded-2xl border border-slate-800">No users in ${escapeHtml(roleKey)}</div>`; return; }
+            list.innerHTML = filtered.map(u => `<button type="button" onclick="pickRoleGateUser('${escapeAttr(u.id)}')" class="picker-item w-full px-3.5 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition ${sel.value === u.id ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-950/95 border-slate-800 hover:bg-slate-800/80 text-slate-100'}"><div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0"><i data-lucide="user" class="w-4 h-4 text-slate-300"></i></div><span class="text-sm font-extrabold truncate">${escapeHtml(u.name)}</span></div><i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 shrink-0"></i></button>`).join('');
             lucide.createIcons();
         }
         function pickRoleGateUser(userId, opts = {}) {
-            const user = users.find(u => u.id === userId);
-            if (!user) return;
-            const sel = document.getElementById('roleGateUserSelect');
-            if (sel) sel.value = user.id;
-            if (!opts.skipUserStep) {
-                renderRoleGateUsersForRole(selectedGateRole || user.role);
-            }
-            const summary = document.getElementById('roleGateSelectedSummary');
-            if (summary) summary.textContent = `${user.name} (${user.role})`;
+            const user = users.find(u => u.id === userId); if (!user) return;
+            const sel = document.getElementById('roleGateUserSelect'); if (sel) sel.value = user.id;
+            if (!opts.skipUserStep) renderRoleGateUsersForRole(selectedGateRole || user.role);
+            const summary = document.getElementById('roleGateSelectedSummary'); if (summary) summary.textContent = `${user.name} (${user.role})`;
             const adminRoleHint = document.getElementById('roleGateAdminChangeRoleLabel');
-            if (adminRoleHint) {
-                adminRoleHint.classList.toggle('hidden', String(user.role || '').toUpperCase() !== 'ADMIN');
-            }
+            if (adminRoleHint) adminRoleHint.classList.toggle('hidden', String(user.role || '').toUpperCase() !== 'ADMIN');
             document.getElementById('roleGatePinStep')?.classList.remove('hidden');
             document.getElementById('roleGateError')?.classList.add('hidden');
             const pinInput = document.getElementById('roleGatePinInput');
@@ -1193,14 +1131,7 @@
         function canEditBalance() { const r = getUserRole(); return r === 'ADMIN' || r === 'AQ'; }
         function canEditVmi() { return getUserRole() === 'ADMIN'; }
         function canEditWip() { const r = getUserRole(); return r === 'ADMIN' || r === 'WIP'; }
-
-        function requirePermission(allowed, msg) {
-            if (!allowed) {
-                showToast(msg || 'View Only — No permission');
-                return false;
-            }
-            return true;
-        }
+        function requirePermission(allowed, msg) { if (!allowed) { showToast(msg || 'View Only — No permission'); return false; } return true; }
 
         function deleteWipRow(i) {
             if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
@@ -1218,10 +1149,7 @@
             document.getElementById('deleteWipModalText').textContent = `Delete shipment ${s.pn || '(Empty)'} (${formatNumber(s.qty)} PCS) & restore FG Store?`;
             document.getElementById('deleteWipModal').classList.remove('hidden');
         }
-        function closeDeleteWipModal() {
-            pendingWipDelete = null;
-            document.getElementById('deleteWipModal').classList.add('hidden');
-        }
+        function closeDeleteWipModal() { pendingWipDelete = null; document.getElementById('deleteWipModal').classList.add('hidden'); }
         function confirmDeleteWip() {
             if (!pendingWipDelete) return closeDeleteWipModal();
             const { type, index } = pendingWipDelete;
@@ -1230,15 +1158,11 @@
                 const r = wipState.rows[index]; if (!r) return;
                 wipState.rows.splice(index, 1);
                 wipState.rows.forEach((row, idx) => row.sn = idx + 1);
-                renderWipSheet();
-                addAuditLog('DD WIP', `Deleted P/N row: ${r.pn || r.sn}`);
-                showToast(`Deleted ${r.pn || `S/N ${r.sn}`}`);
+                renderWipSheet(); addAuditLog('DD WIP', `Deleted P/N row: ${r.pn || r.sn}`); showToast(`Deleted ${r.pn || `S/N ${r.sn}`}`);
             } else if (type === 'shipment') {
                 const s = wipState.shipments[index]; if (!s) return;
                 wipState.shipments.splice(index, 1);
-                renderWipSheet();
-                addAuditLog('DD WIP', `Deleted shipment ${s.pn} (${formatNumber(s.qty)} PCS)`);
-                showToast('Shipment deleted & FG Store restored');
+                renderWipSheet(); addAuditLog('DD WIP', `Deleted shipment ${s.pn} (${formatNumber(s.qty)} PCS)`); showToast('Shipment deleted & FG Store restored');
             }
         }
 
@@ -1246,16 +1170,14 @@
             const lockOverlay = document.getElementById('appLockOverlay');
             const roleGate = document.getElementById('roleGateOverlay');
             if (!lockOverlay || !roleGate) return;
-            if (localStorage.getItem('ncp_app_unlocked') !== '1') {
-                lockOverlay.classList.remove('hidden'); roleGate.classList.add('hidden'); return;
-            }
+            if (localStorage.getItem('ncp_app_unlocked') !== '1') { lockOverlay.classList.remove('hidden'); roleGate.classList.add('hidden'); return; }
             lockOverlay.classList.add('hidden');
             if (!isRoleAuthenticated || !activeUserId) {
                 renderRoleGateSelect();
                 document.getElementById('roleGateError').classList.add('hidden');
                 document.getElementById('roleGatePinInput').value = '';
                 roleGate.classList.remove('hidden');
-            } else { roleGate.classList.add('hidden'); }
+            } else roleGate.classList.add('hidden');
         }
         function submitAppLockPin(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
@@ -1264,40 +1186,24 @@
             const entered = String(input?.value || '').replace(/\D/g, '').trim();
             const mainPin = String((pinConfig && pinConfig.main) || '1234').replace(/\D/g, '').trim() || '1234';
             const vipPin = String((pinConfig && pinConfig.VIP) || '7777').replace(/\D/g, '').trim() || '7777';
-
             if (entered === vipPin || entered === '7777') {
                 const vipUser = users.find(u => u.role === 'VIP') || { id: 'u-vip-view', name: 'VIP View', role: 'VIP' };
                 if (!users.some(u => u.id === vipUser.id)) users.splice(1, 0, vipUser);
-                try {
-                    localStorage.setItem('ncp_app_unlocked', '1');
-                    sessionStorage.setItem('ncp_session_user', vipUser.id);
-                } catch (_) {}
-                if (err) err.classList.add('hidden');
-                if (input) input.value = '';
-                activeUserId = vipUser.id;
-                isRoleAuthenticated = true;
+                try { localStorage.setItem('ncp_app_unlocked', '1'); sessionStorage.setItem('ncp_session_user', vipUser.id); } catch (_) {}
+                if (err) err.classList.add('hidden'); if (input) input.value = '';
+                activeUserId = vipUser.id; isRoleAuthenticated = true;
                 document.getElementById('appLockOverlay')?.classList.add('hidden');
                 document.getElementById('roleGateOverlay')?.classList.add('hidden');
                 renderUserDropdown(); updateTabVisibility(); renderUsersManagement(); renderVmiSheet(); renderWipSheet(); renderMobileCards();
-                showToast('VIP View (Read-Only)');
-                return;
+                showToast('VIP View (Read-Only)'); return;
             }
-
             if (entered === mainPin || entered === '1234') {
-                try {
-                    localStorage.setItem('ncp_app_unlocked', '1');
-                    sessionStorage.removeItem('ncp_session_user');
-                } catch (_) {}
-                if (err) err.classList.add('hidden');
-                if (input) input.value = '';
-                isRoleAuthenticated = false;
-                activeUserId = null;
-                selectedGateRole = null;
-                checkAppLock();
-                showToast('Main PIN OK — Select Role & Account');
+                try { localStorage.setItem('ncp_app_unlocked', '1'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
+                if (err) err.classList.add('hidden'); if (input) input.value = '';
+                isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null;
+                checkAppLock(); showToast('Main PIN OK — Select Role & Account');
             } else {
-                if (err) err.classList.remove('hidden');
-                if (input) { input.value = ''; input.focus(); }
+                if (err) err.classList.remove('hidden'); if (input) { input.value = ''; input.focus(); }
             }
         }
         function submitRoleGateLogin(e) {
@@ -1305,8 +1211,7 @@
             const sel = document.getElementById('roleGateUserSelect');
             const input = document.getElementById('roleGatePinInput');
             const err = document.getElementById('roleGateError');
-            const targetUser = users.find(u => u.id === sel.value);
-            if (!targetUser) return;
+            const targetUser = users.find(u => u.id === sel.value); if (!targetUser) return;
             const roleKey = String(targetUser.role || '').toUpperCase();
             const defaultPins = { ADMIN: '9999', DD: '1111', AQ: '2222', WIP: '3333', VIP: '7777' };
             const expectedPin = String((pinConfig && pinConfig[roleKey]) || defaultPins[roleKey] || '').trim();
@@ -1321,44 +1226,24 @@
         }
         function logoutApp() {
             try { localStorage.removeItem('ncp_app_unlocked'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
-            isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null;
-            pendingSwitchUser = null;
+            isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null; pendingSwitchUser = null;
             document.getElementById('switchAccountPinModal')?.classList.add('hidden');
             document.getElementById('userSwitchPopover')?.classList.add('hidden');
             renderUserDropdown(); updateTabVisibility(); checkAppLock(); showToast('App Locked');
         }
         function toggleUserSwitchPopover(e) {
             if (e) e.stopPropagation();
-            const pop = document.getElementById('userSwitchPopover');
-            if (!pop) return;
-            const isHidden = pop.classList.contains('hidden');
-            if (isHidden) {
-                renderUserSwitchPopoverList();
-                pop.classList.remove('hidden');
-            } else {
-                pop.classList.add('hidden');
-            }
+            const pop = document.getElementById('userSwitchPopover'); if (!pop) return;
+            if (pop.classList.contains('hidden')) { renderUserSwitchPopoverList(); pop.classList.remove('hidden'); }
+            else pop.classList.add('hidden');
         }
         function renderUserSwitchPopoverList() {
-            const list = document.getElementById('userSwitchPopoverList');
-            if (!list) return;
-            const badgeCls = {
-                ADMIN: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
-                DD: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-                AQ: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-                WIP: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-                VIP: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40'
-            };
+            const list = document.getElementById('userSwitchPopoverList'); if (!list) return;
+            const badgeCls = { ADMIN: 'bg-blue-500/20 text-blue-300 border-blue-500/40', DD: 'bg-amber-500/20 text-amber-300 border-amber-500/40', AQ: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', WIP: 'bg-purple-500/20 text-purple-300 border-purple-500/40', VIP: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40' };
             list.innerHTML = users.map(u => {
                 const active = u.id === activeUserId;
                 const cls = badgeCls[u.role] || 'bg-slate-700 text-slate-300 border-slate-600';
-                return `<button type="button" onclick="selectSwitchUser('${u.id}')" class="picker-item w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition ${active ? 'bg-blue-600/20 border-blue-500/60 text-white' : 'bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-200'}">
-                    <span class="text-xs font-extrabold truncate">${u.name}</span>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase ${cls}">${u.role}</span>
-                        ${active ? '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>' : ''}
-                    </div>
-                </button>`;
+                return `<button type="button" onclick="selectSwitchUser('${escapeAttr(u.id)}')" class="picker-item w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition ${active ? 'bg-blue-600/20 border-blue-500/60 text-white' : 'bg-slate-900 border-slate-800 hover:bg-slate-800 text-slate-200'}"><span class="text-xs font-extrabold truncate">${escapeHtml(u.name)}</span><div class="flex items-center gap-1.5 shrink-0"><span class="text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase ${cls}">${escapeHtml(u.role)}</span>${active ? '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>' : ''}</div></button>`;
             }).join('');
             lucide.createIcons();
         }
@@ -1368,25 +1253,15 @@
             if (!target || target.id === activeUserId) return;
             pendingSwitchUser = target;
             const roleKey = String(target.role || '').toUpperCase();
-            const badge = document.getElementById('switchPinRoleBadge');
-            const title = document.getElementById('switchPinTitle');
-            const sub = document.getElementById('switchPinSubtitle');
-            const err = document.getElementById('switchAccountPinError');
-            const input = document.getElementById('switchAccountPinInput');
-            if (badge) badge.textContent = roleKey;
-            if (title) title.textContent = `Switch to ${target.name}`;
-            if (sub) sub.textContent = `Enter ${roleKey} PIN to switch immediately`;
-            if (err) err.classList.add('hidden');
-            if (input) { input.value = ''; }
+            document.getElementById('switchPinRoleBadge').textContent = roleKey;
+            document.getElementById('switchPinTitle').textContent = `Switch to ${target.name}`;
+            document.getElementById('switchPinSubtitle').textContent = `Enter ${roleKey} PIN to switch immediately`;
+            document.getElementById('switchAccountPinError').classList.add('hidden');
+            const input = document.getElementById('switchAccountPinInput'); input.value = '';
             document.getElementById('switchAccountPinModal')?.classList.remove('hidden');
-            lucide.createIcons();
-            setTimeout(() => input?.focus(), 50);
+            lucide.createIcons(); setTimeout(() => input?.focus(), 50);
         }
-        function closeSwitchAccountModal() {
-            pendingSwitchUser = null;
-            document.getElementById('switchAccountPinModal')?.classList.add('hidden');
-            document.getElementById('switchAccountPinError')?.classList.add('hidden');
-        }
+        function closeSwitchAccountModal() { pendingSwitchUser = null; document.getElementById('switchAccountPinModal')?.classList.add('hidden'); document.getElementById('switchAccountPinError')?.classList.add('hidden'); }
         function submitSwitchAccountPin(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             if (!pendingSwitchUser) return closeSwitchAccountModal();
@@ -1395,113 +1270,51 @@
             const roleKey = String(pendingSwitchUser.role || '').toUpperCase();
             const defaultPins = { ADMIN: '9999', DD: '1111', AQ: '2222', WIP: '3333', VIP: '7777' };
             const expectedPin = String((pinConfig && pinConfig[roleKey]) || defaultPins[roleKey] || '').replace(/\D/g, '').trim();
-            const entered = String(input?.value || '').replace(/\D/g, '').trim();
-            if (entered === expectedPin) {
-                const target = pendingSwitchUser;
-                activeUserId = target.id;
-                isRoleAuthenticated = true;
-                try {
-                    localStorage.setItem('ncp_app_unlocked', '1');
-                    sessionStorage.setItem('ncp_session_user', activeUserId);
-                } catch (_) {}
+            if (String(input?.value || '').replace(/\D/g, '').trim() === expectedPin) {
+                const target = pendingSwitchUser; activeUserId = target.id; isRoleAuthenticated = true;
+                try { localStorage.setItem('ncp_app_unlocked', '1'); sessionStorage.setItem('ncp_session_user', activeUserId); } catch (_) {}
                 closeSwitchAccountModal();
-                renderUserDropdown();
-                updateTabVisibility();
-                renderUsersManagement();
-                renderVmiSheet();
-                renderWipSheet();
-                renderMobileCards();
+                renderUserDropdown(); updateTabVisibility(); renderUsersManagement(); renderVmiSheet(); renderWipSheet(); renderMobileCards();
                 showToast(`Switched to ${target.name} (${roleKey})`);
-            } else {
-                if (err) err.classList.remove('hidden');
-                if (input) { input.value = ''; input.focus(); }
-            }
+            } else { err.classList.remove('hidden'); input.value = ''; input.focus(); }
         }
 
-        function openSearchDropdown() {
-            renderSearchDropdown();
-            document.getElementById('searchDropdown')?.classList.remove('hidden');
-        }
-
+        function openSearchDropdown() { renderSearchDropdown(); document.getElementById('searchDropdown')?.classList.remove('hidden'); }
         function renderSearchDropdown() {
-            const dropdown = document.getElementById('searchDropdown');
-            const input = document.getElementById('searchInput');
+            const dropdown = document.getElementById('searchDropdown'), input = document.getElementById('searchInput');
             if (!dropdown || !input) return;
             const q = String(input.value || '').trim().toLowerCase();
-
             const seen = new Map();
             (inventory || []).forEach(item => {
-                const pn = String(item.partNumber || '').trim();
-                if (!pn) return;
+                const pn = String(item.partNumber || '').trim(); if (!pn) return;
                 const key = pn.toLowerCase();
                 if (q && !key.includes(q) && !String(item.category || '').toLowerCase().includes(q)) return;
-                if (!seen.has(key)) {
-                    seen.set(key, { partNumber: pn, category: item.category, totalLot: 0 });
-                }
+                if (!seen.has(key)) seen.set(key, { partNumber: pn, category: item.category, totalLot: 0 });
                 seen.get(key).totalLot += (parseInt(item.lot, 10) || 0);
             });
-
             const list = Array.from(seen.values());
-            if (!list.length) {
-                dropdown.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">No matching Part Number. You can still type to search.</div>`;
-                return;
-            }
-
-            dropdown.innerHTML = list.map(entry => `<button type="button" onmousedown="event.preventDefault(); selectSearchPart('${escapeAttr(entry.partNumber)}')" class="picker-item w-full px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between gap-2 text-left transition">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                        <i data-lucide="package" class="w-3.5 h-3.5 text-blue-300"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-sm font-extrabold text-white truncate">${entry.partNumber}</div>
-                        <div class="text-[10px] text-slate-400 truncate">${entry.category}</div>
-                    </div>
-                </div>
-                <span class="text-[11px] font-bold text-cyan-300 shrink-0">${formatNumber(entry.totalLot)} Lots</span>
-            </button>`).join('');
+            if (!list.length) { dropdown.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">No matching Part Number. You can still type to search.</div>`; return; }
+            dropdown.innerHTML = list.map(entry => `<button type="button" onmousedown="event.preventDefault(); selectSearchPart('${escapeAttr(entry.partNumber)}')" class="picker-item w-full px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between gap-2 text-left transition"><div class="flex items-center gap-2.5 min-w-0"><div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0"><i data-lucide="package" class="w-3.5 h-3.5 text-blue-300"></i></div><div class="min-w-0"><div class="text-sm font-extrabold text-white truncate">${escapeHtml(entry.partNumber)}</div><div class="text-[10px] text-slate-400 truncate">${escapeHtml(entry.category)}</div></div></div><span class="text-[11px] font-bold text-cyan-300 shrink-0">${formatNumber(entry.totalLot)} Lots</span></button>`).join('');
             lucide.createIcons();
         }
-
-        function selectSearchPart(partNumber) {
-            const input = document.getElementById('searchInput');
-            if (input) input.value = partNumber;
-            renderMobileCards();
-            document.getElementById('searchDropdown')?.classList.add('hidden');
-        }
+        function selectSearchPart(partNumber) { const input = document.getElementById('searchInput'); if (input) input.value = partNumber; renderMobileCards(); document.getElementById('searchDropdown')?.classList.add('hidden'); }
 
         document.addEventListener('click', (e) => {
-            const input = document.getElementById('searchInput');
-            const dropdown = document.getElementById('searchDropdown');
-            if (input && dropdown && !input.contains(e.target) && !dropdown.contains(e.target)) {
-                dropdown.classList.add('hidden');
-            }
-            const trigger = document.getElementById('activeUserCardTrigger');
-            const pop = document.getElementById('userSwitchPopover');
-            if (trigger && pop && !trigger.contains(e.target) && !pop.contains(e.target)) {
-                pop.classList.add('hidden');
-            }
+            const input = document.getElementById('searchInput'), dropdown = document.getElementById('searchDropdown');
+            if (input && dropdown && !input.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.add('hidden');
+            const trigger = document.getElementById('activeUserCardTrigger'), pop = document.getElementById('userSwitchPopover');
+            if (trigger && pop && !trigger.contains(e.target) && !pop.contains(e.target)) pop.classList.add('hidden');
         });
 
         function renderAppTitle() {
             const titleText = (appTitle || "NCP - WAITING REWORK DD").trim();
-            ['headerAppTitle','lockScreenTitle','roleGateTitle'].forEach(id => {
-                const el = document.getElementById(id); if (el) el.textContent = titleText;
-            });
-            const inputEl = document.getElementById('appTitleInput');
-            if (inputEl && document.activeElement !== inputEl) inputEl.value = titleText;
+            ['headerAppTitle','lockScreenTitle','roleGateTitle'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = titleText; });
+            const inputEl = document.getElementById('appTitleInput'); if (inputEl && document.activeElement !== inputEl) inputEl.value = titleText;
             document.title = titleText;
         }
-        function handleSaveAppTitle(e) {
-            e.preventDefault();
-            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
-            const newTitle = (document.getElementById('appTitleInput')?.value || '').trim();
-            if (!newTitle) return;
-            appTitle = newTitle; renderAppTitle(); addAuditLog('TITLE', `App title changed to "${appTitle}"`); showToast('App name updated & synced');
-        }
+        function handleSaveAppTitle(e) { e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Admin only')) return; const newTitle = (document.getElementById('appTitleInput')?.value || '').trim(); if (!newTitle) return; appTitle = newTitle; renderAppTitle(); addAuditLog('TITLE', `App title changed to "${appTitle}"`); showToast('App name updated & synced'); }
         function renderPinSettings() {
-            const titleCard = document.getElementById('adminTitleSettingsCard');
-            const card = document.getElementById('adminPinSettingsCard');
-            const backupCard = document.getElementById('adminBackupCard');
+            const titleCard = document.getElementById('adminTitleSettingsCard'), card = document.getElementById('adminPinSettingsCard'), backupCard = document.getElementById('adminBackupCard');
             if (!canEditAdmin()) { titleCard?.classList.add('hidden'); card?.classList.add('hidden'); backupCard?.classList.add('hidden'); return; }
             titleCard?.classList.remove('hidden'); card?.classList.remove('hidden'); backupCard?.classList.remove('hidden');
             renderAppTitle();
@@ -1510,32 +1323,21 @@
             document.getElementById('pinDdInput').value = pinConfig.DD || '1111';
             document.getElementById('pinAqInput').value = pinConfig.AQ || '2222';
             document.getElementById('pinWipInput').value = pinConfig.WIP || '3333';
-            const vipInput = document.getElementById('pinVipInput');
-            if (vipInput) vipInput.value = pinConfig.VIP || '7777';
+            const vipInput = document.getElementById('pinVipInput'); if (vipInput) vipInput.value = pinConfig.VIP || '7777';
         }
         function exportBackupJson() {
             if (!requirePermission(canEditAdmin(), 'Backup: Admin only')) return;
             const payload = { appTitle, reportDate, users, pinConfig, inventory, auditLogs, vmiState, wipState, exportedAt: new Date().toISOString() };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
+            const url = URL.createObjectURL(blob); const a = document.createElement('a');
             const safeDate = String(reportDate || getTodayFormatted()).replace(/\//g, '-');
-            a.href = url;
-            a.download = `NCP-Backup-${safeDate}.json`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-            addAuditLog('BACKUP', `Exported backup file (${a.download})`);
-            showToast('Backup file exported successfully');
+            a.href = url; a.download = `NCP-Backup-${safeDate}.json`;
+            document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+            addAuditLog('BACKUP', `Exported backup file (${a.download})`); showToast('Backup file exported successfully');
         }
         function restoreBackupData(data) {
             if (typeof data.appTitle === 'string' && data.appTitle.trim()) appTitle = data.appTitle;
-            if (data.reportDate) {
-                reportDate = data.reportDate;
-                const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate;
-                const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
-            }
+            if (data.reportDate) { reportDate = data.reportDate; const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate; const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate; }
             if (Array.isArray(data.users) && data.users.length > 0) users = data.users;
             if (data.pinConfig && typeof data.pinConfig === 'object') pinConfig = { ...pinConfig, ...data.pinConfig };
             if (Array.isArray(data.inventory)) inventory = data.inventory;
@@ -1543,34 +1345,24 @@
             if (data.vmiState && typeof data.vmiState === 'object') vmiState = { ...vmiState, ...data.vmiState };
             if (data.wipState && typeof data.wipState === 'object') wipState = { ...wipState, ...data.wipState };
             renderAppTitle(); renderUserDropdown(); updateTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
-            addAuditLog('BACKUP', 'Restored full data from Backup JSON');
-            showToast('Backup data restored & synced');
+            addAuditLog('BACKUP', 'Restored full data from Backup JSON'); showToast('Backup data restored & synced');
         }
         function importBackupJson(event) {
             if (!requirePermission(canEditAdmin(), 'Restore: Admin only')) { event.target.value = ''; return; }
-            const file = event.target?.files?.[0];
-            if (!file) return;
+            const file = event.target?.files?.[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = () => {
                 try {
                     const data = JSON.parse(String(reader.result || '{}'));
-                    if (!data || (!Array.isArray(data.inventory) && !data.wipState && !data.vmiState)) {
-                        showToast('Invalid backup file format');
-                        return;
-                    }
+                    if (!data || (!Array.isArray(data.inventory) && !data.wipState && !data.vmiState)) { showToast('Invalid backup file format'); return; }
                     restoreBackupData(data);
-                } catch (err) {
-                    console.error('Restore error:', err);
-                    showToast('Failed to read backup file');
-                } finally {
-                    event.target.value = '';
-                }
+                } catch (err) { console.error('Restore error:', err); showToast('Failed to read backup file'); }
+                finally { event.target.value = ''; }
             };
             reader.readAsText(file);
         }
         function handleSavePins(e) {
-            e.preventDefault();
-            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
+            e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Admin only')) return;
             pinConfig = {
                 main: document.getElementById('pinMainInput').value.trim() || '1234',
                 ADMIN: document.getElementById('pinAdminInput').value.trim() || '9999',
@@ -1583,31 +1375,22 @@
         }
 
         function renderUserDropdown() {
-            const nameEl = document.getElementById('activeUserNameDisplay');
-            const badge = document.getElementById('activeRoleBadge');
-            const active = getActiveUser();
+            const nameEl = document.getElementById('activeUserNameDisplay'), badge = document.getElementById('activeRoleBadge'), active = getActiveUser();
             if (nameEl) nameEl.textContent = active ? active.name : 'Select User...';
             if (!badge) return;
             if (!active) { badge.textContent = 'LOCKED'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 border border-slate-600 uppercase'; return; }
             badge.textContent = active.role;
-            const cls = {
-                DD: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-                AQ: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-                WIP: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
-                VIP: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30'
-            }[active.role] || 'bg-blue-500/20 text-blue-300 border-blue-500/30';
+            const cls = { DD: 'bg-amber-500/20 text-amber-300 border-amber-500/30', AQ: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', WIP: 'bg-purple-500/20 text-purple-300 border-purple-500/30', VIP: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30' }[active.role] || 'bg-blue-500/20 text-blue-300 border-blue-500/30';
             badge.className = `text-[10px] font-bold px-2 py-0.5 rounded-md border uppercase ${cls}`;
         }
 
         function getFormattedTimestamp() {
-            const now = new Date();
-            const d = String(now.getDate()).padStart(2, '0'), m = String(now.getMonth() + 1).padStart(2, '0'), y = now.getFullYear();
+            const now = new Date(), d = String(now.getDate()).padStart(2, '0'), m = String(now.getMonth() + 1).padStart(2, '0'), y = now.getFullYear();
             let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
             return `${d}/${m}/${y} ${h}:${mins} ${ampm}`;
         }
         function getShortTime() {
-            const now = new Date();
-            let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+            const now = new Date(); let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
             return `${h}:${mins} ${ampm}`;
         }
         function addAuditLog(partNumber, changeText) {
@@ -1616,39 +1399,20 @@
             renderAuditLogs();
         }
         function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').textContent = msg;
+            const toast = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg;
             toast.classList.remove('scale-90', 'opacity-0'); toast.classList.add('scale-100', 'opacity-100');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => { toast.classList.remove('scale-100', 'opacity-100'); toast.classList.add('scale-90', 'opacity-0'); }, 2200);
         }
         function formatNumber(num) { return Number(num || 0).toLocaleString('en-US'); }
-        function escapeAttr(val) { return String(val || '').replace(/"/g, '&quot;'); }
         function calculateTotals() {
             let totalLot = 0, totalQty = 0;
-            (inventory || []).forEach(item => {
-                const l = parseInt(item.lot, 10) || 0;
-                const s = parseInt(item.lotSize, 10) || 0;
-                totalLot += l; totalQty += (l * s);
-            });
+            (inventory || []).forEach(item => { const l = parseInt(item.lot, 10) || 0; const s = parseInt(item.lotSize, 10) || 0; totalLot += l; totalQty += (l * s); });
             return { totalLot, totalQty };
         }
-        function parseFormattedNumber(val) {
-            const cleaned = String(val || '').replace(/[^0-9-]/g, '');
-            const parsed = parseInt(cleaned, 10);
-            return Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
-        }
-        function handleNumericFocus(el) {
-            const raw = parseFormattedNumber(el.value);
-            el.dataset.prevFormatted = el.value;
-            el.value = raw === 0 ? '' : String(raw);
-            if (typeof el.select === 'function') el.select();
-        }
-        function handleNumericBlur(el, fallbackValue) {
-            const raw = String(el.value || '').trim();
-            if (raw === '') { el.value = formatNumber(parseFormattedNumber(fallbackValue)); return; }
-            el.value = formatNumber(parseFormattedNumber(raw));
-        }
+        function parseFormattedNumber(val) { const cleaned = String(val || '').replace(/[^0-9-]/g, ''); const parsed = parseInt(cleaned, 10); return Number.isNaN(parsed) ? 0 : Math.max(0, parsed); }
+        function handleNumericFocus(el) { const raw = parseFormattedNumber(el.value); el.dataset.prevFormatted = el.value; el.value = raw === 0 ? '' : String(raw); if (typeof el.select === 'function') el.select(); }
+        function handleNumericBlur(el, fallbackValue) { const raw = String(el.value || '').trim(); el.value = raw === '' ? formatNumber(parseFormattedNumber(fallbackValue)) : formatNumber(parseFormattedNumber(raw)); }
         function updateSummaries() {
             const { totalLot, totalQty } = calculateTotals();
             ['summaryTotalLot','printTotalLot'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = formatNumber(totalLot); });
@@ -1658,11 +1422,7 @@
         function getTodayFormatted() { const n = new Date(); return `${String(n.getDate()).padStart(2,'0')}/${String(n.getMonth()+1).padStart(2,'0')}/${n.getFullYear()}`; }
         function getTodayVmiFormatted() { const n = new Date(), m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return `${String(n.getDate()).padStart(2,'0')}-${m[n.getMonth()]}-${String(n.getFullYear()).slice(-2)}`; }
         function syncVmiDateToToday() { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return; vmiState.date = getTodayVmiFormatted(); const el = document.getElementById('vmiDate'); if (el) el.value = vmiState.date; addAuditLog('DD VMI', `Auto date synced to ${vmiState.date}`); showToast(`DD VMI Date: ${vmiState.date}`); }
-        function openDatePicker() {
-            const picker = document.getElementById('reportDatePicker'); if (!picker) return;
-            const p = (reportDate || '').split('/'); if (p.length === 3) picker.value = `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;
-            if (typeof picker.showPicker === 'function') picker.showPicker(); else { picker.focus(); picker.click(); }
-        }
+        function openDatePicker() { const picker = document.getElementById('reportDatePicker'); if (!picker) return; const p = (reportDate || '').split('/'); if (p.length === 3) picker.value = `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`; if (typeof picker.showPicker === 'function') picker.showPicker(); else { picker.focus(); picker.click(); } }
         function handleDatePickerChange(isoVal) { if (!isoVal) return; const [y,m,d] = isoVal.split('-'); const f = `${d}/${m}/${y}`; const el = document.getElementById('reportDateInput'); if (el) el.value = f; updateDate(f); }
         function printSheet(mode) {
             if (mode === 'wip') renderWipPrintSheet();
@@ -1675,132 +1435,49 @@
             const totals = { awVmi: 0, awPacking: 0, fgWaiting: 0, effFg: 0, balanceStock: 0, onHand: 0, awRework: 0, ddWip: 0 };
             let rowsHtml = '';
             ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
-                rowsHtml += `<tr style="background:#e2e8f0;font-weight:800;"><td colspan="10" style="text-align:left;padding:3px 5px;">${groupName}</td></tr>`;
+                rowsHtml += `<tr style="background:#e2e8f0;font-weight:800;"><td colspan="10" style="text-align:left;padding:3px 5px;">${escapeHtml(groupName)}</td></tr>`;
                 wipState.rows.filter(r => r.group === groupName).forEach(row => {
                     const shipped = getShippedQtyForPn(row.pn);
                     const fgStoreRaw = parseInt(row.fgStore, 10) || 0;
                     const effFg = Math.max(0, fgStoreRaw - shipped);
                     const rowWip = computeDdWip(row);
-                    totals.awVmi += (parseInt(row.awVmi, 10) || 0);
-                    totals.awPacking += (parseInt(row.awPacking, 10) || 0);
-                    totals.fgWaiting += (parseInt(row.fgWaiting, 10) || 0);
-                    totals.effFg += effFg;
-                    totals.balanceStock += (parseInt(row.balanceStock, 10) || 0);
-                    totals.onHand += (parseInt(row.onHand, 10) || 0);
-                    totals.awRework += (parseInt(row.awRework, 10) || 0);
-                    totals.ddWip += rowWip;
-                    rowsHtml += `<tr>
-                        <td style="text-align:center;font-weight:800;">${row.sn}</td>
-                        <td style="text-align:left;font-weight:800;">${row.pn || ''}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awVmi)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awPacking)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.fgWaiting)}</td>
-                        <td style="text-align:center;font-weight:800;">${formatNumber(effFg)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.balanceStock)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.onHand)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awRework)}</td>
-                        <td style="text-align:center;font-weight:900;background:#f1f5f9;">${formatNumber(rowWip)}</td>
-                    </tr>`;
+                    totals.awVmi += (parseInt(row.awVmi, 10) || 0); totals.awPacking += (parseInt(row.awPacking, 10) || 0);
+                    totals.fgWaiting += (parseInt(row.fgWaiting, 10) || 0); totals.effFg += effFg;
+                    totals.balanceStock += (parseInt(row.balanceStock, 10) || 0); totals.onHand += (parseInt(row.onHand, 10) || 0);
+                    totals.awRework += (parseInt(row.awRework, 10) || 0); totals.ddWip += rowWip;
+                    rowsHtml += `<tr><td style="text-align:center;font-weight:800;">${row.sn}</td><td style="text-align:left;font-weight:800;">${escapeHtml(row.pn || '')}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.awVmi)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.awPacking)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.fgWaiting)}</td><td style="text-align:center;font-weight:800;">${formatNumber(effFg)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.balanceStock)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.onHand)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.awRework)}</td><td style="text-align:center;font-weight:900;background:#f1f5f9;">${formatNumber(rowWip)}</td></tr>`;
                 });
             });
-
-            const shipments = wipState.shipments || [];
-            const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
-            let shipRows = shipments.map(s => `<tr>
-                <td style="text-align:center;font-weight:700;">${s.date || ''}</td>
-                <td style="text-align:center;font-weight:800;">${s.pn || ''}</td>
-                <td style="text-align:center;font-weight:700;">${s.location || ''}</td>
-                <td style="text-align:center;font-weight:800;">${formatNumber(s.qty)}</td>
-            </tr>`).join('');
+            const shipments = wipState.shipments || [], shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
+            let shipRows = shipments.map(s => `<tr><td style="text-align:center;font-weight:700;">${escapeHtml(s.date || '')}</td><td style="text-align:center;font-weight:800;">${escapeHtml(s.pn || '')}</td><td style="text-align:center;font-weight:700;">${escapeHtml(s.location || '')}</td><td style="text-align:center;font-weight:800;">${formatNumber(s.qty)}</td></tr>`).join('');
             const blankCount = Math.max(4, 10 - shipments.length);
-            for (let i = 0; i < blankCount; i++) {
-                shipRows += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
-            }
-
-            return `
-                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:7px;text-align:center;">
-                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#0f172a;">DD WIP — WORK IN PROGRESS & FG STORE</div>
-                    <div style="font-size:18px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${wipState.date || getTodayFormatted()}</div>
-                </div>
-                <div>
-                <table class="wip-a4-table">
-                    <thead>
-                        <tr style="background:#1e293b;color:#fff;font-weight:700;">
-                            <th style="width:5%;">S/N</th>
-                            <th style="width:19%;text-align:left;">P/N</th>
-                            <th style="width:8.5%;text-align:right;">A/W (VMI)</th>
-                            <th style="width:9.5%;text-align:right;">A/W (packing)</th>
-                            <th style="width:10.5%;text-align:right;">(FG) waiting</th>
-                            <th style="width:9.5%;text-align:right;">FG (store)</th>
-                            <th style="width:9%;text-align:right;">Balance Stock</th>
-                            <th style="width:9%;text-align:right;">On Hand</th>
-                            <th style="width:9.5%;text-align:right;">A.W Rework</th>
-                            <th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rowsHtml}</tbody>
-                    <tfoot>
-                        <tr style="background:#e2e8f0;font-weight:800;">
-                            <td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td>
-                            <td style="text-align:center;">${formatNumber(totals.awVmi)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.awPacking)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.effFg)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.balanceStock)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.onHand)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.awRework)}</td>
-                            <td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td>
-                        </tr>
-                    </tfoot>
-                </table>
-                </div>
-                <div style="margin-top:12px;padding-bottom:2px;page-break-inside:avoid;">
-                    <div style="text-align:center;font-size:10.5px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div>
-                    <table class="wip-a4-ship-table">
-                        <thead>
-                            <tr style="background:#334155;color:#fff;font-weight:700;">
-                                <th style="width:20%;">Date</th>
-                                <th style="width:32%;">P/N</th>
-                                <th style="width:23%;">Location</th>
-                                <th style="width:25%;text-align:right;">Total Qty(Pcs)</th>
-                            </tr>
-                        </thead>
-                        <tbody>${shipRows}</tbody>
-                        <tfoot>
-                            <tr style="background:#e2e8f0;font-weight:800;">
-                                <td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td>
-                                <td style="text-align:center;">${formatNumber(shipTotal)}</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            `;
+            for (let i = 0; i < blankCount; i++) shipRows += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
+            return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:7px;text-align:center;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#0f172a;">DD WIP — WORK IN PROGRESS & FG STORE</div><div style="font-size:18px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${escapeHtml(wipState.date || getTodayFormatted())}</div></div><div><table class="wip-a4-table"><thead><tr style="background:#1e293b;color:#fff;font-weight:700;"><th style="width:5%;">S/N</th><th style="width:19%;text-align:left;">P/N</th><th style="width:8.5%;text-align:right;">A/W (VMI)</th><th style="width:9.5%;text-align:right;">A/W (packing)</th><th style="width:10.5%;text-align:right;">(FG) waiting</th><th style="width:9.5%;text-align:right;">FG (store)</th><th style="width:9%;text-align:right;">Balance Stock</th><th style="width:9%;text-align:right;">On Hand</th><th style="width:9.5%;text-align:right;">A.W Rework</th><th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:800;"><td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td><td style="text-align:center;">${formatNumber(totals.awVmi)}</td><td style="text-align:center;">${formatNumber(totals.awPacking)}</td><td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td><td style="text-align:center;">${formatNumber(totals.effFg)}</td><td style="text-align:center;">${formatNumber(totals.balanceStock)}</td><td style="text-align:center;">${formatNumber(totals.onHand)}</td><td style="text-align:center;">${formatNumber(totals.awRework)}</td><td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td></tr></tfoot></table></div><div style="margin-top:12px;padding-bottom:2px;page-break-inside:avoid;"><div style="text-align:center;font-size:10.5px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div><table class="wip-a4-ship-table"><thead><tr style="background:#334155;color:#fff;font-weight:700;"><th style="width:20%;">Date</th><th style="width:32%;">P/N</th><th style="width:23%;">Location</th><th style="width:25%;text-align:right;">Total Qty(Pcs)</th></tr></thead><tbody>${shipRows}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:800;"><td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td><td style="text-align:center;">${formatNumber(shipTotal)}</td></tr></tfoot></table></div>`;
         }
+        function renderWipPrintSheet() { const sheet = document.getElementById('wipPrintOnlySheet'); if (sheet) sheet.innerHTML = `<div class="wip-a4-paper">${buildWipA4Html()}</div>`; }
+        function openWipA4Preview() { const content = document.getElementById('wipA4PreviewContent'); if (content) content.innerHTML = buildWipA4Html(); renderWipPrintSheet(); document.getElementById('wipA4PreviewModal')?.classList.remove('hidden'); lucide.createIcons(); }
+        function closeWipA4Preview() { document.getElementById('wipA4PreviewModal')?.classList.add('hidden'); }
 
-        function renderWipPrintSheet() {
-            const sheet = document.getElementById('wipPrintOnlySheet');
-            if (!sheet) return;
-            sheet.innerHTML = `<div class="wip-a4-paper">${buildWipA4Html()}</div>`;
-        }
-
-        function openWipA4Preview() {
-            const content = document.getElementById('wipA4PreviewContent');
-            if (content) content.innerHTML = buildWipA4Html();
-            renderWipPrintSheet();
-            document.getElementById('wipA4PreviewModal')?.classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeWipA4Preview() {
-            document.getElementById('wipA4PreviewModal')?.classList.add('hidden');
+        function setStageFilter(stage) {
+            activeStageFilter = stage || 'ALL';
+            document.querySelectorAll('.stage-filter-chip').forEach(btn => {
+                const s = btn.getAttribute('data-stage-filter');
+                if (s === activeStageFilter) btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500';
+                else if (s === '1ST') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+                else if (s === '2ND') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40';
+                else btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700';
+            });
+            renderMobileCards();
         }
 
         function renderMobileCards() {
-            const container = document.getElementById('mobileCardsContainer');
-            if (!container) return;
+            const container = document.getElementById('mobileCardsContainer'); if (!container) return;
             const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
             const grouped = {}; CATEGORY_ORDER.forEach(c => grouped[c] = []);
             (inventory || []).forEach(item => {
+                const is2nd = item.category === 'WAITING REWORK NCP-2ND(600)' || Number(item.lotSize) === 600;
+                if (activeStageFilter === '1ST' && is2nd) return;
+                if (activeStageFilter === '2ND' && !is2nd) return;
                 if (!grouped[item.category]) grouped[item.category] = [];
                 if (!q || (item.partNumber || '').toLowerCase().includes(q) || (item.remark || '').toLowerCase().includes(q)) grouped[item.category].push(item);
             });
@@ -1810,57 +1487,36 @@
                 const isBalanceCat = cat === 'BALANCE QTY';
                 if (!items.length && !isBalanceCat) return '';
                 const catLots = items.reduce((s, i) => s + (parseInt(i.lot, 10) || 0), 0);
-                const balanceAddBtn = isBalanceCat
-                    ? `<button type="button" onclick="openAddBalanceModal()" class="no-print lift-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold shadow transition">+ P/N</button>`
-                    : '';
-                let block = `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${displayTitle}</h2><div class="flex items-center gap-2">${balanceAddBtn}<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
+                const balanceAddBtn = isBalanceCat ? `<button type="button" onclick="openAddBalanceModal()" class="no-print lift-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold shadow transition">+ P/N</button>` : '';
+                let block = `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${escapeHtml(displayTitle)}</h2><div class="flex items-center gap-2">${balanceAddBtn}<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
                 items.forEach(item => {
                     const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
-                    const deleteBtn = isBalanceCat
-                        ? `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition font-extrabold text-xs leading-none" title="Delete Balance">✕</button>`
-                        : `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
-                    const todayStr = getTodayFormatted();
-                    const activeRole = getUserRole();
+                    const deleteBtn = `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
+                    const todayStr = getTodayFormatted(); const activeRole = getUserRole();
                     const renderLastLine = (prefix, rec, side = 'DD') => {
                         if (!rec || !rec.by) return '';
                         const isToday = rec.date === todayStr;
-                        const themeCls = isToday
-                            ? (side === 'AQ'
-                                ? 'bg-blue-500/15 border-blue-500/45 text-blue-200'
-                                : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
-                            : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
-                        return `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
-                                    <span class="truncate">${prefix}: ${rec.by} (${rec.role || '-'}) · ${rec.time || ''} (${rec.delta || ''})</span>
-                                </div>`;
+                        const themeCls = isToday ? (side === 'AQ' ? 'bg-blue-500/15 border-blue-500/45 text-blue-200' : 'bg-rose-500/15 border-rose-500/45 text-rose-200') : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
+                        return `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${escapeHtml(prefix)}: ${escapeHtml(rec.by)} (${escapeHtml(rec.role || '-')}) · ${escapeHtml(rec.time || '')} (${escapeHtml(rec.delta || '')})</span></div>`;
                     };
                     let lastBanner = '';
                     if (activeRole === 'ADMIN' || activeRole === 'VIP') {
                         const ddLine = renderLastLine('DD Last', item.lastDd, 'DD');
                         const aqLine = renderLastLine('AQ Last', item.lastAq, 'AQ');
-                        if (ddLine || aqLine) {
-                            lastBanner = `<div class="space-y-1">${ddLine}${aqLine}</div>`;
-                        } else if (item.lastUpdatedAt && item.lastUpdatedBy) {
+                        if (ddLine || aqLine) lastBanner = `<div class="space-y-1">${ddLine}${aqLine}</div>`;
+                        else if (item.lastUpdatedAt && item.lastUpdatedBy) {
                             const isToday = item.lastUpdatedDate === todayStr;
                             const side = item.lastUpdatedRole === 'AQ' ? 'AQ' : 'DD';
-                            const themeCls = isToday
-                                ? (side === 'AQ'
-                                    ? 'bg-blue-500/15 border-blue-500/45 text-blue-200'
-                                    : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
-                                : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
-                            lastBanner = `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
-                                    <span class="truncate">Last: ${item.lastUpdatedBy} (${item.lastUpdatedRole || '-'}) · ${item.lastUpdatedTime || ''} (${item.lastUpdatedDelta || ''})</span>
-                               </div>`;
+                            const themeCls = isToday ? (side === 'AQ' ? 'bg-blue-500/15 border-blue-500/45 text-blue-200' : 'bg-rose-500/15 border-rose-500/45 text-rose-200') : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
+                            lastBanner = `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">Last: ${escapeHtml(item.lastUpdatedBy)} (${escapeHtml(item.lastUpdatedRole || '-')}) · ${escapeHtml(item.lastUpdatedTime || '')} (${escapeHtml(item.lastUpdatedDelta || '')})</span></div>`;
                         }
-                    } else if (activeRole === 'DD') {
-                        lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
-                    } else if (activeRole === 'AQ') {
-                        lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
-                    }
+                    } else if (activeRole === 'DD') lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
+                    else if (activeRole === 'AQ') lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
+                    const is2ndBadge = item.category === 'WAITING REWORK NCP-2ND(600)' || Number(item.lotSize) === 600;
+                    const stageBadge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${is2ndBadge ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'}">${is2ndBadge ? '2ND (600)' : '1ST (500)'}</span>`;
                     block += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
                         <div class="flex items-start justify-between gap-2">
-                            <div><div class="font-extrabold text-base text-white">${item.partNumber || '(Empty Row)'}</div>
+                            <div><div class="flex items-center gap-2 flex-wrap"><span class="font-extrabold text-base text-white">${escapeHtml(item.partNumber || '(Empty Row)')}</span>${stageBadge}</div>
                             <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
                                 <select onchange="updateField(${item.id}, 'location', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-200">
                                     <option value="" ${item.location === '' ? 'selected' : ''}>Loc: -</option>
@@ -1872,25 +1528,21 @@
                         </div>
                         ${lastBanner}
                         <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-2.5 flex items-center gap-2">
-                            <button type="button" onclick="openAdjustModal(${item.id}, 'DD')" class="lift-btn px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${t('ddAction')}</span></button>
-                            <div class="flex-1 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div><input type="number" inputmode="numeric" value="${item.lot}" onchange="setLot(${item.id}, this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none"></div>
-                            <button type="button" onclick="openAdjustModal(${item.id}, 'AQ')" class="lift-btn px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">AQ<br><span class="text-[10px]">${t('aqAction')}</span></button>
+                            <button type="button" onclick="openAdjustModal(${item.id}, 'DD')" class="lift-btn px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${escapeHtml(t('ddAction'))}</span></button>
+                            <div class="flex-1 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div><input type="number" inputmode="numeric" value="${escapeAttr(item.lot)}" onchange="setLot(${item.id}, this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none"></div>
+                            <button type="button" onclick="openAdjustModal(${item.id}, 'AQ')" class="lift-btn px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">AQ<br><span class="text-[10px]">${escapeHtml(t('aqAction'))}</span></button>
                         </div>
                         <div class="flex items-center gap-2">
-                            <input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="${t('remarkPlaceholder')}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                            <input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="${escapeAttr(t('remarkPlaceholder'))}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
                             ${deleteBtn}
                         </div>
                     </div>`;
                 });
-                block += `</div></div>`;
-                return block;
+                return block + `</div></div>`;
             };
             CATEGORY_ORDER.forEach(cat => {
                 if (cat === "WAITING REWORK NCP-1ST(500)") return;
-                if (cat === "TITANIUM") {
-                    html += renderCategoryBlock("TITANIUM", "WAITING REWORK NCP-1ST(500)");
-                    return;
-                }
+                if (cat === "TITANIUM") { html += renderCategoryBlock("TITANIUM", "WAITING REWORK NCP-1ST(500)"); return; }
                 html += renderCategoryBlock(cat);
             });
             container.innerHTML = html || `<div class="text-center text-slate-400 py-8 text-sm">No matching parts found.</div>`;
@@ -1919,78 +1571,39 @@
             e.preventDefault();
             const val = parseInt(document.getElementById('adjustModalInput').value, 10);
             if (!val || val <= 0 || adjustContext.id === null) return;
-            const id = adjustContext.id;
-            const mode = adjustContext.mode;
-            const delta = mode === 'DD' ? -val : val;
-            const item = inventory.find(i => i.id === id);
-            closeAdjustModal();
-            const todayStr = getTodayFormatted();
-            const lastRec = item ? (mode === 'DD' ? item.lastDd : item.lastAq) : null;
+            const id = adjustContext.id, mode = adjustContext.mode, delta = mode === 'DD' ? -val : val;
+            const item = inventory.find(i => i.id === id); closeAdjustModal();
+            const todayStr = getTodayFormatted(), lastRec = item ? (mode === 'DD' ? item.lastDd : item.lastAq) : null;
             if (lastRec && lastRec.date === todayStr) {
                 pendingDuplicateAdjust = { id, delta };
-                const msg = t('dupMsg')
-                    .replace('{pn}', item.partNumber || '(Empty Row)')
-                    .replace('{user}', lastRec.by || 'User')
-                    .replace('{role}', lastRec.role || mode)
-                    .replace('{time}', lastRec.time || '')
-                    .replace('{delta}', lastRec.delta || '');
-                const tEl = document.getElementById('duplicateWarningTitle'); if (tEl) tEl.textContent = t('dupTitle');
-                const cEl = document.getElementById('duplicateWarningCancelBtn'); if (cEl) cEl.textContent = t('dupCancel');
-                const pEl = document.getElementById('duplicateWarningProceedBtn'); if (pEl) pEl.textContent = t('dupProceed');
-                const txtEl = document.getElementById('duplicateWarningText'); if (txtEl) txtEl.textContent = msg;
-                document.getElementById('duplicateWarningModal')?.classList.remove('hidden');
-                lucide.createIcons();
-                return;
+                syncDuplicateModalLabels();
+                document.getElementById('duplicateWarningText').textContent = t('dupMsg').replace('{pn}', item.partNumber || '(Empty Row)').replace('{user}', lastRec.by || 'User').replace('{role}', lastRec.role || mode).replace('{time}', lastRec.time || '').replace('{delta}', lastRec.delta || '');
+                document.getElementById('duplicateWarningModal')?.classList.remove('hidden'); lucide.createIcons(); return;
             }
             adjustLot(id, delta);
         }
-        function closeDuplicateWarningModal() {
-            pendingDuplicateAdjust = null;
-            document.getElementById('duplicateWarningModal')?.classList.add('hidden');
-        }
-        function confirmDuplicateWarningProceed() {
-            if (!pendingDuplicateAdjust) return closeDuplicateWarningModal();
-            const { id, delta } = pendingDuplicateAdjust;
-            closeDuplicateWarningModal();
-            adjustLot(id, delta);
-        }
+        function closeDuplicateWarningModal() { pendingDuplicateAdjust = null; document.getElementById('duplicateWarningModal')?.classList.add('hidden'); }
+        function confirmDuplicateWarningProceed() { if (!pendingDuplicateAdjust) return closeDuplicateWarningModal(); const { id, delta } = pendingDuplicateAdjust; closeDuplicateWarningModal(); adjustLot(id, delta); }
         function adjustLot(id, delta) {
             const item = inventory.find(i => i.id === id); if (!item) return;
-            const prev = parseInt(item.lot, 10) || 0;
-            const next = Math.max(0, prev + delta);
-            const user = getActiveUser() || { name: 'System', role: 'VIEW' };
-            const nowTs = Date.now();
-            const todayStr = getTodayFormatted();
-            const shortTime = getShortTime();
+            const prev = parseInt(item.lot, 10) || 0, next = Math.max(0, prev + delta);
+            const user = getActiveUser() || { name: 'System', role: 'VIEW' }, nowTs = Date.now(), todayStr = getTodayFormatted(), shortTime = getShortTime();
             const deltaText = `${delta < 0 ? '-' : '+'}${Math.abs(delta)} Lots`;
             const rec = { at: nowTs, date: todayStr, time: shortTime, by: user.name, role: user.role, delta: deltaText };
-            item.lot = next;
-            item.location = delta < 0 ? 'DD' : 'AQ';
-            item.lastUpdatedAt = nowTs;
-            item.lastUpdatedDate = todayStr;
-            item.lastUpdatedBy = user.name;
-            item.lastUpdatedRole = user.role;
-            item.lastUpdatedTime = shortTime;
-            item.lastUpdatedDelta = deltaText;
-            if (delta < 0) item.lastDd = rec;
-            else item.lastAq = rec;
-            renderMobileCards();
-            addAuditLog(item.partNumber, `${delta < 0 ? 'DD Deduct' : 'AQ Add'} ${Math.abs(delta)} (${prev} → ${next})`);
-            showToast(`${item.partNumber}: ${next} Lots`);
+            item.lot = next; item.location = delta < 0 ? 'DD' : 'AQ';
+            item.lastUpdatedAt = nowTs; item.lastUpdatedDate = todayStr; item.lastUpdatedBy = user.name; item.lastUpdatedRole = user.role; item.lastUpdatedTime = shortTime; item.lastUpdatedDelta = deltaText;
+            if (delta < 0) item.lastDd = rec; else item.lastAq = rec;
+            renderMobileCards(); addAuditLog(item.partNumber, `${delta < 0 ? 'DD Deduct' : 'AQ Add'} ${Math.abs(delta)} (${prev} → ${next})`); showToast(`${item.partNumber}: ${next} Lots`);
         }
         function setLot(id, val) { if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot, 10) || 0; const next = Math.max(0, parseInt(val, 10) || 0); item.lot = next; renderMobileCards(); addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`); }
         function updateField(id, field, val) { if (!requirePermission(canEditAdmin(), 'Edit field: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; item[field] = val; renderMobileCards(); addAuditLog(item.partNumber, `Updated ${field}: ${val}`); }
         function openAddRowModal() { if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
         function openAddBalanceModal() {
             if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
-            const catEl = document.getElementById('newPartCategory');
-            const lotEl = document.getElementById('newPartLot');
-            const sizeEl = document.getElementById('newPartLotSize');
-            const locEl = document.getElementById('newPartLocation');
-            if (catEl) catEl.value = 'BALANCE QTY';
-            if (lotEl) lotEl.value = '1';
-            if (sizeEl) sizeEl.value = '';
-            if (locEl) locEl.value = 'AQ';
+            document.getElementById('newPartCategory').value = 'BALANCE QTY';
+            document.getElementById('newPartLot').value = '1';
+            document.getElementById('newPartLotSize').value = '';
+            document.getElementById('newPartLocation').value = 'AQ';
             document.getElementById('addRowModal').classList.remove('hidden');
             setTimeout(() => document.getElementById('newPartNumber')?.focus(), 50);
         }
@@ -1998,9 +1611,8 @@
         function handleAddRow(e) {
             e.preventDefault();
             const category = document.getElementById('newPartCategory').value, partNumber = document.getElementById('newPartNumber').value.trim();
-            if (category === 'BALANCE QTY') {
-                if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
-            } else if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return;
+            if (category === 'BALANCE QTY') { if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return; }
+            else if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return;
             const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value, 10) || 0), lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value, 10) || 1300);
             const location = document.getElementById('newPartLocation').value, remark = document.getElementById('newPartRemark').value.trim();
             if (!partNumber) return;
@@ -2021,21 +1633,20 @@
         function renderPrintTable() {
             const tbody = document.getElementById('printTableBody'); if (!tbody) return;
             let html = '';
+            let rowNo = 0;
             const renderPrintCategory = (cat, displayTitle = cat) => {
                 const items = inventory.filter(i => i.category === cat); if (!items.length) return '';
-                let rows = `<tr class="bg-slate-200 font-extrabold"><td colspan="7" class="px-2 py-1 text-left">${displayTitle}</td></tr>`;
+                let rows = `<tr class="bg-slate-200 font-extrabold"><td colspan="7" class="px-2 py-1 text-left">${escapeHtml(displayTitle)}</td></tr>`;
                 items.forEach(item => {
+                    rowNo += 1;
                     const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
-                    rows += `<tr><td class="text-center font-bold">${cat.slice(0,2)}</td><td class="part-num-cell px-1.5 font-semibold">${item.partNumber || ''}</td><td class="text-center font-bold">${formatNumber(item.lot)}</td><td class="text-center">${item.location || ''}</td><td class="text-center">${formatNumber(item.lotSize)}</td><td class="text-right pr-2 font-bold">${formatNumber(qty)}</td><td class="px-1.5">${item.remark || ''}</td></tr>`;
+                    rows += `<tr><td class="text-center font-bold">${rowNo}</td><td class="part-num-cell px-1.5 font-semibold">${escapeHtml(item.partNumber || '')}</td><td class="text-center font-bold">${formatNumber(item.lot)}</td><td class="text-center">${escapeHtml(item.location || '')}</td><td class="text-center">${formatNumber(item.lotSize)}</td><td class="text-right pr-2 font-bold">${formatNumber(qty)}</td><td class="px-1.5">${escapeHtml(item.remark || '')}</td></tr>`;
                 });
                 return rows;
             };
             CATEGORY_ORDER.forEach(cat => {
                 if (cat === "WAITING REWORK NCP-1ST(500)") return;
-                if (cat === "TITANIUM") {
-                    html += renderPrintCategory("TITANIUM", "WAITING REWORK NCP-1ST(500)");
-                    return;
-                }
+                if (cat === "TITANIUM") { html += renderPrintCategory("TITANIUM", "WAITING REWORK NCP-1ST(500)"); return; }
                 html += renderPrintCategory(cat);
             });
             tbody.innerHTML = html; updateSummaries();
@@ -2046,30 +1657,20 @@
             document.getElementById('vmiPreparedTo').value = vmiState.preparedTo || '';
             document.getElementById('vmiDate').value = vmiState.date || getTodayVmiFormatted();
             const canVmi = canEditVmi();
-            ['vmiShift', 'vmiPreparedTo', 'vmiDate'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.disabled = !canVmi;
-            });
+            ['vmiShift', 'vmiPreparedTo', 'vmiDate'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !canVmi; });
             document.querySelectorAll('#view-vmi button').forEach(btn => {
                 if (btn.getAttribute('onclick')?.includes('printSheet')) return;
-                btn.disabled = !canVmi;
-                btn.classList.toggle('opacity-50', !canVmi);
-                btn.classList.toggle('pointer-events-none', !canVmi);
+                btn.disabled = !canVmi; btn.classList.toggle('opacity-50', !canVmi); btn.classList.toggle('pointer-events-none', !canVmi);
             });
             let html = '';
-            vmiState.aluminiumRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-100 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
-            vmiState.daidoRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td><td class="bg-slate-200 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
+            vmiState.aluminiumRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-100 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`; });
+            vmiState.daidoRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td><td class="bg-slate-200 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`; });
             document.getElementById('vmiMainBody').innerHTML = html;
-            document.getElementById('vmiGroupBody').innerHTML = vmiState.groupRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.groupRows.length}" class="bg-slate-300 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">VMI / IDL GROUP</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('groupRows',${i},'name',this.value)" class="vmi-input w-full px-1.5 py-1 font-bold"></td><td colspan="2" class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('groupRows',${i},'task',this.value)" class="vmi-input w-full px-1.5 py-1 font-semibold leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.task)}</textarea></td></tr>`).join('');
-            document.getElementById('vmiPackingBody').innerHTML = vmiState.packingRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.packingRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">PACKING</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-slate-100 w-20 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('packingRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`).join('');
-            document.getElementById('vmiSupportBody').innerHTML = vmiState.supportRows.map((r,i)=>`<tr><td class="bg-slate-200 font-extrabold text-center w-8 py-1">${r.code}</td><td class="bg-slate-100 font-bold w-48 px-2 py-1">${r.label}</td><td class="bg-white p-0.5"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input w-full px-2 py-1 font-bold uppercase"></td></tr>`).join('');
+            document.getElementById('vmiGroupBody').innerHTML = vmiState.groupRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.groupRows.length}" class="bg-slate-300 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">VMI / IDL GROUP</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('groupRows',${i},'name',this.value)" class="vmi-input w-full px-1.5 py-1 font-bold"></td><td colspan="2" class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('groupRows',${i},'task',this.value)" class="vmi-input w-full px-1.5 py-1 font-semibold leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.task)}</textarea></td></tr>`).join('');
+            document.getElementById('vmiPackingBody').innerHTML = vmiState.packingRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.packingRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">PACKING</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-slate-100 w-20 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('packingRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`).join('');
+            document.getElementById('vmiSupportBody').innerHTML = vmiState.supportRows.map((r,i)=>`<tr><td class="bg-slate-200 font-extrabold text-center w-8 py-1">${escapeHtml(r.code)}</td><td class="bg-slate-100 font-bold w-48 px-2 py-1">${escapeHtml(r.label)}</td><td class="bg-white p-0.5"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input w-full px-2 py-1 font-bold uppercase"></td></tr>`).join('');
             document.getElementById('vmiTakMalBody').innerHTML = vmiState.takMalRows.map((r,i)=>`<tr><td class="bg-slate-100 w-8 py-1"></td><td class="bg-slate-200 w-48 p-0.5"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('takMalRows',${i},'name',this.value)" class="vmi-input w-full px-2 py-1 font-bold"></td><td class="bg-slate-200 p-0.5"><input type="text" value="${escapeAttr(r.remark)}" onchange="updateVmiRow('takMalRows',${i},'remark',this.value)" class="vmi-input w-full px-2 py-1"></td></tr>`).join('');
-            if (!canVmi) {
-                document.querySelectorAll('#view-vmi input, #view-vmi select, #view-vmi textarea').forEach(el => {
-                    el.disabled = true;
-                    el.classList.add('bg-slate-100', 'cursor-not-allowed');
-                });
-            }
+            if (!canVmi) document.querySelectorAll('#view-vmi input, #view-vmi select, #view-vmi textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100', 'cursor-not-allowed'); });
         }
         function updateVmiMeta(f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); vmiState[f] = v; addAuditLog('DD VMI', `Updated ${f}: ${v}`); }
         function updateVmiRow(s, i, f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); if (vmiState[s]?.[i]) { vmiState[s][i][f] = v; addAuditLog('DD VMI', `Updated ${s}[${i}] ${f}`); } }
@@ -2082,80 +1683,32 @@
 
         function normalizePn(pn) { return String(pn || '').trim().toUpperCase(); }
         function getShippedQtyForPn(pn) { const t = normalizePn(pn); if (!t) return 0; return (wipState.shipments || []).reduce((sum, s) => normalizePn(s.pn) === t ? sum + (parseInt(s.qty, 10) || 0) : sum, 0); }
-        function computeDdWip(row) {
-            return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0);
-        }
+        function computeDdWip(row) { return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0); }
         function renderWipSheet() {
             document.getElementById('wipDate').value = wipState.date || getTodayFormatted();
             const canWip = canEditWip();
             let html = '';
             const totals = { awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, effFg: 0, balanceStock: 0, onHand: 0, awRework: 0, ddWip: 0 };
-
             ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
-                html += `<tr class="bg-slate-200 text-slate-900 font-extrabold"><td colspan="10" class="px-2 py-1 text-left">${groupName}</td><td class="p-0.5 text-center no-print"><button type="button" onclick="addWipRow('${escapeAttr(groupName)}')" class="lift-btn px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[9px] font-bold">+ P/N</button></td></tr>`;
+                html += `<tr class="bg-slate-200 text-slate-900 font-extrabold"><td colspan="10" class="px-2 py-1 text-left">${escapeHtml(groupName)}</td><td class="p-0.5 text-center no-print"><button type="button" onclick="addWipRow('${escapeAttr(groupName)}')" class="lift-btn px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[9px] font-bold">+ P/N</button></td></tr>`;
                 wipState.rows.filter(r => r.group === groupName).forEach(row => {
-                    const idx = wipState.rows.findIndex(r => r.sn === row.sn);
-                    const shipped = getShippedQtyForPn(row.pn);
-                    const fgStoreRaw = parseInt(row.fgStore, 10) || 0;
-                    const effFg = Math.max(0, fgStoreRaw - shipped);
-                    const rowWip = computeDdWip(row);
-
-                    totals.awVmi += (parseInt(row.awVmi, 10) || 0);
-                    totals.awPacking += (parseInt(row.awPacking, 10) || 0);
-                    totals.fgWaiting += (parseInt(row.fgWaiting, 10) || 0);
-                    totals.fgStore += fgStoreRaw;
-                    totals.effFg += effFg;
-                    totals.balanceStock += (parseInt(row.balanceStock, 10) || 0);
-                    totals.onHand += (parseInt(row.onHand, 10) || 0);
-                    totals.awRework += (parseInt(row.awRework, 10) || 0);
-                    totals.ddWip += rowWip;
-
+                    const idx = wipState.rows.findIndex(r => r.sn === row.sn), shipped = getShippedQtyForPn(row.pn), fgStoreRaw = parseInt(row.fgStore, 10) || 0, effFg = Math.max(0, fgStoreRaw - shipped), rowWip = computeDdWip(row);
+                    totals.awVmi += (parseInt(row.awVmi, 10) || 0); totals.awPacking += (parseInt(row.awPacking, 10) || 0); totals.fgWaiting += (parseInt(row.fgWaiting, 10) || 0); totals.fgStore += fgStoreRaw; totals.effFg += effFg; totals.balanceStock += (parseInt(row.balanceStock, 10) || 0); totals.onHand += (parseInt(row.onHand, 10) || 0); totals.awRework += (parseInt(row.awRework, 10) || 0); totals.ddWip += rowWip;
                     html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td class="p-0.5"><input type="text" value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awVmi)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awPacking)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgWaiting)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5 bg-emerald-50/70"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgStore)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold text-emerald-900 tabular-nums">${shipped>0?`<div class="no-print text-[8px] text-rose-600 font-bold text-right">-${formatNumber(shipped)} → ${formatNumber(effFg)}</div>`:''}</td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.balanceStock)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.onHand)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awRework)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="text-right font-extrabold px-1.5 bg-slate-100 tabular-nums">${formatNumber(rowWip)}</td><td class="text-center no-print"><button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1">✕</button></td></tr>`;
                 });
             });
             document.getElementById('wipTableBody').innerHTML = html;
-
             const tfoot = document.getElementById('wipTableFoot');
-            if (tfoot) {
-                tfoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold">
-                    <td colspan="2" class="px-2 py-1 text-right uppercase">Total</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awVmi)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awPacking)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.fgWaiting)}</td>
-                    <td class="text-right px-1.5 tabular-nums bg-emerald-100/80">${formatNumber(totals.effFg)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.balanceStock)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.onHand)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awRework)}</td>
-                    <td class="text-right px-1.5 tabular-nums bg-slate-300">${formatNumber(totals.ddWip)}</td>
-                    <td class="no-print"></td>
-                </tr>`;
-            }
-
-            const shipments = wipState.shipments || [];
-            const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
+            if (tfoot) tfoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="2" class="px-2 py-1 text-right uppercase">Total</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awVmi)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awPacking)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.fgWaiting)}</td><td class="text-right px-1.5 tabular-nums bg-emerald-100/80">${formatNumber(totals.effFg)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.balanceStock)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.onHand)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awRework)}</td><td class="text-right px-1.5 tabular-nums bg-slate-300">${formatNumber(totals.ddWip)}</td><td class="no-print"></td></tr>`;
+            const shipments = wipState.shipments || [], shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
             document.getElementById('wipShipmentBody').innerHTML = shipments.map((s, idx) => `<tr class="bg-white text-slate-900"><td class="p-0.5"><input type="text" value="${escapeAttr(s.date)}" onchange="updateShipmentRow(${idx},'date',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.pn)}" onchange="updateShipmentRow(${idx},'pn',this.value)" class="wip-input w-full font-bold uppercase"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.location)}" onchange="updateShipmentRow(${idx},'location',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(s.qty)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${s.qty})" onchange="updateShipmentRow(${idx},'qty',this.value)" class="wip-input w-full text-right font-extrabold tabular-nums"></td><td class="text-center no-print"><button type="button" onclick="deleteShipmentRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1.5">✕</button></td></tr>`).join('');
-
             const shipFoot = document.getElementById('wipShipmentFoot');
-            if (shipFoot) {
-                shipFoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="3" class="px-2 py-1 text-right uppercase">Total Shipped</td><td class="text-right px-1.5 tabular-nums">${formatNumber(shipTotal)}</td><td class="no-print"></td></tr>`;
-            }
+            if (shipFoot) shipFoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="3" class="px-2 py-1 text-right uppercase">Total Shipped</td><td class="text-right px-1.5 tabular-nums">${formatNumber(shipTotal)}</td><td class="no-print"></td></tr>`;
             const addShipBtn = document.getElementById('btnAddShipment');
-            if (addShipBtn) {
-                addShipBtn.disabled = !canWip;
-                addShipBtn.classList.toggle('opacity-40', !canWip);
-                addShipBtn.classList.toggle('pointer-events-none', !canWip);
-            }
+            if (addShipBtn) { addShipBtn.disabled = !canWip; addShipBtn.classList.toggle('opacity-40', !canWip); addShipBtn.classList.toggle('pointer-events-none', !canWip); }
             if (!canWip) {
-                document.querySelectorAll('#view-wip input, #view-wip select, #view-wip textarea').forEach(el => {
-                    el.disabled = true;
-                    el.classList.add('bg-slate-100', 'cursor-not-allowed');
-                });
-                document.querySelectorAll('#view-wip button').forEach(btn => {
-                    const oc = btn.getAttribute('onclick') || '';
-                    if (oc.includes('printSheet') || oc.includes('openWipA4Preview')) return;
-                    btn.disabled = true;
-                    btn.classList.add('opacity-40', 'pointer-events-none');
-                });
+                document.querySelectorAll('#view-wip input, #view-wip select, #view-wip textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100', 'cursor-not-allowed'); });
+                document.querySelectorAll('#view-wip button').forEach(btn => { const oc = btn.getAttribute('onclick') || ''; if (oc.includes('printSheet') || oc.includes('openWipA4Preview')) return; btn.disabled = true; btn.classList.add('opacity-40', 'pointer-events-none'); });
             }
             renderWipPrintSheet();
         }
@@ -2164,49 +1717,28 @@
         function updateWipRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; wipState.rows[i][f] = parseFormattedNumber(v); renderWipSheet(); addAuditLog('DD WIP', `Updated ${wipState.rows[i].pn} ${f} → ${formatNumber(wipState.rows[i][f])}`); }
         function updateWipPn(i,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; const oldPn = wipState.rows[i].pn; wipState.rows[i].pn = String(v||'').trim(); renderWipSheet(); addAuditLog('DD WIP', `Renamed P/N: "${oldPn}" → "${wipState.rows[i].pn}"`); }
         function renumberWipRows() { wipState.rows.forEach((row, idx) => { row.sn = idx + 1; }); }
-        function addWipRow(g) {
-            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
-            const nextSn = wipState.rows.reduce((m, r) => Math.max(m, parseInt(r.sn, 10) || 0), 0) + 1;
-            wipState.rows.push({ sn: nextSn, group: g || 'ALU (WD)', pn: '', awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 });
-            renumberWipRows();
-            renderWipSheet();
-            addAuditLog('DD WIP', `Added P/N row in ${g || 'DD WIP'}`);
-        }
-        function addShipmentRow() {
-            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
-            wipState.shipments.push({ id: 'sh-' + Date.now(), date: getTodayVmiFormatted(), pn: '', location: '', qty: 0 });
-            renderWipSheet();
-            addAuditLog('DD WIP', 'Added new Shipment row (auto-deducts FG Store by P/N)');
-            showToast('Shipment row added');
-        }
+        function addWipRow(g) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; const nextSn = wipState.rows.reduce((m, r) => Math.max(m, parseInt(r.sn, 10) || 0), 0) + 1; wipState.rows.push({ sn: nextSn, group: g || 'ALU (WD)', pn: '', awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 }); renumberWipRows(); renderWipSheet(); addAuditLog('DD WIP', `Added P/N row in ${g || 'DD WIP'}`); }
+        function addShipmentRow() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.shipments.push({ id: 'sh-' + Date.now(), date: getTodayVmiFormatted(), pn: '', location: '', qty: 0 }); renderWipSheet(); addAuditLog('DD WIP', 'Added new Shipment row (auto-deducts FG Store by P/N)'); showToast('Shipment row added'); }
         function updateShipmentRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.shipments[i]) return; wipState.shipments[i][f] = f==='qty'?parseFormattedNumber(v):v; renderWipSheet(); addAuditLog('DD WIP', `Updated shipment[${i}] ${f}`); }
 
         function renderAuditLogs() {
-            const tbody = document.getElementById('auditLogTableBody'), noMsg = document.getElementById('noLogsMessage');
-            if (!tbody) return;
+            const tbody = document.getElementById('auditLogTableBody'), noMsg = document.getElementById('noLogsMessage'); if (!tbody) return;
             if (!auditLogs.length) { tbody.innerHTML = ''; noMsg?.classList.remove('hidden'); return; }
             noMsg?.classList.add('hidden');
-            tbody.innerHTML = auditLogs.slice(0,100).map(l=>`<tr><td class="px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">${l.timestamp}</td><td class="px-4 py-2.5 text-xs font-bold text-slate-800">${l.userName} <span class="text-[10px] text-slate-400">(${l.userRole})</span></td><td class="px-4 py-2.5 text-xs font-bold text-blue-700">${l.partNumber}</td><td class="px-4 py-2.5 text-xs text-slate-700">${l.change}</td></tr>`).join('');
+            tbody.innerHTML = auditLogs.slice(0,100).map(l=>`<tr><td class="px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(l.timestamp)}</td><td class="px-4 py-2.5 text-xs font-bold text-slate-800">${escapeHtml(l.userName)} <span class="text-[10px] text-slate-400">(${escapeHtml(l.userRole)})</span></td><td class="px-4 py-2.5 text-xs font-bold text-blue-700">${escapeHtml(l.partNumber)}</td><td class="px-4 py-2.5 text-xs text-slate-700">${escapeHtml(l.change)}</td></tr>`).join('');
         }
         function clearLogsConfirm() { if (!requirePermission(canEditAdmin(), 'Clear Logs: Admin only')) return; auditLogs = []; renderAuditLogs(); showToast('Audit logs cleared'); }
         function renderUsersManagement() {
             renderPinSettings();
-            const dd = document.getElementById('ddUsersList'), aq = document.getElementById('aqUsersList');
-            const wip = document.getElementById('wipUsersList'), vip = document.getElementById('vipUsersList');
-            const renderList = role => users.filter(u=>u.role===role).map(u=>`<div class="picker-item flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-sm font-bold text-slate-800">${u.name}</span><button type="button" onclick="removeUser('${u.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800">Remove</button></div>`).join('') || `<p class="text-xs text-slate-400">None</p>`;
-            if (dd) dd.innerHTML = renderList('DD');
-            if (aq) aq.innerHTML = renderList('AQ');
-            if (wip) wip.innerHTML = renderList('WIP');
-            if (vip) vip.innerHTML = renderList('VIP');
+            const dd = document.getElementById('ddUsersList'), aq = document.getElementById('aqUsersList'), wip = document.getElementById('wipUsersList'), vip = document.getElementById('vipUsersList');
+            const renderList = role => users.filter(u=>u.role===role).map(u=>`<div class="picker-item flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-sm font-bold text-slate-800">${escapeHtml(u.name)}</span><button type="button" onclick="removeUser('${escapeAttr(u.id)}')" class="text-xs font-bold text-rose-600 hover:text-rose-800">Remove</button></div>`).join('') || `<p class="text-xs text-slate-400">None</p>`;
+            if (dd) dd.innerHTML = renderList('DD'); if (aq) aq.innerHTML = renderList('AQ'); if (wip) wip.innerHTML = renderList('WIP'); if (vip) vip.innerHTML = renderList('VIP');
         }
         function handleAddUser(e) { e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Add User: Admin only')) return; const n = document.getElementById('newUserName').value.trim(), r = document.getElementById('newUserRole').value; if (!n) return; users.push({id:'u-'+Date.now(),name:n,role:r}); document.getElementById('newUserName').value=''; renderUserDropdown(); renderUsersManagement(); addAuditLog('USERS', `Added ${r}: ${n}`); showToast(`Added ${n}`); }
         function removeUser(id) { if (!requirePermission(canEditAdmin(), 'Remove User: Admin only') || id==='u-admin') return; users = users.filter(u=>u.id!==id); if (activeUserId===id) { activeUserId=null; isRoleAuthenticated=false; } renderUserDropdown(); renderUsersManagement(); addAuditLog('USERS', `Removed user ${id}`); }
 
         function switchTab(tabName) {
-            if (tabName === 'users' && getUserRole() === 'VIP') {
-                showToast('VIP View — No access to Manage Users');
-                return;
-            }
+            if (tabName === 'users' && getUserRole() === 'VIP') { showToast('VIP View — No access to Manage Users'); return; }
             ['mobile','report','vmi','wip','logs','users'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.add('hidden');
                 const b = document.getElementById(`tab-${t}`);
@@ -2231,19 +1763,28 @@
             const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate;
             const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
             vmiState.date = getTodayVmiFormatted(); wipState.date = reportDate;
+
+            const cached = loadLocalSnapshotCache();
+            if (cached) {
+                if (typeof cached.appTitle === 'string' && cached.appTitle.trim()) appTitle = cached.appTitle;
+                if (Array.isArray(cached.users) && cached.users.length > 0) users = cached.users;
+                if (cached.pinConfig && typeof cached.pinConfig === 'object') pinConfig = { ...pinConfig, ...cached.pinConfig };
+                if (Array.isArray(cached.inventory) && cached.inventory.length > 0) inventory = cached.inventory;
+                if (Array.isArray(cached.auditLogs)) auditLogs = cached.auditLogs;
+                if (cached.vmiState && typeof cached.vmiState === 'object') vmiState = { ...vmiState, ...cached.vmiState };
+                if (cached.wipState && typeof cached.wipState === 'object') wipState = { ...wipState, ...cached.wipState };
+            }
             try {
+                if (localStorage.getItem(LOCAL_PENDING_KEY)) hasPendingCloudSync = true;
                 const su = sessionStorage.getItem('ncp_session_user');
                 if (su && users.some(u=>u.id===su)) { activeUserId = su; isRoleAuthenticated = true; }
             } catch (_) {}
+
             setLanguage(currentLang); renderAppTitle(); renderUserDropdown(); updateTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement(); checkAppLock(); lucide.createIcons();
-            if (typeof window.initFirebaseSync === 'function') {
-                window.initFirebaseSync();
-            } else {
+            if (typeof window.initFirebaseSync === 'function') window.initFirebaseSync();
+            else {
                 const syncEl = document.getElementById('syncStatus');
-                if (syncEl) {
-                    syncEl.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-slate-600";
-                    syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Offline`;
-                }
+                if (syncEl) { syncEl.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-slate-600"; syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Offline`; }
             }
         };
     </script>
@@ -2267,34 +1808,64 @@
         const stateDocRef = doc(db, "ncp_tracker", "live_state");
 
         function updateSyncBadge(status, isError = false) {
-            const el = document.getElementById("syncStatus");
-            if (!el) return;
+            const el = document.getElementById("syncStatus"); if (!el) return;
             if (isError) { el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30"; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> ${status}`; }
             else if (status === "Live Synced") { el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${status}`; }
             else { el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30"; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> ${status}`; }
         }
 
+        let _pushDebounceTimer = null;
+        let _retryTimer = null;
+        let _retryAttempts = 0;
+
         async function pushToCloud() {
+            saveLocalSnapshotCache();
             try {
                 updateSyncBadge("Saving...");
                 await setDoc(stateDocRef, { appTitle, reportDate, users, pinConfig, inventory, auditLogs, vmiState, wipState, updatedAt: Date.now() });
+                _retryAttempts = 0;
+                clearLocalMutationFlag();
                 updateSyncBadge("Live Synced");
-            } catch (err) { console.error("Firestore save error:", err); updateSyncBadge("Sync Error", true); }
+            } catch (err) {
+                console.error("Firestore save error:", err);
+                markLocalMutation();
+                updateSyncBadge("Offline / Retry", true);
+                _retryAttempts = Math.min(_retryAttempts + 1, 5);
+                clearTimeout(_retryTimer);
+                _retryTimer = setTimeout(() => { pushToCloud(); }, 2000 * _retryAttempts);
+            }
         }
+
+        function schedulePushToCloud(delayMs = 350) {
+            markLocalMutation();
+            saveLocalSnapshotCache();
+            updateSyncBadge("Saving...");
+            clearTimeout(_pushDebounceTimer);
+            _pushDebounceTimer = setTimeout(() => { pushToCloud(); }, delayMs);
+        }
+
+        window.addEventListener('online', () => {
+            if (hasPendingCloudSync) pushToCloud();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden' && hasPendingCloudSync) {
+                clearTimeout(_pushDebounceTimer);
+                pushToCloud();
+            }
+        });
 
         window.initFirebaseSync = function() {
             onSnapshot(stateDocRef, (snap) => {
                 if (snap.exists()) {
                     const data = snap.data() || {};
-                    const todayStr = getTodayFormatted();
-                    const updatedDayStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('en-GB') : null;
-                    const isStaleDay = updatedDayStr && updatedDayStr !== todayStr;
-
+                    if (hasPendingCloudSync && (Date.now() - lastLocalMutationTs) < 4000) {
+                        return;
+                    }
+                    const todayStr = getTodayFormatted(), updatedDayStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('en-GB') : null, isStaleDay = updatedDayStr && updatedDayStr !== todayStr;
                     if (typeof data.appTitle === 'string' && data.appTitle.trim()) appTitle = data.appTitle;
                     reportDate = isStaleDay ? todayStr : (data.reportDate || todayStr);
                     const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate;
                     const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
-
                     if (Array.isArray(data.users) && data.users.length > 0) {
                         users = data.users.map(u => u.id === 'u-admin' ? { ...u, name: 'Admin' } : u);
                         if (!users.some(u => u.id === 'u-vip-view')) users.splice(1, 0, { id: 'u-vip-view', name: 'VIP View', role: 'VIP' });
@@ -2302,43 +1873,24 @@
                         if (activeUserId && !users.some(u => u.id === activeUserId)) { activeUserId = null; isRoleAuthenticated = false; }
                     }
                     if (data.pinConfig && typeof data.pinConfig === 'object') {
-                        const syncedMain = String(data.pinConfig.main || '').replace(/\D/g, '').trim();
-                        const syncedVip = String(data.pinConfig.VIP || '').replace(/\D/g, '').trim();
-                        pinConfig = {
-                            ...pinConfig,
-                            ...data.pinConfig,
-                            main: syncedMain || pinConfig.main || '1234',
-                            VIP: syncedVip || pinConfig.VIP || '7777'
-                        };
+                        pinConfig = { ...pinConfig, ...data.pinConfig, main: String(data.pinConfig.main || '').replace(/\D/g, '').trim() || pinConfig.main || '1234', VIP: String(data.pinConfig.VIP || '').replace(/\D/g, '').trim() || pinConfig.VIP || '7777' };
                     }
                     if (Array.isArray(data.inventory) && data.inventory.length > 0) {
                         inventory = data.inventory.map(item => item.category === "WAITING REWORK NCP-2ND" ? { ...item, category: "WAITING REWORK NCP-2ND(600)" } : item);
-                        if (!inventory.some(item => item.category === "WAITING REWORK NCP-1ST(500)")) {
-                            inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" });
-                        }
+                        if (!inventory.some(item => item.category === "WAITING REWORK NCP-1ST(500)")) inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" });
                     }
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
-                    if (data.vmiState && typeof data.vmiState === 'object') {
-                        const todayVmi = getTodayVmiFormatted();
-                        vmiState = { ...vmiState, ...data.vmiState, date: isStaleDay ? todayVmi : (data.vmiState.date || todayVmi) };
-                    }
-                    if (data.wipState && typeof data.wipState === 'object') {
-                        wipState = {
-                            ...wipState,
-                            ...data.wipState,
-                            rows: Array.isArray(data.wipState.rows) ? data.wipState.rows : wipState.rows,
-                            shipments: Array.isArray(data.wipState.shipments) ? data.wipState.shipments : wipState.shipments,
-                            date: isStaleDay ? todayStr : (data.wipState.date || todayStr)
-                        };
-                    }
+                    if (data.vmiState && typeof data.vmiState === 'object') { const todayVmi = getTodayVmiFormatted(); vmiState = { ...vmiState, ...data.vmiState, date: isStaleDay ? todayVmi : (data.vmiState.date || todayVmi) }; }
+                    if (data.wipState && typeof data.wipState === 'object') { wipState = { ...wipState, ...data.wipState, rows: Array.isArray(data.wipState.rows) ? data.wipState.rows : wipState.rows, shipments: Array.isArray(data.wipState.shipments) ? data.wipState.shipments : wipState.shipments, date: isStaleDay ? todayStr : (data.wipState.date || todayStr) }; }
+                    saveLocalSnapshotCache();
                     renderAppTitle(); renderUserDropdown(); updateTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
                     if (isStaleDay) pushToCloud();
                     updateSyncBadge("Live Synced");
-                } else { pushToCloud(); }
+                } else pushToCloud();
             }, (err) => { console.error("Firestore listen error:", err); updateSyncBadge("Check Rules", true); });
         };
 
-        const wrapSync = (fnName) => { const orig = window[fnName]; if (typeof orig === 'function') window[fnName] = function(...args) { const res = orig.apply(this, args); pushToCloud(); return res; }; };
+        const wrapSync = (fnName) => { const orig = window[fnName]; if (typeof orig === 'function') window[fnName] = function(...args) { const res = orig.apply(this, args); schedulePushToCloud(350); return res; }; };
         ['updateDate','adjustLot','setLot','updateField','handleSaveAppTitle','handleAddUser','removeUser','clearLogsConfirm','handleAddRow','deletePart','handleSavePins','restoreBackupData','updateVmiMeta','updateVmiRow','resetVmiSheetConfirm','syncVmiDateToToday','updateWipDate','updateWipRow','updateWipPn','addWipRow','confirmDeleteWip','addShipmentRow','updateShipmentRow','syncWipDateToToday'].forEach(wrapSync);
         if (document.readyState === "complete" || document.readyState === "interactive") window.initFirebaseSync();
     </script>
