@@ -15,141 +15,56 @@
             background: radial-gradient(circle at top, #0f172a 0%, #060b19 65%, #020617 100%);
             color: #e2e8f0;
         }
-        @media (hover: hover) {
-            .lift-card {
-                transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-            }
-            .lift-card:hover {
-                transform: translateY(-3px) scale(1.008);
-                border-color: rgba(59, 130, 246, 0.55) !important;
-                box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.35), 0 0 0 1px rgba(96, 165, 250, 0.2);
-            }
-            .lift-btn {
-                transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
-            }
-            .lift-btn:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 10px 22px -8px rgba(59, 130, 246, 0.45);
-                filter: brightness(1.06);
-            }
-            .lift-btn:active {
-                transform: translateY(0px) scale(0.97);
-            }
-            .picker-item {
-                transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-            }
-            .picker-item:hover {
-                transform: translateY(-2px) translateX(2px);
-                border-color: rgba(56, 189, 248, 0.65) !important;
-                box-shadow: 0 10px 20px -10px rgba(14, 165, 233, 0.4);
-            }
-        }
-        .lift-card:focus-within {
-            border-color: rgba(56, 189, 248, 0.75) !important;
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 12px 24px -10px rgba(2, 132, 199, 0.35);
-        }
-        .tab-btn {
-            transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-        }
-        .tab-btn:hover {
-            transform: translateY(-1px);
-        }
-
-        /* Print-only A4 sheet is hidden on screen */
-        #wipPrintOnlySheet {
-            display: none;
-        }
-
-        /* A4 Portrait Paper Styling (used in print and in-app A4 preview modal) */
-        .wip-a4-paper {
-            width: 210mm;
-            min-height: 297mm;
-            margin: 0 auto;
-            background: #ffffff;
-            color: #000000;
-            padding: 9mm 7mm 9mm;
-            box-sizing: border-box;
+        #appLockOverlay, #roleGateOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.96);
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
         }
-        .wip-a4-table {
+        #appLockOverlay { z-index: 100; }
+        #roleGateOverlay { z-index: 95; }
+        #appLockOverlay.hidden, #roleGateOverlay.hidden, .hidden {
+            display: none !important;
+        }
+        #appLockOverlay img, #roleGateOverlay img, #factoryLogoImg {
             width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            font-size: 9.8px;
-            color: #000000;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
-        .wip-a4-table th, .wip-a4-table td {
-            border: 1px solid #000000;
-            padding: 5.5px 4px;
-            line-height: 1.25;
-            word-break: break-word;
-            overflow-wrap: anywhere;
-            color: #000000;
+        @media (hover: hover) {
+            .lift-card { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease; }
+            .lift-card:hover { transform: translateY(-3px) scale(1.008); border-color: rgba(59, 130, 246, 0.55) !important; box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.35), 0 0 0 1px rgba(96, 165, 250, 0.2); }
+            .lift-btn { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease; }
+            .lift-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgba(59, 130, 246, 0.45); filter: brightness(1.06); }
+            .lift-btn:active { transform: translateY(0px) scale(0.97); }
+            .picker-item { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease; }
+            .picker-item:hover { transform: translateY(-2px) translateX(2px); border-color: rgba(56, 189, 248, 0.65) !important; box-shadow: 0 10px 20px -10px rgba(14, 165, 233, 0.4); }
         }
-        .wip-a4-table thead th {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 7px 4px;
-            color: #ffffff;
-        }
-        .wip-a4-table tfoot td {
-            font-size: 10.5px;
-            font-weight: 900;
-            padding: 6.5px 4px;
-            color: #000000;
-        }
-        .wip-a4-ship-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            font-size: 9.8px;
-            color: #000000;
-        }
-        .wip-a4-ship-table th, .wip-a4-ship-table td {
-            border: 1px solid #000000;
-            padding: 6px 6px;
-            height: 28px;
-            color: #000000;
-        }
-        .wip-a4-ship-table thead th {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 7px 6px;
-            color: #ffffff;
-        }
-        .wip-a4-ship-table tfoot td {
-            font-size: 10.5px;
-            font-weight: 900;
-            padding: 6.5px 6px;
-            color: #000000;
-        }
-
+        .lift-card:focus-within { border-color: rgba(56, 189, 248, 0.75) !important; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 12px 24px -10px rgba(2, 132, 199, 0.35); }
+        .tab-btn { transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
+        .tab-btn:hover { transform: translateY(-1px); }
+        #wipPrintOnlySheet { display: none; }
+        .wip-a4-paper { width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff; color: #000000; padding: 9mm 7mm 9mm; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; }
+        .wip-a4-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.8px; color: #000000; }
+        .wip-a4-table th, .wip-a4-table td { border: 1px solid #000000; padding: 5.5px 4px; line-height: 1.25; word-break: break-word; overflow-wrap: anywhere; color: #000000; }
+        .wip-a4-table thead th { font-size: 10px; font-weight: 800; padding: 7px 4px; color: #ffffff; }
+        .wip-a4-table tfoot td { font-size: 10.5px; font-weight: 900; padding: 6.5px 4px; color: #000000; }
+        .wip-a4-ship-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.8px; color: #000000; }
+        .wip-a4-ship-table th, .wip-a4-ship-table td { border: 1px solid #000000; padding: 6px 6px; height: 28px; color: #000000; }
+        .wip-a4-ship-table thead th { font-size: 10px; font-weight: 800; padding: 7px 6px; color: #ffffff; }
+        .wip-a4-ship-table tfoot td { font-size: 10.5px; font-weight: 900; padding: 6.5px 6px; color: #000000; }
         @media print {
             @page { size: A4 portrait; margin: 7mm; }
-            body {
-                background: #ffffff !important;
-                color: #000000 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
+            body { background: #ffffff !important; color: #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .no-print { display: none !important; }
-            body.print-mode-wip > *:not(#wipPrintOnlySheet) {
-                display: none !important;
-            }
-            body.print-mode-wip #wipPrintOnlySheet {
-                display: block !important;
-                width: 100% !important;
-            }
-            body.print-mode-wip .wip-a4-paper {
-                width: 100% !important;
-                min-height: auto !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                display: block !important;
-                page-break-inside: avoid !important;
-            }
+            body.print-mode-wip > *:not(#wipPrintOnlySheet) { display: none !important; }
+            body.print-mode-wip #wipPrintOnlySheet { display: block !important; width: 100% !important; }
+            body.print-mode-wip .wip-a4-paper { width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 !important; display: block !important; page-break-inside: avoid !important; }
             body.print-mode-ncp #view-vmi, body.print-mode-ncp #view-wip,
             body.print-mode-vmi #view-report, body.print-mode-vmi #view-wip,
             body.print-mode-wip #view-report, body.print-mode-wip #view-vmi { display: none !important; }
@@ -174,11 +89,8 @@
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden print-mode-ncp">
-
-    <!-- DEDICATED PRINT-ONLY A4 SHEET FOR DD WIP -->
     <div id="wipPrintOnlySheet" aria-hidden="true"></div>
 
-    <!-- IN-APP A4 PREVIEW MODAL FOR DD WIP -->
     <div id="wipA4PreviewModal" class="fixed inset-0 z-[110] bg-slate-950/85 backdrop-blur-sm hidden flex flex-col p-3 sm:p-5 no-print">
         <div class="max-w-5xl w-full mx-auto flex items-center justify-between bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3 mb-3 shrink-0">
             <div>
@@ -189,9 +101,7 @@
                 <button type="button" onclick="printSheet('wip')" class="lift-btn flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
                     <i data-lucide="printer" class="w-4 h-4"></i> Print A4
                 </button>
-                <button type="button" onclick="closeWipA4Preview()" class="lift-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">
-                    Close
-                </button>
+                <button type="button" onclick="closeWipA4Preview()" class="lift-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">Close</button>
             </div>
         </div>
         <div class="flex-1 overflow-auto rounded-2xl bg-slate-800/80 p-3 sm:p-6">
@@ -199,69 +109,102 @@
         </div>
     </div>
 
-    <!-- APP LOCK (MAIN LOGIN PIN) OVERLAY -->
     <div id="appLockOverlay" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto no-print">
-        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs w-full p-6 text-center space-y-5">
-            <div class="mx-auto w-16 h-16 rounded-2xl overflow-hidden border border-slate-700 shadow-lg bg-black">
-                <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/128x128/0f172a/e2e8f0?text=NCP'">
+        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs md:max-w-4xl w-full grid md:grid-cols-2 overflow-hidden">
+            <div class="hidden md:flex flex-col justify-between p-10 bg-gradient-to-br from-blue-950/80 via-slate-900 to-indigo-950/70 border-r border-slate-800">
+                <div class="space-y-4">
+                    <div class="w-16 h-16 rounded-2xl overflow-hidden border border-blue-400/30 shadow-lg bg-black">
+                        <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/128x128/0f172a/e2e8f0?text=NCP'">
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight">NCP - WAITING REWORK DD</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">Real-time AQ &amp; DD lot tracking, DD VMI shift status, DD WIP stock balance, and executive VIP monitoring.</p>
+                </div>
+                <div class="space-y-2.5 text-xs">
+                    <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-emerald-300 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Firebase Live Sync Ready</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 font-semibold">
+                        <span>👑</span>
+                        <span>VIP View · Read-Only Executive Access</span>
+                    </div>
+                </div>
             </div>
-            <div>
-                <h2 id="lockScreenTitle" class="text-lg font-extrabold text-white">NCP - WAITING REWORK DD</h2>
-                <p class="text-xs text-slate-400 mt-1">Enter Main Login PIN to continue</p>
+            <div class="p-6 sm:p-8 md:p-10 flex flex-col justify-center text-center md:text-left space-y-5">
+                <div class="mx-auto md:mx-0 w-16 h-16 md:hidden rounded-2xl overflow-hidden border border-slate-700 shadow-lg bg-black">
+                    <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/128x128/0f172a/e2e8f0?text=NCP'">
+                </div>
+                <div>
+                    <h2 id="lockScreenTitle" class="text-lg md:text-2xl font-extrabold text-white">NCP - WAITING REWORK DD</h2>
+                    <p class="text-xs text-slate-400 mt-1">Enter Main PIN or VIP <span class="text-amber-300 font-semibold">👑</span> View PIN</p>
+                </div>
+                <form onsubmit="submitAppLockPin(event)" class="space-y-3">
+                    <input type="password" id="appLockPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <p id="appLockError" class="hidden text-xs font-semibold text-rose-400">Incorrect PIN. Please try again.</p>
+                    <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg active:scale-95 transition">Unlock App</button>
+                </form>
             </div>
-            <form onsubmit="submitAppLockPin(event)" class="space-y-3">
-                <input type="password" id="appLockPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <p id="appLockError" class="hidden text-xs font-semibold text-rose-400">Incorrect PIN. Please try again.</p>
-                <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg active:scale-95 transition">Unlock App</button>
-            </form>
         </div>
     </div>
 
-    <!-- ROLE / USER LOGIN GATE -->
     <div id="roleGateOverlay" class="fixed inset-0 z-[95] bg-slate-950/95 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto no-print">
-        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-sm w-full p-6 space-y-5">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-700 bg-black shrink-0">
+        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-sm md:max-w-4xl w-full grid md:grid-cols-5 overflow-hidden">
+            <div class="hidden md:flex md:col-span-2 flex-col justify-between p-8 bg-gradient-to-br from-slate-900 via-blue-950/50 to-slate-900 border-r border-slate-800">
+                <div class="space-y-3">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden border border-slate-700 bg-black">
                         <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/88x88/0f172a/e2e8f0?text=NCP'">
                     </div>
-                    <div>
-                        <h2 id="roleGateTitle" class="text-sm font-extrabold text-white leading-tight">NCP - WAITING REWORK DD</h2>
-                        <p class="text-[11px] text-slate-400">Select your account & enter PIN</p>
-                    </div>
+                    <h2 class="text-2xl font-extrabold text-white leading-tight">Select Role</h2>
+                    <p class="text-xs text-slate-300 leading-relaxed">Choose your department role and account to enter the live tracker.</p>
                 </div>
-                <button type="button" onclick="logoutApp()" class="lift-btn p-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock App">
-                    <i data-lucide="lock" class="w-4 h-4"></i>
-                </button>
+                <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200 space-y-1">
+                    <div class="font-extrabold">👑 VIP View</div>
+                    <div class="text-[11px] text-amber-100/80">Read-only access. Both DD &amp; AQ last updates visible; editing locked.</div>
+                </div>
             </div>
-            <form onsubmit="submitRoleGateLogin(event)" class="space-y-3">
-                <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">1. Select Role</label>
-                    <div id="roleGateRoleCards" class="grid grid-cols-2 gap-2"></div>
-                </div>
-                <div id="roleGateUserStep" class="hidden space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label class="block text-[11px] font-bold uppercase text-slate-400">2. Select Account</label>
-                        <button type="button" onclick="backToRoleGateRoles()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">← Change Role</button>
+            <div class="md:col-span-3 p-6 sm:p-8 space-y-5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-11 h-11 md:hidden rounded-xl overflow-hidden border border-slate-700 bg-black shrink-0">
+                            <img src="./logo.jpg" alt="Factory Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/88x88/0f172a/e2e8f0?text=NCP'">
+                        </div>
+                        <div>
+                            <h2 id="roleGateTitle" class="text-sm md:text-lg font-extrabold text-white leading-tight">NCP - WAITING REWORK DD</h2>
+                            <p class="text-[11px] text-slate-400">Select your account &amp; enter PIN</p>
+                        </div>
                     </div>
-                    <div id="roleGateUserCards" class="max-h-52 overflow-y-auto space-y-1.5 pr-0.5"></div>
-                    <select id="roleGateUserSelect" class="hidden"></select>
+                    <button type="button" onclick="logoutApp()" class="lift-btn p-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock App">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </button>
                 </div>
-                <div id="roleGatePinStep" class="hidden space-y-2 pt-1">
-                    <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
-                        <span id="roleGateSelectedSummary" class="text-xs font-extrabold text-white">-</span>
-                        <button type="button" onclick="backToRoleGateUsers()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">Change</button>
+                <form onsubmit="submitRoleGateLogin(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">1. Select Role</label>
+                        <div id="roleGateRoleCards" class="grid grid-cols-2 gap-2"></div>
                     </div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">3. PIN Code</label>
-                    <input type="password" id="roleGatePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <p id="roleGateError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for selected account.</p>
-                    <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg active:scale-95 transition">Login</button>
-                </div>
-            </form>
+                    <div id="roleGateUserStep" class="hidden space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-[11px] font-bold uppercase text-slate-400">2. Select Account</label>
+                            <button type="button" onclick="backToRoleGateRoles()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">← Change Role</button>
+                        </div>
+                        <div id="roleGateUserCards" class="max-h-52 overflow-y-auto space-y-1.5 pr-0.5"></div>
+                        <select id="roleGateUserSelect" class="hidden"></select>
+                    </div>
+                    <div id="roleGatePinStep" class="hidden space-y-2 pt-1">
+                        <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
+                            <span id="roleGateSelectedSummary" class="text-xs font-extrabold text-white">-</span>
+                            <button type="button" onclick="backToRoleGateUsers()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">Change</button>
+                        </div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">3. PIN Code</label>
+                        <input type="password" id="roleGatePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <p id="roleGateError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for selected account.</p>
+                        <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg active:scale-95 transition">Login</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
-    <!-- Top App Header -->
     <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 no-print">
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="flex items-center justify-between">
@@ -272,57 +215,56 @@
                     <div>
                         <h1 id="headerAppTitle" class="font-bold text-base sm:text-lg leading-tight">NCP - WAITING REWORK DD</h1>
                         <div class="flex items-center gap-2">
-                            <p class="text-xs text-slate-400">AQ & DD Live Tracking System</p>
+                            <p class="text-xs text-slate-400">AQ &amp; DD Live Tracking System</p>
                             <span id="syncStatus" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                                Connecting...
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Connecting...
                             </span>
                         </div>
                     </div>
                 </div>
             </div>
-
             <div class="flex items-center gap-2 flex-wrap">
                 <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-[11px] font-bold">
                     <button type="button" onclick="setLanguage('en')" id="lang-en" class="lift-btn px-2 py-1 rounded-lg bg-blue-600 text-white transition-colors">🇬🇧 EN</button>
                     <button type="button" onclick="setLanguage('mm')" id="lang-mm" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">🇲🇲 MM</button>
                     <button type="button" onclick="setLanguage('my')" id="lang-my" class="lift-btn px-2 py-1 rounded-lg text-slate-300 hover:text-white transition-colors">🇲🇾 MY</button>
                 </div>
-
-                <div class="lift-card flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                <div class="lift-card relative flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
                     <i data-lucide="user-circle" class="w-5 h-5 text-blue-400 shrink-0"></i>
-                    <div class="flex flex-col flex-1 min-w-[120px]">
+                    <button type="button" id="activeUserCardBtn" onclick="toggleActiveUserPopover(event)" class="flex flex-col flex-1 min-w-[130px] text-left focus:outline-none">
                         <span id="lblActiveUser" class="text-[10px] text-slate-400 uppercase font-semibold tracking-wider leading-none">Active User</span>
-                        <select id="activeUserSelect" onchange="handleUserChange()" class="bg-transparent text-sm font-semibold text-white focus:outline-none cursor-pointer pr-2 mt-0.5"></select>
-                    </div>
+                        <span id="activeUserDisplayName" class="text-sm font-bold text-white truncate mt-0.5">Select User...</span>
+                    </button>
+                    <select id="activeUserSelect" onchange="handleUserChange()" class="sr-only" tabindex="-1" aria-hidden="true"></select>
                     <span id="activeRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 border border-slate-600 uppercase">LOCKED</span>
                     <button type="button" onclick="logoutApp()" class="lift-btn ml-1 p-1 rounded-lg bg-slate-700/70 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock / Logout">
                         <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                     </button>
+                    <div id="activeUserPopover" class="hidden fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full sm:mt-2 z-50 sm:w-72 bg-slate-900/98 backdrop-blur-md border border-slate-700/90 rounded-2xl shadow-2xl p-2 space-y-1.5 max-h-[70vh] overflow-y-auto">
+                        <div class="px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center justify-between border-b border-slate-800">
+                            <span>Switch Account Card</span>
+                            <span class="text-blue-300">Lock to Switch</span>
+                        </div>
+                        <div id="activeUserCardList" class="space-y-1.5 pt-0.5"></div>
+                    </div>
                 </div>
             </div>
         </div>
-
         <div class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-800">
             <button onclick="switchTab('mobile')" id="tab-mobile" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-blue-500 text-blue-400 whitespace-nowrap transition-colors">
-                <i data-lucide="smartphone" class="w-4 h-4"></i>
-                <span id="lblTabMobile">Update Lots (AQ/DD)</span>
+                <i data-lucide="smartphone" class="w-4 h-4"></i> <span id="lblTabMobile">Update Lots (AQ/DD)</span>
             </button>
             <button onclick="switchTab('vmi')" id="tab-vmi" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                <span id="lblTabVmi">DD VMI</span>
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> <span id="lblTabVmi">DD VMI</span>
             </button>
             <button onclick="switchTab('wip')" id="tab-wip" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="boxes" class="w-4 h-4"></i>
-                <span id="lblTabWip">DD WIP</span>
+                <i data-lucide="boxes" class="w-4 h-4"></i> <span id="lblTabWip">DD WIP</span>
             </button>
             <button onclick="switchTab('logs')" id="tab-logs" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="history" class="w-4 h-4"></i>
-                <span id="lblTabLogs">Audit Log (History)</span>
+                <i data-lucide="history" class="w-4 h-4"></i> <span id="lblTabLogs">Audit Log (History)</span>
             </button>
             <button onclick="switchTab('users')" id="tab-users" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="users" class="w-4 h-4"></i>
-                <span id="lblTabUsers">Manage Users</span>
+                <i data-lucide="users" class="w-4 h-4"></i> <span id="lblTabUsers">Manage Users</span>
             </button>
         </div>
     </header>
@@ -333,7 +275,6 @@
             <span id="toastMsg" class="text-sm font-semibold text-center">Updated successfully</span>
         </div>
 
-        <!-- TAB 1: MOBILE UPDATE VIEW -->
         <section id="view-mobile" class="space-y-5 no-print">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div class="lift-card bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20">
@@ -347,9 +288,7 @@
                 <div class="lift-card col-span-2 sm:col-span-1 bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <p id="lblReportDate" class="text-xs font-semibold text-blue-300/80 uppercase">Report Date</p>
-                        <button type="button" onclick="openDatePicker()" class="lift-btn text-blue-400 hover:text-blue-300 active:scale-95 transition p-1 -m-1 rounded-lg" title="Pick Date">
-                            <i data-lucide="calendar" class="w-4 h-4"></i>
-                        </button>
+                        <button type="button" onclick="openDatePicker()" class="lift-btn text-blue-400 hover:text-blue-300 active:scale-95 transition p-1 -m-1 rounded-lg" title="Pick Date"><i data-lucide="calendar" class="w-4 h-4"></i></button>
                     </div>
                     <div class="relative mt-1">
                         <input type="text" id="reportDateInput" value="25/12/2026" onchange="updateDate(this.value)" class="w-full text-lg font-bold text-white bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -357,7 +296,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="flex flex-col sm:flex-row gap-3">
                 <div class="lift-card relative flex-1 rounded-2xl">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -365,19 +303,15 @@
                     <div id="searchDropdown" class="hidden absolute left-0 right-0 top-full mt-2 z-30 bg-slate-900/98 border border-slate-700 rounded-2xl shadow-2xl max-h-64 overflow-y-auto p-1.5 space-y-1"></div>
                 </div>
                 <button type="button" onclick="openAddRowModal()" class="lift-btn flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span id="lblAddPartBtn">Add New Part / Row</span>
+                    <i data-lucide="plus" class="w-4 h-4"></i> <span id="lblAddPartBtn">Add New Part / Row</span>
                 </button>
                 <button type="button" onclick="openReportAndPrint()" class="lift-btn flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span id="lblPrintNcpBtn">Print A4</span>
+                    <i data-lucide="printer" class="w-4 h-4"></i> <span id="lblPrintNcpBtn">Print A4</span>
                 </button>
             </div>
-
             <div id="mobileCardsContainer" class="space-y-6"></div>
         </section>
 
-        <!-- A4 REPORT VIEW -->
         <section id="view-report" class="hidden space-y-4">
             <div class="flex items-center justify-between bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
                 <div class="flex items-center gap-3">
@@ -393,7 +327,6 @@
                     <i data-lucide="printer" class="w-4 h-4"></i> Print A4
                 </button>
             </div>
-
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-4 sm:p-6 overflow-x-auto">
                 <div class="flex items-center justify-center border-b-2 border-black pb-2 mb-2">
                     <div class="text-center">
@@ -401,7 +334,6 @@
                         <p id="printDateDisplay" class="text-lg font-extrabold tracking-wide">25/12/2026</p>
                     </div>
                 </div>
-
                 <table class="report-table text-xs">
                     <thead>
                         <tr class="bg-slate-800 text-white">
@@ -428,12 +360,11 @@
             </div>
         </section>
 
-        <!-- TAB 2B: DD VMI -->
         <section id="view-vmi" class="hidden space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
                 <div>
                     <h2 class="text-sm sm:text-base font-bold text-white">DD VMI — Shiftly Task Status (Separate A4)</h2>
-                    <p class="text-xs text-slate-400">Independent sheet: Packing (Part + Lot), Visual Operator & TAK MAL (Absent)</p>
+                    <p class="text-xs text-slate-400">Independent sheet: Packing (Part + Lot), Visual Operator &amp; TAK MAI (Absent)</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button type="button" onclick="syncVmiDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">Auto Date (Today)</button>
@@ -443,7 +374,6 @@
                     </button>
                 </div>
             </div>
-
             <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto">
                 <table class="vmi-table text-[11px]">
                     <thead>
@@ -500,11 +430,10 @@
             </div>
         </section>
 
-        <!-- TAB 2C: DD WIP -->
         <section id="view-wip" class="hidden space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
                 <div>
-                    <h2 class="text-sm sm:text-base font-bold text-white">DD WIP — Stock, FG Store & Shipment</h2>
+                    <h2 class="text-sm sm:text-base font-bold text-white">DD WIP — Stock, FG Store &amp; Shipment</h2>
                     <p class="text-xs text-slate-400">Adding a Shipment automatically deducts from FG (store); A4 Print includes all columns up to DD WIP</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
@@ -517,58 +446,58 @@
                     </button>
                 </div>
             </div>
-
-            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto space-y-4">
+            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between border-b-2 border-black pb-1.5">
-                    <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress & FG Store</div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress &amp; FG Store</div>
                     <div class="text-xs font-extrabold">
                         DATE : <input id="wipDate" type="text" onchange="updateWipDate(this.value)" class="wip-input font-extrabold w-28 text-right" placeholder="25/12/2026">
                     </div>
                 </div>
-
-                <table class="wip-table text-[10px]">
-                    <thead>
-                        <tr class="bg-slate-800 text-white font-bold">
-                            <th class="w-8 p-1">S/N</th>
-                            <th class="p-1 text-left min-w-[140px]">P/N</th>
-                            <th class="p-1 text-right">A/W (VMI)</th>
-                            <th class="p-1 text-right">A/W (packing)</th>
-                            <th class="p-1 text-right">(FG) waiting send to store</th>
-                            <th class="p-1 text-right">FG (store)</th>
-                            <th class="p-1 text-right">Balance Stock</th>
-                            <th class="p-1 text-right">On Hand</th>
-                            <th class="p-1 text-right">A.W Rework</th>
-                            <th class="p-1 text-right bg-slate-900">DD WIP</th>
-                            <th class="p-1 w-12 no-print">Del</th>
-                        </tr>
-                    </thead>
-                    <tbody id="wipTableBody"></tbody>
-                    <tfoot id="wipTableFoot"></tfoot>
-                </table>
-
-                <div class="space-y-2 pt-1">
-                    <div class="relative flex items-center justify-center">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border border-slate-900 bg-slate-100 px-6 py-1">SHIPMENT</h3>
-                        <button type="button" onclick="addShipmentRow()" class="lift-btn no-print absolute right-0 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">+ Add Shipment</button>
-                    </div>
-                    <table class="wip-table text-[10px] max-w-2xl mx-auto">
+                <div class="overflow-x-auto">
+                    <table class="wip-table text-[10px]">
                         <thead>
-                            <tr class="bg-slate-700 text-white font-bold">
-                                <th class="p-1 w-24">Date</th>
-                                <th class="p-1 w-32">P/N</th>
-                                <th class="p-1 w-28">Location</th>
-                                <th class="p-1 w-28 text-right">Total Qty(Pcs)</th>
-                                <th class="p-1 w-14 no-print">Del</th>
+                            <tr class="bg-slate-800 text-white font-bold">
+                                <th class="w-8 p-1">S/N</th>
+                                <th class="p-1 text-left min-w-[140px]">P/N</th>
+                                <th class="p-1 text-right">A/W (VMI)</th>
+                                <th class="p-1 text-right">A/W (packing)</th>
+                                <th class="p-1 text-right">(FG) waiting send to store</th>
+                                <th class="p-1 text-right">FG (store)</th>
+                                <th class="p-1 text-right">Balance Stock</th>
+                                <th class="p-1 text-right">On Hand</th>
+                                <th class="p-1 text-right">A.W Rework</th>
+                                <th class="p-1 text-right bg-slate-900">DD WIP</th>
+                                <th class="p-1 w-12 no-print">Del</th>
                             </tr>
                         </thead>
-                        <tbody id="wipShipmentBody"></tbody>
-                        <tfoot id="wipShipmentFoot"></tfoot>
+                        <tbody id="wipTableBody"></tbody>
+                        <tfoot id="wipTableFoot"></tfoot>
                     </table>
+                </div>
+                <div class="space-y-2 pt-2">
+                    <div class="flex items-center justify-between gap-2 px-1">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border border-slate-900 bg-slate-100 px-4 py-1 rounded-md">SHIPMENT</h3>
+                        <button type="button" id="addShipmentBtn" onclick="addShipmentRow()" class="lift-btn no-print px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold whitespace-nowrap shrink-0 shadow transition">+ Add Shipment</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="wip-table text-[10px] max-w-2xl mx-auto">
+                            <thead>
+                                <tr class="bg-slate-700 text-white font-bold">
+                                    <th class="p-1 w-24">Date</th>
+                                    <th class="p-1 w-32">P/N</th>
+                                    <th class="p-1 w-28">Location</th>
+                                    <th class="p-1 w-28 text-right">Total Qty(Pcs)</th>
+                                    <th class="p-1 w-14 no-print">Del</th>
+                                </tr>
+                            </thead>
+                            <tbody id="wipShipmentBody"></tbody>
+                            <tfoot id="wipShipmentFoot"></tfoot>
+                        </table>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 3: AUDIT LOG -->
         <section id="view-logs" class="hidden space-y-4 no-print">
             <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -579,13 +508,13 @@
                     <button type="button" onclick="clearLogsConfirm()" class="lift-btn px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition self-start sm:self-auto">Clear Logs</button>
                 </div>
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                    <table class="w-full text-xs sm:text-sm text-left min-w-[440px]">
+                        <thead class="bg-slate-100 text-[10px] sm:text-xs uppercase text-slate-600">
                             <tr>
-                                <th class="px-4 py-2.5">Timestamp</th>
-                                <th class="px-4 py-2.5">User</th>
-                                <th class="px-4 py-2.5">Part Number</th>
-                                <th class="px-4 py-2.5">Change</th>
+                                <th class="px-2.5 sm:px-4 py-2">Timestamp</th>
+                                <th class="px-2.5 sm:px-4 py-2">User</th>
+                                <th class="px-2.5 sm:px-4 py-2">Part Number</th>
+                                <th class="px-2.5 sm:px-4 py-2">Change</th>
                             </tr>
                         </thead>
                         <tbody id="auditLogTableBody" class="divide-y divide-slate-100"></tbody>
@@ -595,13 +524,10 @@
             </div>
         </section>
 
-        <!-- TAB 4: MANAGE USERS -->
         <section id="view-users" class="hidden space-y-4 no-print">
             <div id="adminTitleSettingsCard" class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
                 <div>
-                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
-                        <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i> App Title Settings (Admin Only)
-                    </h2>
+                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2"><i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i> App Title Settings (Admin Only)</h2>
                     <p class="text-xs text-slate-500 mt-1">Change the main name shown on Header, Login Screen, and Print A4 Report.</p>
                 </div>
                 <form onsubmit="handleSaveAppTitle(event)" class="flex flex-col sm:flex-row gap-2">
@@ -609,15 +535,12 @@
                     <button type="submit" class="lift-btn px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shrink-0">Save Name</button>
                 </form>
             </div>
-
             <div id="adminPinSettingsCard" class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div>
-                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
-                        <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i> PIN Security Settings (Admin Only)
-                    </h2>
+                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i> PIN Security Settings (Admin Only)</h2>
                     <p class="text-xs text-slate-500 mt-1">Only Admin can change the Main Login PIN and Role PINs. Changes sync live across all phones.</p>
                 </div>
-                <form onsubmit="handleSavePins(event)" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <form onsubmit="handleSavePins(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Main Login PIN</label>
                         <input type="text" id="pinMainInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-extrabold text-center tracking-widest">
@@ -638,47 +561,45 @@
                         <label class="block text-[11px] font-bold text-purple-700 mb-1">Abg Min (WIP)</label>
                         <input type="text" id="pinWipInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-purple-200 bg-purple-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
                     </div>
-                    <div class="col-span-2 sm:col-span-5 flex justify-end">
+                    <div>
+                        <label class="block text-[11px] font-bold text-yellow-700 mb-1">👑 VIP PIN</label>
+                        <input type="text" id="pinVipInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-yellow-300 bg-yellow-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
+                    </div>
+                    <div class="col-span-2 sm:col-span-6 flex justify-end">
                         <button type="submit" class="lift-btn px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Save PIN Changes</button>
                     </div>
                 </form>
             </div>
-
-            <!-- BACKUP & RESTORE CARD (ADMIN ONLY) -->
             <div id="adminBackupCard" class="lift-card bg-slate-900/95 border border-slate-700/80 text-white rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
                 <div class="flex items-center gap-2 text-amber-400 font-extrabold text-sm sm:text-base">
-                    <span>💾</span>
-                    <span id="lblBackupTitle">Backup & Restore Data</span>
+                    <span>💾</span> <span id="lblBackupTitle">Backup &amp; Restore Data</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button type="button" onclick="exportBackupJson()" class="lift-btn w-full py-3 px-4 rounded-2xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 transition">
-                        <span>📤</span>
-                        <span id="lblExportBackup">Export Backup (JSON)</span>
+                        <span>📤</span> <span id="lblExportBackup">Export Backup (JSON)</span>
                     </button>
                     <label class="lift-btn w-full py-3 px-4 rounded-2xl bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-400/40 text-indigo-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition text-center">
-                        <span>📥</span>
-                        <span id="lblImportBackup">Restore Backup (JSON)</span>
+                        <span>📥</span> <span id="lblImportBackup">Restore Backup (JSON)</span>
                         <input type="file" id="restoreBackupInput" accept="application/json,.json" onchange="importBackupJson(event)" class="hidden">
                     </label>
                 </div>
             </div>
-
             <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
                 <div>
-                    <h2 id="lblUsersTitle" class="font-bold text-base text-slate-900 flex items-center gap-2">
-                        <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i> Add New Operator / Leader
-                    </h2>
-                    <p id="lblUsersDesc" class="text-xs text-slate-500 mt-1">Admin can add new AQ Operators or DD Leaders here.</p>
+                    <h2 id="lblUsersTitle" class="font-bold text-base text-slate-900 flex items-center gap-2"><i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i> Add New Operator / Leader</h2>
+                    <p id="lblUsersDesc" class="text-xs text-slate-500 mt-1">Admin can add AQ Operators, DD Leaders, DD WIP, or VIP View users here.</p>
                 </div>
                 <form onsubmit="handleAddUser(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <input type="text" id="newUserName" required placeholder="Enter Name (e.g. Kyaw Kyaw)" class="px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <select id="newUserRole" class="px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="DD">DD Leader</option>
                         <option value="AQ">AQ Operator</option>
+                        <option value="WIP">DD WIP (Abg Min)</option>
+                        <option value="VIP">👑 VIP View (Read-Only)</option>
                     </select>
                     <button type="submit" class="lift-btn py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">+ Add User</button>
                 </form>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                     <div class="space-y-2">
                         <h3 class="text-xs font-extrabold uppercase text-amber-700 tracking-wider">DD Leaders</h3>
                         <div id="ddUsersList" class="space-y-2"></div>
@@ -686,6 +607,14 @@
                     <div class="space-y-2">
                         <h3 class="text-xs font-extrabold uppercase text-emerald-700 tracking-wider">AQ Operators</h3>
                         <div id="aqUsersList" class="space-y-2"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-extrabold uppercase text-purple-700 tracking-wider">DD WIP Users</h3>
+                        <div id="wipUsersList" class="space-y-2"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-extrabold uppercase text-yellow-700 tracking-wider">👑 VIP View Users</h3>
+                        <div id="vipUsersList" class="space-y-2"></div>
                     </div>
                 </div>
             </div>
@@ -824,9 +753,9 @@
     <script>
         let currentLang = localStorage.getItem('ncp_lang') || 'en';
         const I18N = {
-            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add new AQ Operators or DD Leaders here.', backupTitle: 'Backup & Restore Data', exportBackup: 'Export Backup (JSON)', importBackup: 'Restore Backup (JSON)', dupTitle: 'Duplicate Warning', dupCancel: 'Cancel', dupProceed: 'Proceed Anyway', dupMsg: '{pn} was already updated by {user} ({role}) today at {time} ({delta}). Are you sure you want to update again?' },
-            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။', backupTitle: 'စာရင်းများ Backup သိမ်းရန် / ပြန်ထည့်ရန်', exportBackup: 'စာရင်း Backup ထုတ်သိမ်းရန်', importBackup: 'Backup စာရင်း ပြန်ထည့်ရန်', dupTitle: 'သတိပေးချက် (Duplicate Warning)', dupCancel: 'မလုပ်တော့ပါ', dupProceed: 'ဆက်လုပ်မယ်', dupMsg: '{pn} ကို {user} ({role}) က ဒီနေ့ {time} က ({delta}) ပြင်ထားပြီးပါပြီ။ ထပ်ပြင်မှာ သေချာပါသလား?' },
-            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ atau Ketua DD baharu di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)', dupTitle: 'Amaran Pendua (Duplicate Warning)', dupCancel: 'Batal', dupProceed: 'Teruskan', dupMsg: '{pn} telah dikemas kini oleh {user} ({role}) hari ini pada {time} ({delta}). Adakah anda pasti mahu mengemas kini lagi?' }
+            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add AQ Operators, DD Leaders, DD WIP, or VIP View users here.', backupTitle: 'Backup & Restore Data', exportBackup: 'Export Backup (JSON)', importBackup: 'Restore Backup (JSON)', dupTitle: 'Duplicate Warning', dupCancel: 'Cancel', dupProceed: 'Proceed Anyway', dupMsg: '{pn} was already updated by {user} ({role}) today at {time} ({delta}). Are you sure you want to update again?' },
+            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator၊ DD Leader၊ DD WIP သို့မဟုတ် VIP View အသုံးပြုသူများကို ဒီမှာ ထည့်နိုင်ပါတယ်။', backupTitle: 'စာရင်းများ Backup သိမ်းရန် / ပြန်ထည့်ရန်', exportBackup: 'စာရင်း Backup ထုတ်သိမ်းရန်', importBackup: 'Backup စာရင်း ပြန်ထည့်ရန်', dupTitle: 'သတိပေးချက် (Duplicate Warning)', dupCancel: 'မလုပ်တော့ပါ', dupProceed: 'ဆက်လုပ်မယ်', dupMsg: '{pn} ကို {user} ({role}) က ဒီနေ့ {time} က ({delta}) ပြင်ထားပြီးပါပြီ။ ထပ်ပြင်မှာ သေချာပါသလား?' },
+            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ, Ketua DD, DD WIP atau VIP View di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)', dupTitle: 'Amaran Pendua (Duplicate Warning)', dupCancel: 'Batal', dupProceed: 'Teruskan', dupMsg: '{pn} telah dikemas kini oleh {user} ({role}) hari ini pada {time} ({delta}). Adakah anda pasti mahu mengemas kini lagi?' }
         };
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
         function setLanguage(lang) {
@@ -860,6 +789,7 @@
 
         let users = [
             { id: 'u-admin', name: 'Admin', role: 'ADMIN' },
+            { id: 'u-vip', name: 'VIP View', role: 'VIP' },
             { id: 'u-wip-abgmin', name: 'Abg Min', role: 'WIP' },
             { id: 'u-dd-1', name: 'ချစ်ဦး', role: 'DD' },
             { id: 'u-dd-2', name: 'Aswad', role: 'DD' },
@@ -868,9 +798,10 @@
             { id: 'u-aq-1', name: 'KAKA SITI', role: 'AQ' },
             { id: 'u-aq-2', name: 'YAYA', role: 'AQ' }
         ];
-        let pinConfig = { main: '1234', ADMIN: '9999', DD: '1111', AQ: '2222', WIP: '3333' };
+        let pinConfig = { main: '1234', ADMIN: '9999', VIP: '7777', DD: '1111', AQ: '2222', WIP: '3333' };
         let activeUserId = null;
         let isRoleAuthenticated = false;
+        let isVipSession = false;
         let selectedGateRole = null;
 
         const CATEGORY_ORDER = [
@@ -921,41 +852,13 @@
         ];
 
         let vmiState = {
-            shift: "MORNING",
-            preparedTo: "ZUL",
-            date: "25-Dec-26",
-            aluminiumRows: [
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" }
-            ],
-            daidoRows: [
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "", lot: "", operator: "" },
-                { partNo: "6599", lot: "1 NCP", operator: "" }
-            ],
-            groupRows: [
-                { name: "1.JUNIZAM", task: "visual room control" },
-                { name: "2.ATIKAH", task: "key in data cleaning line & SFT" },
-                { name: "3.SUNA", task: "key in data visual & SFT" }
-            ],
-            packingRows: [
-                { partNo: "5100", lot: "31", operator: "SUPPORT PACKING - NADZMIN" },
-                { partNo: "", lot: "", operator: "" }
-            ],
-            supportRows: [
-                { code: "A", label: "GO TO DD SUPPORT", person: "SUE" },
-                { code: "B", label: "GO TO C.L SUPPORT", person: "THANDAR" },
-                { code: "C", label: "GO TO CNC SUPPORT", person: "" }
-            ],
-            takMalRows: [
-                { name: "(1)SUNA", remark: "" },
-                { name: "", remark: "" },
-                { name: "", remark: "" },
-                { name: "", remark: "" },
-                { name: "", remark: "" }
-            ]
+            shift: "MORNING", preparedTo: "ZUL", date: "25-Dec-26",
+            aluminiumRows: [{ partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }],
+            daidoRows: [{ partNo: "", lot: "", operator: "" }, { partNo: "", lot: "", operator: "" }, { partNo: "6599", lot: "1 NCP", operator: "" }],
+            groupRows: [{ name: "1.JUNIZAM", task: "visual room control" }, { name: "2.ATIKAH", task: "key in data cleaning line & SFT" }, { name: "3.SUNA", task: "key in data visual & SFT" }],
+            packingRows: [{ partNo: "5100", lot: "31", operator: "SUPPORT PACKING - NADZMIN" }, { partNo: "", lot: "", operator: "" }],
+            supportRows: [{ code: "A", label: "GO TO DD SUPPORT", person: "SUE" }, { code: "B", label: "GO TO C.L SUPPORT", person: "THANDAR" }, { code: "C", label: "GO TO CNC SUPPORT", person: "" }],
+            takMalRows: [{ name: "(1)SUNA", remark: "" }, { name: "", remark: "" }, { name: "", remark: "" }, { name: "", remark: "" }, { name: "", remark: "" }]
         };
 
         let wipState = {
@@ -985,7 +888,49 @@
         };
 
         function getActiveUser() { return users.find(u => u.id === activeUserId) || null; }
-        function getUserRole() { return (getActiveUser() && getActiveUser().role) || 'VIEW'; }
+        function getUserRole() { return isVipSession ? 'VIP' : ((getActiveUser() && getActiveUser().role) || 'VIEW'); }
+
+        function applyVipTabVisibility() {
+            const tabUsers = document.getElementById('tab-users');
+            const isVip = getUserRole() === 'VIP';
+            if (tabUsers) tabUsers.classList.toggle('hidden', isVip);
+            if (isVip && !document.getElementById('view-users')?.classList.contains('hidden')) {
+                switchTab('mobile');
+            }
+        }
+
+        function toggleActiveUserPopover(e) {
+            if (e) e.stopPropagation();
+            const pop = document.getElementById('activeUserPopover');
+            if (!pop) return;
+            renderActiveUserPopoverList();
+            pop.classList.toggle('hidden');
+            lucide.createIcons();
+        }
+        function renderActiveUserPopoverList() {
+            const list = document.getElementById('activeUserCardList');
+            if (!list) return;
+            const roleColors = { ADMIN: 'bg-blue-500/20 text-blue-300 border-blue-500/30', VIP: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/40', WIP: 'bg-purple-500/20 text-purple-300 border-purple-500/30', DD: 'bg-amber-500/20 text-amber-300 border-amber-500/30', AQ: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' };
+            list.innerHTML = users.map(u => {
+                const isCurrent = u.id === activeUserId;
+                return `<button type="button" onclick="logoutApp()" class="picker-item w-full px-3 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition ${isCurrent ? 'bg-blue-600/20 border-blue-500/60 text-white' : 'bg-slate-950/80 border-slate-800 text-slate-200 hover:bg-slate-800'}">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-sm font-bold truncate">${u.role === 'VIP' ? '👑 ' : ''}${u.name}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded border uppercase ${roleColors[u.role] || 'bg-slate-800 text-slate-300 border-slate-700'}">${u.role}</span>
+                        ${isCurrent ? '<i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>' : ''}
+                    </div>
+                </button>`;
+            }).join('');
+        }
+        document.addEventListener('click', (e) => {
+            const pop = document.getElementById('activeUserPopover');
+            const btn = document.getElementById('activeUserCardBtn');
+            if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !btn?.contains(e.target)) {
+                pop.classList.add('hidden');
+            }
+        });
 
         function renderRoleGateSelect() {
             const sel = document.getElementById('roleGateUserSelect');
@@ -1000,7 +945,8 @@
                 { key: 'ADMIN', label: 'ADMIN', sub: 'Full access', accent: 'border-blue-500/40 text-blue-300' },
                 { key: 'DD', label: 'DD', sub: 'Deduct lots', accent: 'border-amber-500/40 text-amber-300' },
                 { key: 'AQ', label: 'AQ', sub: 'Add lots', accent: 'border-emerald-500/40 text-emerald-300' },
-                { key: 'WIP', label: 'WIP', sub: 'DD WIP & stock', accent: 'border-purple-500/40 text-purple-300' }
+                { key: 'WIP', label: 'WIP', sub: 'DD WIP & stock', accent: 'border-purple-500/40 text-purple-300' },
+                { key: 'VIP', label: '👑 VIP View', sub: 'Read-only · All logs', accent: 'border-yellow-400/60 text-yellow-200' }
             ];
 
             roleCards.innerHTML = roles.map(r => {
@@ -1026,55 +972,28 @@
             }
             lucide.createIcons();
         }
-
-        function selectRoleGateRole(roleKey) {
-            selectedGateRole = roleKey;
-            document.getElementById('roleGateError')?.classList.add('hidden');
-            document.getElementById('roleGatePinStep')?.classList.add('hidden');
-            renderRoleGateSelect();
-        }
-
-        function backToRoleGateRoles() {
-            selectedGateRole = null;
-            selResetUser();
-            renderRoleGateSelect();
-        }
-
-        function backToRoleGateUsers() {
-            selResetUser();
-            document.getElementById('roleGatePinStep')?.classList.add('hidden');
-            if (selectedGateRole) renderRoleGateUsersForRole(selectedGateRole);
-        }
-
-        function selResetUser() {
-            const sel = document.getElementById('roleGateUserSelect');
-            if (sel) sel.value = '';
-        }
-
+        function selectRoleGateRole(roleKey) { selectedGateRole = roleKey; document.getElementById('roleGateError')?.classList.add('hidden'); document.getElementById('roleGatePinStep')?.classList.add('hidden'); renderRoleGateSelect(); }
+        function backToRoleGateRoles() { selectedGateRole = null; selResetUser(); renderRoleGateSelect(); }
+        function backToRoleGateUsers() { selResetUser(); document.getElementById('roleGatePinStep')?.classList.add('hidden'); if (selectedGateRole) renderRoleGateUsersForRole(selectedGateRole); }
+        function selResetUser() { const sel = document.getElementById('roleGateUserSelect'); if (sel) sel.value = ''; }
         function renderRoleGateUsersForRole(roleKey) {
             const list = document.getElementById('roleGateUserCards');
             const sel = document.getElementById('roleGateUserSelect');
             if (!list || !sel) return;
             const filtered = users.filter(u => String(u.role || '').toUpperCase() === roleKey);
-            if (!filtered.length) {
-                list.innerHTML = `<div class="text-xs text-slate-400 text-center py-3 bg-slate-950 rounded-2xl border border-slate-800">No users in ${roleKey}</div>`;
-                return;
-            }
+            if (!filtered.length) { list.innerHTML = `<div class="text-xs text-slate-400 text-center py-3 bg-slate-950 rounded-2xl border border-slate-800">No users in ${roleKey}</div>`; return; }
             list.innerHTML = filtered.map(u => {
                 const active = sel.value === u.id;
                 return `<button type="button" onclick="pickRoleGateUser('${u.id}')" class="picker-item w-full px-3.5 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition ${active ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-950/95 border-slate-800 hover:bg-slate-800/80 text-slate-100'}">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="user" class="w-4 h-4 text-slate-300"></i>
-                        </div>
-                        <span class="text-sm font-extrabold truncate">${u.name}</span>
+                        <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0"><i data-lucide="user" class="w-4 h-4 text-slate-300"></i></div>
+                        <span class="text-sm font-extrabold truncate">${u.role === 'VIP' ? '👑 ' : ''}${u.name}</span>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
                 </button>`;
             }).join('');
             lucide.createIcons();
         }
-
         function pickRoleGateUser(userId) {
             const user = users.find(u => u.id === userId);
             if (!user) return;
@@ -1082,7 +1001,7 @@
             if (sel) sel.value = user.id;
             renderRoleGateUsersForRole(selectedGateRole || user.role);
             const summary = document.getElementById('roleGateSelectedSummary');
-            if (summary) summary.textContent = `${user.name} (${user.role})`;
+            if (summary) summary.textContent = `${user.role === 'VIP' ? '👑 ' : ''}${user.name} (${user.role})`;
             document.getElementById('roleGatePinStep')?.classList.remove('hidden');
             document.getElementById('roleGateError')?.classList.add('hidden');
             const pinInput = document.getElementById('roleGatePinInput');
@@ -1097,10 +1016,7 @@
         function canEditWip() { const r = getUserRole(); return r === 'ADMIN' || r === 'WIP'; }
 
         function requirePermission(allowed, msg) {
-            if (!allowed) {
-                showToast(msg || 'View Only — No permission');
-                return false;
-            }
+            if (!allowed) { showToast(msg || 'View Only — No permission'); return false; }
             return true;
         }
 
@@ -1120,27 +1036,19 @@
             document.getElementById('deleteWipModalText').textContent = `Delete shipment ${s.pn || '(Empty)'} (${formatNumber(s.qty)} PCS) & restore FG Store?`;
             document.getElementById('deleteWipModal').classList.remove('hidden');
         }
-        function closeDeleteWipModal() {
-            pendingWipDelete = null;
-            document.getElementById('deleteWipModal').classList.add('hidden');
-        }
+        function closeDeleteWipModal() { pendingWipDelete = null; document.getElementById('deleteWipModal').classList.add('hidden'); }
         function confirmDeleteWip() {
             if (!pendingWipDelete) return closeDeleteWipModal();
             const { type, index } = pendingWipDelete;
             closeDeleteWipModal();
             if (type === 'row') {
                 const r = wipState.rows[index]; if (!r) return;
-                wipState.rows.splice(index, 1);
-                wipState.rows.forEach((row, idx) => row.sn = idx + 1);
-                renderWipSheet();
-                addAuditLog('DD WIP', `Deleted P/N row: ${r.pn || r.sn}`);
-                showToast(`Deleted ${r.pn || `S/N ${r.sn}`}`);
+                wipState.rows.splice(index, 1); wipState.rows.forEach((row, idx) => row.sn = idx + 1);
+                renderWipSheet(); addAuditLog('DD WIP', `Deleted P/N row: ${r.pn || r.sn}`); showToast(`Deleted ${r.pn || `S/N ${r.sn}`}`);
             } else if (type === 'shipment') {
                 const s = wipState.shipments[index]; if (!s) return;
                 wipState.shipments.splice(index, 1);
-                renderWipSheet();
-                addAuditLog('DD WIP', `Deleted shipment ${s.pn} (${formatNumber(s.qty)} PCS)`);
-                showToast('Shipment deleted & FG Store restored');
+                renderWipSheet(); addAuditLog('DD WIP', `Deleted shipment ${s.pn} (${formatNumber(s.qty)} PCS)`); showToast('Shipment deleted & FG Store restored');
             }
         }
 
@@ -1148,16 +1056,15 @@
             const lockOverlay = document.getElementById('appLockOverlay');
             const roleGate = document.getElementById('roleGateOverlay');
             if (!lockOverlay || !roleGate) return;
-            if (localStorage.getItem('ncp_app_unlocked') !== '1') {
-                lockOverlay.classList.remove('hidden'); roleGate.classList.add('hidden'); return;
-            }
+            if (localStorage.getItem('ncp_app_unlocked') !== '1') { lockOverlay.classList.remove('hidden'); roleGate.classList.add('hidden'); return; }
             lockOverlay.classList.add('hidden');
+            if (isVipSession) { roleGate.classList.add('hidden'); applyVipTabVisibility(); return; }
             if (!isRoleAuthenticated || !activeUserId) {
                 renderRoleGateSelect();
                 document.getElementById('roleGateError').classList.add('hidden');
                 document.getElementById('roleGatePinInput').value = '';
                 roleGate.classList.remove('hidden');
-            } else { roleGate.classList.add('hidden'); }
+            } else { roleGate.classList.add('hidden'); applyVipTabVisibility(); }
         }
         function submitAppLockPin(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
@@ -1165,16 +1072,23 @@
             const err = document.getElementById('appLockError');
             const entered = String(input?.value || '').replace(/\D/g, '').trim();
             const mainPin = String((pinConfig && pinConfig.main) || '1234').replace(/\D/g, '').trim() || '1234';
-            if (entered === mainPin || entered === '1234') {
-                try {
-                    localStorage.setItem('ncp_app_unlocked', '1');
-                    sessionStorage.removeItem('ncp_session_user');
-                } catch (_) {}
+            const vipPin = String((pinConfig && pinConfig.VIP) || '7777').replace(/\D/g, '').trim() || '7777';
+            if (entered === vipPin) {
+                try { localStorage.setItem('ncp_app_unlocked', '1'); sessionStorage.setItem('ncp_vip_session', '1'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
+                isVipSession = true; isRoleAuthenticated = false;
+                const vipUser = users.find(u => u.role === 'VIP');
+                activeUserId = vipUser ? vipUser.id : 'u-vip';
                 if (err) err.classList.add('hidden');
                 if (input) input.value = '';
-                isRoleAuthenticated = false;
-                activeUserId = null;
-                selectedGateRole = null;
+                checkAppLock(); renderUserDropdown(); renderMobileCards(); renderVmiSheet(); renderWipSheet();
+                showToast('👑 VIP View Unlocked (Read-Only)');
+                return;
+            }
+            if (entered === mainPin || entered === '1234') {
+                try { localStorage.setItem('ncp_app_unlocked', '1'); sessionStorage.removeItem('ncp_vip_session'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
+                if (err) err.classList.add('hidden');
+                if (input) input.value = '';
+                isVipSession = false; isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null;
                 checkAppLock();
                 showToast('Main PIN OK — Select Role & Account');
             } else {
@@ -1190,103 +1104,71 @@
             const targetUser = users.find(u => u.id === sel.value);
             if (!targetUser) return;
             const roleKey = String(targetUser.role || '').toUpperCase();
-            const defaultPins = { ADMIN: '9999', DD: '1111', AQ: '2222', WIP: '3333' };
+            const defaultPins = { ADMIN: '9999', VIP: '7777', DD: '1111', AQ: '2222', WIP: '3333' };
             const expectedPin = String((pinConfig && pinConfig[roleKey]) || defaultPins[roleKey] || '').trim();
             if ((input.value || '').trim() === expectedPin) {
-                activeUserId = targetUser.id; isRoleAuthenticated = true;
-                try { sessionStorage.setItem('ncp_session_user', activeUserId); } catch (_) {}
+                activeUserId = targetUser.id; isRoleAuthenticated = true; isVipSession = roleKey === 'VIP';
+                try { sessionStorage.setItem('ncp_session_user', activeUserId); if (isVipSession) sessionStorage.setItem('ncp_vip_session', '1'); else sessionStorage.removeItem('ncp_vip_session'); } catch (_) {}
                 err.classList.add('hidden'); input.value = '';
                 document.getElementById('roleGateOverlay').classList.add('hidden');
-                renderUserDropdown(); renderUsersManagement(); renderVmiSheet(); renderWipSheet(); renderMobileCards();
+                applyVipTabVisibility(); renderUserDropdown(); renderUsersManagement(); renderVmiSheet(); renderWipSheet(); renderMobileCards();
                 showToast(`Logged in as ${targetUser.name} (${roleKey})`);
             } else { err.classList.remove('hidden'); input.value = ''; input.focus(); }
         }
         function logoutApp() {
-            try { localStorage.removeItem('ncp_app_unlocked'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
-            isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null;
+            try { localStorage.removeItem('ncp_app_unlocked'); sessionStorage.removeItem('ncp_session_user'); sessionStorage.removeItem('ncp_vip_session'); } catch (_) {}
+            isRoleAuthenticated = false; isVipSession = false; activeUserId = null; selectedGateRole = null;
+            document.getElementById('activeUserPopover')?.classList.add('hidden');
             renderUserDropdown(); checkAppLock(); showToast('App Locked');
         }
         function handleUserChange() { logoutApp(); }
-        function openSearchDropdown() {
-            renderSearchDropdown();
-            document.getElementById('searchDropdown')?.classList.remove('hidden');
-        }
+        function openSearchDropdown() { renderSearchDropdown(); document.getElementById('searchDropdown')?.classList.remove('hidden'); }
 
         function renderSearchDropdown() {
             const dropdown = document.getElementById('searchDropdown');
             const input = document.getElementById('searchInput');
             if (!dropdown || !input) return;
             const q = String(input.value || '').trim().toLowerCase();
-
             const seen = new Map();
             (inventory || []).forEach(item => {
                 const pn = String(item.partNumber || '').trim();
                 if (!pn) return;
                 const key = pn.toLowerCase();
                 if (q && !key.includes(q) && !String(item.category || '').toLowerCase().includes(q)) return;
-                if (!seen.has(key)) {
-                    seen.set(key, { partNumber: pn, category: item.category, totalLot: 0 });
-                }
+                if (!seen.has(key)) seen.set(key, { partNumber: pn, category: item.category, totalLot: 0 });
                 seen.get(key).totalLot += (parseInt(item.lot, 10) || 0);
             });
-
             const list = Array.from(seen.values());
-            if (!list.length) {
-                dropdown.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">No matching Part Number. You can still type to search.</div>`;
-                return;
-            }
-
+            if (!list.length) { dropdown.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">No matching Part Number. You can still type to search.</div>`; return; }
             dropdown.innerHTML = list.map(entry => `<button type="button" onmousedown="event.preventDefault(); selectSearchPart('${escapeAttr(entry.partNumber)}')" class="picker-item w-full px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between gap-2 text-left transition">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                        <i data-lucide="package" class="w-3.5 h-3.5 text-blue-300"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-sm font-extrabold text-white truncate">${entry.partNumber}</div>
-                        <div class="text-[10px] text-slate-400 truncate">${entry.category}</div>
-                    </div>
+                    <div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0"><i data-lucide="package" class="w-3.5 h-3.5 text-blue-300"></i></div>
+                    <div class="min-w-0"><div class="text-sm font-extrabold text-white truncate">${entry.partNumber}</div><div class="text-[10px] text-slate-400 truncate">${entry.category}</div></div>
                 </div>
                 <span class="text-[11px] font-bold text-cyan-300 shrink-0">${formatNumber(entry.totalLot)} Lots</span>
             </button>`).join('');
             lucide.createIcons();
         }
-
-        function selectSearchPart(partNumber) {
-            const input = document.getElementById('searchInput');
-            if (input) input.value = partNumber;
-            renderMobileCards();
-            document.getElementById('searchDropdown')?.classList.add('hidden');
-        }
-
+        function selectSearchPart(partNumber) { const input = document.getElementById('searchInput'); if (input) input.value = partNumber; renderMobileCards(); document.getElementById('searchDropdown')?.classList.add('hidden'); }
         document.addEventListener('click', (e) => {
-            const input = document.getElementById('searchInput');
-            const dropdown = document.getElementById('searchDropdown');
-            if (!input || !dropdown) return;
-            if (!input.contains(e.target) && !dropdown.contains(e.target)) {
-                dropdown.classList.add('hidden');
-            }
+            const input = document.getElementById('searchInput'); const dropdown = document.getElementById('searchDropdown');
+            if (input && dropdown && !input.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.add('hidden');
         });
 
         function renderAppTitle() {
             const titleText = (appTitle || "NCP - WAITING REWORK DD").trim();
-            ['headerAppTitle','lockScreenTitle','roleGateTitle'].forEach(id => {
-                const el = document.getElementById(id); if (el) el.textContent = titleText;
-            });
+            ['headerAppTitle','lockScreenTitle','roleGateTitle'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = titleText; });
             const inputEl = document.getElementById('appTitleInput');
             if (inputEl && document.activeElement !== inputEl) inputEl.value = titleText;
             document.title = titleText;
         }
         function handleSaveAppTitle(e) {
-            e.preventDefault();
-            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
-            const newTitle = (document.getElementById('appTitleInput')?.value || '').trim();
-            if (!newTitle) return;
+            e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Admin only')) return;
+            const newTitle = (document.getElementById('appTitleInput')?.value || '').trim(); if (!newTitle) return;
             appTitle = newTitle; renderAppTitle(); addAuditLog('TITLE', `App title changed to "${appTitle}"`); showToast('App name updated & synced');
         }
         function renderPinSettings() {
-            const titleCard = document.getElementById('adminTitleSettingsCard');
-            const card = document.getElementById('adminPinSettingsCard');
-            const backupCard = document.getElementById('adminBackupCard');
+            const titleCard = document.getElementById('adminTitleSettingsCard'), card = document.getElementById('adminPinSettingsCard'), backupCard = document.getElementById('adminBackupCard');
             if (!canEditAdmin()) { titleCard?.classList.add('hidden'); card?.classList.add('hidden'); backupCard?.classList.add('hidden'); return; }
             titleCard?.classList.remove('hidden'); card?.classList.remove('hidden'); backupCard?.classList.remove('hidden');
             renderAppTitle();
@@ -1295,6 +1177,7 @@
             document.getElementById('pinDdInput').value = pinConfig.DD || '1111';
             document.getElementById('pinAqInput').value = pinConfig.AQ || '2222';
             document.getElementById('pinWipInput').value = pinConfig.WIP || '3333';
+            document.getElementById('pinVipInput').value = pinConfig.VIP || '7777';
         }
         function exportBackupJson() {
             if (!requirePermission(canEditAdmin(), 'Backup: Admin only')) return;
@@ -1303,22 +1186,13 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             const safeDate = String(reportDate || getTodayFormatted()).replace(/\//g, '-');
-            a.href = url;
-            a.download = `NCP-Backup-${safeDate}.json`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-            addAuditLog('BACKUP', `Exported backup file (${a.download})`);
-            showToast('Backup file exported successfully');
+            a.href = url; a.download = `NCP-Backup-${safeDate}.json`;
+            document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+            addAuditLog('BACKUP', `Exported backup file (${a.download})`); showToast('Backup file exported successfully');
         }
         function restoreBackupData(data) {
             if (typeof data.appTitle === 'string' && data.appTitle.trim()) appTitle = data.appTitle;
-            if (data.reportDate) {
-                reportDate = data.reportDate;
-                const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate;
-                const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
-            }
+            if (data.reportDate) { reportDate = data.reportDate; const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate; const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate; }
             if (Array.isArray(data.users) && data.users.length > 0) users = data.users;
             if (data.pinConfig && typeof data.pinConfig === 'object') pinConfig = { ...pinConfig, ...data.pinConfig };
             if (Array.isArray(data.inventory)) inventory = data.inventory;
@@ -1326,67 +1200,57 @@
             if (data.vmiState && typeof data.vmiState === 'object') vmiState = { ...vmiState, ...data.vmiState };
             if (data.wipState && typeof data.wipState === 'object') wipState = { ...wipState, ...data.wipState };
             renderAppTitle(); renderUserDropdown(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
-            addAuditLog('BACKUP', 'Restored full data from Backup JSON');
-            showToast('Backup data restored & synced');
+            addAuditLog('BACKUP', 'Restored full data from Backup JSON'); showToast('Backup data restored & synced');
         }
         function importBackupJson(event) {
             if (!requirePermission(canEditAdmin(), 'Restore: Admin only')) { event.target.value = ''; return; }
-            const file = event.target?.files?.[0];
-            if (!file) return;
+            const file = event.target?.files?.[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = () => {
                 try {
                     const data = JSON.parse(String(reader.result || '{}'));
-                    if (!data || (!Array.isArray(data.inventory) && !data.wipState && !data.vmiState)) {
-                        showToast('Invalid backup file format');
-                        return;
-                    }
+                    if (!data || (!Array.isArray(data.inventory) && !data.wipState && !data.vmiState)) { showToast('Invalid backup file format'); return; }
                     restoreBackupData(data);
-                } catch (err) {
-                    console.error('Restore error:', err);
-                    showToast('Failed to read backup file');
-                } finally {
-                    event.target.value = '';
-                }
+                } catch (err) { console.error('Restore error:', err); showToast('Failed to read backup file'); }
+                finally { event.target.value = ''; }
             };
             reader.readAsText(file);
         }
         function handleSavePins(e) {
-            e.preventDefault();
-            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
+            e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Admin only')) return;
             pinConfig = {
                 main: document.getElementById('pinMainInput').value.trim() || '1234',
                 ADMIN: document.getElementById('pinAdminInput').value.trim() || '9999',
                 DD: document.getElementById('pinDdInput').value.trim() || '1111',
                 AQ: document.getElementById('pinAqInput').value.trim() || '2222',
-                WIP: document.getElementById('pinWipInput').value.trim() || '3333'
+                WIP: document.getElementById('pinWipInput').value.trim() || '3333',
+                VIP: document.getElementById('pinVipInput').value.trim() || '7777'
             };
             addAuditLog('SECURITY', 'Admin updated PIN codes'); showToast('PIN codes saved & synced');
         }
 
         function renderUserDropdown() {
-            const select = document.getElementById('activeUserSelect');
-            const badge = document.getElementById('activeRoleBadge');
+            const select = document.getElementById('activeUserSelect'), badge = document.getElementById('activeRoleBadge'), nameEl = document.getElementById('activeUserDisplayName');
             if (!select) return;
-            select.innerHTML = `<option value="" ${!activeUserId ? 'selected' : ''} disabled class="text-slate-900">Select User...</option>` +
-                users.map(u => `<option value="${u.id}" ${u.id === activeUserId ? 'selected' : ''} class="text-slate-900">${u.name}</option>`).join('');
+            select.innerHTML = `<option value="" ${!activeUserId ? 'selected' : ''} disabled class="text-slate-900">Select User...</option>` + users.map(u => `<option value="${u.id}" ${u.id === activeUserId ? 'selected' : ''} class="text-slate-900">${u.name}</option>`).join('');
             const active = getActiveUser();
+            if (nameEl) nameEl.textContent = active ? (active.role === 'VIP' ? `👑 ${active.name}` : active.name) : 'Select User...';
             if (!badge) return;
             if (!active) { badge.textContent = 'LOCKED'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 border border-slate-600 uppercase'; return; }
-            badge.textContent = active.role;
-            const cls = { DD:'bg-amber-500/20 text-amber-300 border-amber-500/30', AQ:'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', WIP:'bg-purple-500/20 text-purple-300 border-purple-500/30' }[active.role] || 'bg-blue-500/20 text-blue-300 border-blue-500/30';
+            badge.textContent = active.role === 'VIP' ? '👑 VIP' : active.role;
+            const cls = { DD:'bg-amber-500/20 text-amber-300 border-amber-500/30', AQ:'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', WIP:'bg-purple-500/20 text-purple-300 border-purple-500/30', VIP:'bg-yellow-500/20 text-yellow-200 border-yellow-400/40' }[active.role] || 'bg-blue-500/20 text-blue-300 border-blue-500/30';
             badge.className = `text-[10px] font-bold px-2 py-0.5 rounded-md border uppercase ${cls}`;
         }
 
         function getFormattedTimestamp() {
             const now = new Date();
-            const d = String(now.getDate()).padStart(2, '0'), m = String(now.getMonth() + 1).padStart(2, '0'), y = now.getFullYear();
-            let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+            const d = String(now.getDate()).padStart(2,'0'), m = String(now.getMonth()+1).padStart(2,'0'), y = now.getFullYear();
+            let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2,'0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
             return `${d}/${m}/${y} ${h}:${mins} ${ampm}`;
         }
         function getShortTime() {
             const now = new Date();
-            let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+            let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2,'0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
             return `${h}:${mins} ${ampm}`;
         }
         function addAuditLog(partNumber, changeText) {
@@ -1397,37 +1261,20 @@
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').textContent = msg;
-            toast.classList.remove('scale-90', 'opacity-0'); toast.classList.add('scale-100', 'opacity-100');
+            toast.classList.remove('scale-90','opacity-0'); toast.classList.add('scale-100','opacity-100');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => { toast.classList.remove('scale-100', 'opacity-100'); toast.classList.add('scale-90', 'opacity-0'); }, 2200);
+            window._toastTimer = setTimeout(() => { toast.classList.remove('scale-100','opacity-100'); toast.classList.add('scale-90','opacity-0'); }, 2200);
         }
         function formatNumber(num) { return Number(num || 0).toLocaleString('en-US'); }
         function escapeAttr(val) { return String(val || '').replace(/"/g, '&quot;'); }
         function calculateTotals() {
             let totalLot = 0, totalQty = 0;
-            (inventory || []).forEach(item => {
-                const l = parseInt(item.lot, 10) || 0;
-                const s = parseInt(item.lotSize, 10) || 0;
-                totalLot += l; totalQty += (l * s);
-            });
+            (inventory || []).forEach(item => { const l = parseInt(item.lot,10)||0; const s = parseInt(item.lotSize,10)||0; totalLot += l; totalQty += (l*s); });
             return { totalLot, totalQty };
         }
-        function parseFormattedNumber(val) {
-            const cleaned = String(val || '').replace(/[^0-9-]/g, '');
-            const parsed = parseInt(cleaned, 10);
-            return Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
-        }
-        function handleNumericFocus(el) {
-            const raw = parseFormattedNumber(el.value);
-            el.dataset.prevFormatted = el.value;
-            el.value = raw === 0 ? '' : String(raw);
-            if (typeof el.select === 'function') el.select();
-        }
-        function handleNumericBlur(el, fallbackValue) {
-            const raw = String(el.value || '').trim();
-            if (raw === '') { el.value = formatNumber(parseFormattedNumber(fallbackValue)); return; }
-            el.value = formatNumber(parseFormattedNumber(raw));
-        }
+        function parseFormattedNumber(val) { const cleaned = String(val||'').replace(/[^0-9-]/g,''); const parsed = parseInt(cleaned,10); return Number.isNaN(parsed) ? 0 : Math.max(0, parsed); }
+        function handleNumericFocus(el) { const raw = parseFormattedNumber(el.value); el.dataset.prevFormatted = el.value; el.value = raw === 0 ? '' : String(raw); if (typeof el.select === 'function') el.select(); }
+        function handleNumericBlur(el, fallbackValue) { const raw = String(el.value||'').trim(); el.value = raw === '' ? formatNumber(parseFormattedNumber(fallbackValue)) : formatNumber(parseFormattedNumber(raw)); }
         function updateSummaries() {
             const { totalLot, totalQty } = calculateTotals();
             ['summaryTotalLot','printTotalLot'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = formatNumber(totalLot); });
@@ -1437,214 +1284,71 @@
         function getTodayFormatted() { const n = new Date(); return `${String(n.getDate()).padStart(2,'0')}/${String(n.getMonth()+1).padStart(2,'0')}/${n.getFullYear()}`; }
         function getTodayVmiFormatted() { const n = new Date(), m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return `${String(n.getDate()).padStart(2,'0')}-${m[n.getMonth()]}-${String(n.getFullYear()).slice(-2)}`; }
         function syncVmiDateToToday() { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return; vmiState.date = getTodayVmiFormatted(); const el = document.getElementById('vmiDate'); if (el) el.value = vmiState.date; addAuditLog('DD VMI', `Auto date synced to ${vmiState.date}`); showToast(`DD VMI Date: ${vmiState.date}`); }
-        function openDatePicker() {
-            const picker = document.getElementById('reportDatePicker'); if (!picker) return;
-            const p = (reportDate || '').split('/'); if (p.length === 3) picker.value = `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;
-            if (typeof picker.showPicker === 'function') picker.showPicker(); else { picker.focus(); picker.click(); }
-        }
+        function openDatePicker() { const picker = document.getElementById('reportDatePicker'); if (!picker) return; const p = (reportDate||'').split('/'); if (p.length===3) picker.value = `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`; if (typeof picker.showPicker === 'function') picker.showPicker(); else { picker.focus(); picker.click(); } }
         function handleDatePickerChange(isoVal) { if (!isoVal) return; const [y,m,d] = isoVal.split('-'); const f = `${d}/${m}/${y}`; const el = document.getElementById('reportDateInput'); if (el) el.value = f; updateDate(f); }
-        function printSheet(mode) {
-            if (mode === 'wip') renderWipPrintSheet();
-            document.body.classList.remove('print-mode-ncp','print-mode-vmi','print-mode-wip');
-            document.body.classList.add(mode === 'vmi' ? 'print-mode-vmi' : mode === 'wip' ? 'print-mode-wip' : 'print-mode-ncp');
-            window.print();
-        }
+        function printSheet(mode) { if (mode === 'wip') renderWipPrintSheet(); document.body.classList.remove('print-mode-ncp','print-mode-vmi','print-mode-wip'); document.body.classList.add(mode==='vmi'?'print-mode-vmi':mode==='wip'?'print-mode-wip':'print-mode-ncp'); window.print(); }
 
         function buildWipA4Html() {
-            const totals = { awVmi: 0, awPacking: 0, fgWaiting: 0, effFg: 0, balanceStock: 0, onHand: 0, awRework: 0, ddWip: 0 };
+            const totals = { awVmi:0, awPacking:0, fgWaiting:0, effFg:0, balanceStock:0, onHand:0, awRework:0, ddWip:0 };
             let rowsHtml = '';
             ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
                 rowsHtml += `<tr style="background:#e2e8f0;font-weight:800;"><td colspan="10" style="text-align:left;padding:3px 5px;">${groupName}</td></tr>`;
                 wipState.rows.filter(r => r.group === groupName).forEach(row => {
                     const shipped = getShippedQtyForPn(row.pn);
-                    const fgStoreRaw = parseInt(row.fgStore, 10) || 0;
-                    const effFg = Math.max(0, fgStoreRaw - shipped);
+                    const effFg = Math.max(0, (parseInt(row.fgStore,10)||0) - shipped);
                     const rowWip = computeDdWip(row);
-                    totals.awVmi += (parseInt(row.awVmi, 10) || 0);
-                    totals.awPacking += (parseInt(row.awPacking, 10) || 0);
-                    totals.fgWaiting += (parseInt(row.fgWaiting, 10) || 0);
-                    totals.effFg += effFg;
-                    totals.balanceStock += (parseInt(row.balanceStock, 10) || 0);
-                    totals.onHand += (parseInt(row.onHand, 10) || 0);
-                    totals.awRework += (parseInt(row.awRework, 10) || 0);
-                    totals.ddWip += rowWip;
-                    rowsHtml += `<tr>
-                        <td style="text-align:center;font-weight:800;">${row.sn}</td>
-                        <td style="text-align:left;font-weight:800;">${row.pn || ''}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awVmi)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awPacking)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.fgWaiting)}</td>
-                        <td style="text-align:center;font-weight:800;">${formatNumber(effFg)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.balanceStock)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.onHand)}</td>
-                        <td style="text-align:center;font-weight:700;">${formatNumber(row.awRework)}</td>
-                        <td style="text-align:center;font-weight:900;background:#f1f5f9;">${formatNumber(rowWip)}</td>
-                    </tr>`;
+                    totals.awVmi += parseInt(row.awVmi,10)||0; totals.awPacking += parseInt(row.awPacking,10)||0; totals.fgWaiting += parseInt(row.fgWaiting,10)||0;
+                    totals.effFg += effFg; totals.balanceStock += parseInt(row.balanceStock,10)||0; totals.onHand += parseInt(row.onHand,10)||0;
+                    totals.awRework += parseInt(row.awRework,10)||0; totals.ddWip += rowWip;
+                    rowsHtml += `<tr><td style="text-align:center;font-weight:800;">${row.sn}</td><td style="text-align:left;font-weight:800;">${row.pn||''}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.awVmi)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.awPacking)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.fgWaiting)}</td><td style="text-align:center;font-weight:800;">${formatNumber(effFg)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.balanceStock)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.onHand)}</td><td style="text-align:center;font-weight:700;">${formatNumber(row.awRework)}</td><td style="text-align:center;font-weight:900;background:#f1f5f9;">${formatNumber(rowWip)}</td></tr>`;
                 });
             });
-
             const shipments = wipState.shipments || [];
-            const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
-            let shipRows = shipments.map(s => `<tr>
-                <td style="text-align:center;font-weight:700;">${s.date || ''}</td>
-                <td style="text-align:center;font-weight:800;">${s.pn || ''}</td>
-                <td style="text-align:center;font-weight:700;">${s.location || ''}</td>
-                <td style="text-align:center;font-weight:800;">${formatNumber(s.qty)}</td>
-            </tr>`).join('');
-            const blankCount = Math.max(4, 10 - shipments.length);
-            for (let i = 0; i < blankCount; i++) {
-                shipRows += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
-            }
-
-            return `
-                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:7px;text-align:center;">
-                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#0f172a;">DD WIP — WORK IN PROGRESS & FG STORE</div>
-                    <div style="font-size:18px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${wipState.date || getTodayFormatted()}</div>
-                </div>
-                <div>
-                <table class="wip-a4-table">
-                    <thead>
-                        <tr style="background:#1e293b;color:#fff;font-weight:700;">
-                            <th style="width:5%;">S/N</th>
-                            <th style="width:19%;text-align:left;">P/N</th>
-                            <th style="width:8.5%;text-align:right;">A/W (VMI)</th>
-                            <th style="width:9.5%;text-align:right;">A/W (packing)</th>
-                            <th style="width:10.5%;text-align:right;">(FG) waiting</th>
-                            <th style="width:9.5%;text-align:right;">FG (store)</th>
-                            <th style="width:9%;text-align:right;">Balance Stock</th>
-                            <th style="width:9%;text-align:right;">On Hand</th>
-                            <th style="width:9.5%;text-align:right;">A.W Rework</th>
-                            <th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rowsHtml}</tbody>
-                    <tfoot>
-                        <tr style="background:#e2e8f0;font-weight:800;">
-                            <td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td>
-                            <td style="text-align:center;">${formatNumber(totals.awVmi)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.awPacking)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.effFg)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.balanceStock)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.onHand)}</td>
-                            <td style="text-align:center;">${formatNumber(totals.awRework)}</td>
-                            <td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td>
-                        </tr>
-                    </tfoot>
-                </table>
-                </div>
-                <div style="margin-top:12px;padding-bottom:2px;page-break-inside:avoid;">
-                    <div style="text-align:center;font-size:10.5px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div>
-                    <table class="wip-a4-ship-table">
-                        <thead>
-                            <tr style="background:#334155;color:#fff;font-weight:700;">
-                                <th style="width:20%;">Date</th>
-                                <th style="width:32%;">P/N</th>
-                                <th style="width:23%;">Location</th>
-                                <th style="width:25%;text-align:right;">Total Qty(Pcs)</th>
-                            </tr>
-                        </thead>
-                        <tbody>${shipRows}</tbody>
-                        <tfoot>
-                            <tr style="background:#e2e8f0;font-weight:800;">
-                                <td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td>
-                                <td style="text-align:center;">${formatNumber(shipTotal)}</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            `;
+            const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty,10)||0), 0);
+            let shipRows = shipments.map(s => `<tr><td style="text-align:center;font-weight:700;">${s.date||''}</td><td style="text-align:center;font-weight:800;">${s.pn||''}</td><td style="text-align:center;font-weight:700;">${s.location||''}</td><td style="text-align:center;font-weight:800;">${formatNumber(s.qty)}</td></tr>`).join('');
+            for (let i = 0; i < Math.max(4, 10 - shipments.length); i++) shipRows += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
+            return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:7px;text-align:center;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#0f172a;">DD WIP — WORK IN PROGRESS &amp; FG STORE</div><div style="font-size:18px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${wipState.date||getTodayFormatted()}</div></div><table class="wip-a4-table"><thead><tr style="background:#1e293b;color:#fff;font-weight:700;"><th style="width:5%;">S/N</th><th style="width:19%;text-align:left;">P/N</th><th style="width:8.5%;text-align:right;">A/W (VMI)</th><th style="width:9.5%;text-align:right;">A/W (packing)</th><th style="width:10.5%;text-align:right;">(FG) waiting</th><th style="width:9.5%;text-align:right;">FG (store)</th><th style="width:9%;text-align:right;">Balance Stock</th><th style="width:9%;text-align:right;">On Hand</th><th style="width:9.5%;text-align:right;">A.W Rework</th><th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:800;"><td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td><td style="text-align:center;">${formatNumber(totals.awVmi)}</td><td style="text-align:center;">${formatNumber(totals.awPacking)}</td><td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td><td style="text-align:center;">${formatNumber(totals.effFg)}</td><td style="text-align:center;">${formatNumber(totals.balanceStock)}</td><td style="text-align:center;">${formatNumber(totals.onHand)}</td><td style="text-align:center;">${formatNumber(totals.awRework)}</td><td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td></tr></tfoot></table><div style="margin-top:12px;padding-bottom:2px;page-break-inside:avoid;"><div style="text-align:center;font-size:10.5px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div><table class="wip-a4-ship-table"><thead><tr style="background:#334155;color:#fff;font-weight:700;"><th style="width:20%;">Date</th><th style="width:32%;">P/N</th><th style="width:23%;">Location</th><th style="width:25%;text-align:right;">Total Qty(Pcs)</th></tr></thead><tbody>${shipRows}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:800;"><td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td><td style="text-align:center;">${formatNumber(shipTotal)}</td></tr></tfoot></table></div>`;
         }
-
-        function renderWipPrintSheet() {
-            const sheet = document.getElementById('wipPrintOnlySheet');
-            if (!sheet) return;
-            sheet.innerHTML = `<div class="wip-a4-paper">${buildWipA4Html()}</div>`;
-        }
-
-        function openWipA4Preview() {
-            const content = document.getElementById('wipA4PreviewContent');
-            if (content) content.innerHTML = buildWipA4Html();
-            renderWipPrintSheet();
-            document.getElementById('wipA4PreviewModal')?.classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeWipA4Preview() {
-            document.getElementById('wipA4PreviewModal')?.classList.add('hidden');
-        }
+        function renderWipPrintSheet() { const sheet = document.getElementById('wipPrintOnlySheet'); if (sheet) sheet.innerHTML = `<div class="wip-a4-paper">${buildWipA4Html()}</div>`; }
+        function openWipA4Preview() { const content = document.getElementById('wipA4PreviewContent'); if (content) content.innerHTML = buildWipA4Html(); renderWipPrintSheet(); document.getElementById('wipA4PreviewModal')?.classList.remove('hidden'); lucide.createIcons(); }
+        function closeWipA4Preview() { document.getElementById('wipA4PreviewModal')?.classList.add('hidden'); }
 
         function renderMobileCards() {
-            const container = document.getElementById('mobileCardsContainer');
-            if (!container) return;
-            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const container = document.getElementById('mobileCardsContainer'); if (!container) return;
+            const q = (document.getElementById('searchInput')?.value||'').trim().toLowerCase();
             const grouped = {}; CATEGORY_ORDER.forEach(c => grouped[c] = []);
-            (inventory || []).forEach(item => {
-                if (!grouped[item.category]) grouped[item.category] = [];
-                if (!q || (item.partNumber || '').toLowerCase().includes(q) || (item.remark || '').toLowerCase().includes(q)) grouped[item.category].push(item);
-            });
+            (inventory||[]).forEach(item => { if (!grouped[item.category]) grouped[item.category] = []; if (!q || (item.partNumber||'').toLowerCase().includes(q) || (item.remark||'').toLowerCase().includes(q)) grouped[item.category].push(item); });
             let html = '';
             const renderCategoryBlock = (cat, displayTitle = cat) => {
-                const items = grouped[cat] || [];
-                const isBalanceCat = cat === 'BALANCE QTY';
+                const items = grouped[cat] || []; const isBalanceCat = cat === 'BALANCE QTY';
                 if (!items.length && !isBalanceCat) return '';
-                const catLots = items.reduce((s, i) => s + (parseInt(i.lot, 10) || 0), 0);
-                const balanceAddBtn = isBalanceCat
-                    ? `<button type="button" onclick="openAddBalanceModal()" class="no-print lift-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold shadow transition">+ P/N</button>`
-                    : '';
+                const catLots = items.reduce((s,i) => s + (parseInt(i.lot,10)||0), 0);
+                const balanceAddBtn = isBalanceCat ? `<button type="button" onclick="openAddBalanceModal()" class="no-print lift-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold shadow transition">+ P/N</button>` : '';
                 let block = `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${displayTitle}</h2><div class="flex items-center gap-2">${balanceAddBtn}<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
                 items.forEach(item => {
-                    const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
-                    const deleteBtn = isBalanceCat
-                        ? `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition font-extrabold text-xs leading-none" title="Delete Balance">✕</button>`
-                        : `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
-                    const todayStr = getTodayFormatted();
-                    const activeRole = getUserRole();
+                    const qty = (parseInt(item.lot,10)||0) * (parseInt(item.lotSize,10)||0);
+                    const deleteBtn = isBalanceCat ? `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition font-extrabold text-xs leading-none" title="Delete Balance">✕</button>` : `<button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`;
+                    const todayStr = getTodayFormatted(), activeRole = getUserRole();
                     const renderLastLine = (prefix, rec, side = 'DD') => {
                         if (!rec || !rec.by) return '';
                         const isToday = rec.date === todayStr;
-                        const themeCls = isToday
-                            ? (side === 'AQ'
-                                ? 'bg-blue-500/15 border-blue-500/45 text-blue-200'
-                                : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
-                            : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
-                        return `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
-                                    <span class="truncate">${prefix}: ${rec.by} (${rec.role || '-'}) · ${rec.time || ''} (${rec.delta || ''})</span>
-                                </div>`;
+                        const themeCls = isToday ? (side === 'AQ' ? 'bg-blue-500/15 border-blue-500/45 text-blue-200' : 'bg-rose-500/15 border-rose-500/45 text-rose-200') : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
+                        return `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${prefix}: ${rec.by} (${rec.role||'-'}) · ${rec.time||''} (${rec.delta||''})</span></div>`;
                     };
                     let lastBanner = '';
-                    if (activeRole === 'ADMIN') {
-                        const ddLine = renderLastLine('DD Last', item.lastDd, 'DD');
-                        const aqLine = renderLastLine('AQ Last', item.lastAq, 'AQ');
-                        if (ddLine || aqLine) {
-                            lastBanner = `<div class="space-y-1">${ddLine}${aqLine}</div>`;
-                        } else if (item.lastUpdatedAt && item.lastUpdatedBy) {
-                            const isToday = item.lastUpdatedDate === todayStr;
-                            const side = item.lastUpdatedRole === 'AQ' ? 'AQ' : 'DD';
-                            const themeCls = isToday
-                                ? (side === 'AQ'
-                                    ? 'bg-blue-500/15 border-blue-500/45 text-blue-200'
-                                    : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
-                                : 'bg-slate-950/60 border-slate-800/80 text-slate-400';
-                            lastBanner = `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
-                                    <span class="truncate">Last: ${item.lastUpdatedBy} (${item.lastUpdatedRole || '-'}) · ${item.lastUpdatedTime || ''} (${item.lastUpdatedDelta || ''})</span>
-                               </div>`;
-                        }
-                    } else if (activeRole === 'DD') {
-                        lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
-                    } else if (activeRole === 'AQ') {
-                        lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
-                    }
+                    if (activeRole === 'ADMIN' || activeRole === 'VIP') {
+                        const ddLine = renderLastLine('DD Last', item.lastDd, 'DD'), aqLine = renderLastLine('AQ Last', item.lastAq, 'AQ');
+                        if (ddLine || aqLine) lastBanner = `<div class="space-y-1">${ddLine}${aqLine}</div>`;
+                    } else if (activeRole === 'DD') lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
+                    else if (activeRole === 'AQ') lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
                     block += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
                         <div class="flex items-start justify-between gap-2">
-                            <div><div class="font-extrabold text-base text-white">${item.partNumber || '(Empty Row)'}</div>
+                            <div><div class="font-extrabold text-base text-white">${item.partNumber||'(Empty Row)'}</div>
                             <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
                                 <select onchange="updateField(${item.id}, 'location', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-200">
-                                    <option value="" ${item.location === '' ? 'selected' : ''}>Loc: -</option>
-                                    <option value="DD" ${item.location === 'DD' ? 'selected' : ''}>Loc: DD</option>
-                                    <option value="AQ" ${item.location === 'AQ' ? 'selected' : ''}>Loc: AQ</option>
+                                    <option value="" ${item.location===''?'selected':''}>Loc: -</option>
+                                    <option value="DD" ${item.location==='DD'?'selected':''}>Loc: DD</option>
+                                    <option value="AQ" ${item.location==='AQ'?'selected':''}>Loc: AQ</option>
                                 </select><span>Size: ${formatNumber(item.lotSize)}</span>
                             </div></div>
                             <div class="text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Total PCS</div><div class="text-lg font-extrabold text-cyan-400 tabular-nums">${formatNumber(qty)}</div></div>
@@ -1666,10 +1370,7 @@
             };
             CATEGORY_ORDER.forEach(cat => {
                 if (cat === "WAITING REWORK NCP-1ST(500)") return;
-                if (cat === "TITANIUM") {
-                    html += renderCategoryBlock("TITANIUM", "WAITING REWORK NCP-1ST(500)");
-                    return;
-                }
+                if (cat === "TITANIUM") { html += renderCategoryBlock("TITANIUM", "WAITING REWORK NCP-1ST(500)"); return; }
                 html += renderCategoryBlock(cat);
             });
             container.innerHTML = html || `<div class="text-center text-slate-400 py-8 text-sm">No matching parts found.</div>`;
@@ -1684,7 +1385,7 @@
             document.getElementById('adjustModalBadge').textContent = mode;
             document.getElementById('adjustModalBadge').className = isDd ? 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'inline-block text-[10px] font-extrabold px-2 py-0.5 rounded uppercase mb-1 bg-blue-500/20 text-blue-300 border border-blue-500/30';
             document.getElementById('adjustModalTitle').textContent = isDd ? t('ddModalTitle') : t('aqModalTitle');
-            document.getElementById('adjustModalPart').textContent = `Part: ${item.partNumber || '(Empty Row)'}`;
+            document.getElementById('adjustModalPart').textContent = `Part: ${item.partNumber||'(Empty Row)'}`;
             document.getElementById('adjustModalCurrent').textContent = formatNumber(item.lot);
             document.getElementById('adjustModalLabel').textContent = isDd ? t('ddModalLabel') : t('aqModalLabel');
             const btn = document.getElementById('adjustModalSubmitBtn');
@@ -1698,78 +1399,40 @@
             e.preventDefault();
             const val = parseInt(document.getElementById('adjustModalInput').value, 10);
             if (!val || val <= 0 || adjustContext.id === null) return;
-            const id = adjustContext.id;
-            const mode = adjustContext.mode;
-            const delta = mode === 'DD' ? -val : val;
+            const id = adjustContext.id, mode = adjustContext.mode, delta = mode === 'DD' ? -val : val;
             const item = inventory.find(i => i.id === id);
             closeAdjustModal();
-            const todayStr = getTodayFormatted();
-            const lastRec = item ? (mode === 'DD' ? item.lastDd : item.lastAq) : null;
+            const todayStr = getTodayFormatted(), lastRec = item ? (mode === 'DD' ? item.lastDd : item.lastAq) : null;
             if (lastRec && lastRec.date === todayStr) {
                 pendingDuplicateAdjust = { id, delta };
-                const msg = t('dupMsg')
-                    .replace('{pn}', item.partNumber || '(Empty Row)')
-                    .replace('{user}', lastRec.by || 'User')
-                    .replace('{role}', lastRec.role || mode)
-                    .replace('{time}', lastRec.time || '')
-                    .replace('{delta}', lastRec.delta || '');
-                const tEl = document.getElementById('duplicateWarningTitle'); if (tEl) tEl.textContent = t('dupTitle');
-                const cEl = document.getElementById('duplicateWarningCancelBtn'); if (cEl) cEl.textContent = t('dupCancel');
-                const pEl = document.getElementById('duplicateWarningProceedBtn'); if (pEl) pEl.textContent = t('dupProceed');
-                const txtEl = document.getElementById('duplicateWarningText'); if (txtEl) txtEl.textContent = msg;
+                document.getElementById('duplicateWarningText').textContent = t('dupMsg').replace('{pn}', item.partNumber||'(Empty Row)').replace('{user}', lastRec.by||'User').replace('{role}', lastRec.role||mode).replace('{time}', lastRec.time||'').replace('{delta}', lastRec.delta||'');
                 document.getElementById('duplicateWarningModal')?.classList.remove('hidden');
-                lucide.createIcons();
-                return;
+                lucide.createIcons(); return;
             }
             adjustLot(id, delta);
         }
-        function closeDuplicateWarningModal() {
-            pendingDuplicateAdjust = null;
-            document.getElementById('duplicateWarningModal')?.classList.add('hidden');
-        }
-        function confirmDuplicateWarningProceed() {
-            if (!pendingDuplicateAdjust) return closeDuplicateWarningModal();
-            const { id, delta } = pendingDuplicateAdjust;
-            closeDuplicateWarningModal();
-            adjustLot(id, delta);
-        }
+        function closeDuplicateWarningModal() { pendingDuplicateAdjust = null; document.getElementById('duplicateWarningModal')?.classList.add('hidden'); }
+        function confirmDuplicateWarningProceed() { if (!pendingDuplicateAdjust) return closeDuplicateWarningModal(); const { id, delta } = pendingDuplicateAdjust; closeDuplicateWarningModal(); adjustLot(id, delta); }
         function adjustLot(id, delta) {
             const item = inventory.find(i => i.id === id); if (!item) return;
-            const prev = parseInt(item.lot, 10) || 0;
-            const next = Math.max(0, prev + delta);
+            const prev = parseInt(item.lot,10)||0, next = Math.max(0, prev + delta);
             const user = getActiveUser() || { name: 'System', role: 'VIEW' };
-            const nowTs = Date.now();
-            const todayStr = getTodayFormatted();
-            const shortTime = getShortTime();
-            const deltaText = `${delta < 0 ? '-' : '+'}${Math.abs(delta)} Lots`;
+            const nowTs = Date.now(), todayStr = getTodayFormatted(), shortTime = getShortTime(), deltaText = `${delta<0?'-':'+'}${Math.abs(delta)} Lots`;
             const rec = { at: nowTs, date: todayStr, time: shortTime, by: user.name, role: user.role, delta: deltaText };
-            item.lot = next;
-            item.location = delta < 0 ? 'DD' : 'AQ';
-            item.lastUpdatedAt = nowTs;
-            item.lastUpdatedDate = todayStr;
-            item.lastUpdatedBy = user.name;
-            item.lastUpdatedRole = user.role;
-            item.lastUpdatedTime = shortTime;
-            item.lastUpdatedDelta = deltaText;
-            if (delta < 0) item.lastDd = rec;
-            else item.lastAq = rec;
-            renderMobileCards();
-            addAuditLog(item.partNumber, `${delta < 0 ? 'DD Deduct' : 'AQ Add'} ${Math.abs(delta)} (${prev} → ${next})`);
-            showToast(`${item.partNumber}: ${next} Lots`);
+            item.lot = next; item.location = delta < 0 ? 'DD' : 'AQ';
+            item.lastUpdatedAt = nowTs; item.lastUpdatedDate = todayStr; item.lastUpdatedBy = user.name; item.lastUpdatedRole = user.role; item.lastUpdatedTime = shortTime; item.lastUpdatedDelta = deltaText;
+            if (delta < 0) item.lastDd = rec; else item.lastAq = rec;
+            renderMobileCards(); addAuditLog(item.partNumber, `${delta<0?'DD Deduct':'AQ Add'} ${Math.abs(delta)} (${prev} → ${next})`); showToast(`${item.partNumber}: ${next} Lots`);
         }
-        function setLot(id, val) { if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot, 10) || 0; const next = Math.max(0, parseInt(val, 10) || 0); item.lot = next; renderMobileCards(); addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`); }
+        function setLot(id, val) { if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot,10)||0, next = Math.max(0, parseInt(val,10)||0); item.lot = next; renderMobileCards(); addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`); }
         function updateField(id, field, val) { if (!requirePermission(canEditAdmin(), 'Edit field: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; item[field] = val; renderMobileCards(); addAuditLog(item.partNumber, `Updated ${field}: ${val}`); }
         function openAddRowModal() { if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
         function openAddBalanceModal() {
             if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
-            const catEl = document.getElementById('newPartCategory');
-            const lotEl = document.getElementById('newPartLot');
-            const sizeEl = document.getElementById('newPartLotSize');
-            const locEl = document.getElementById('newPartLocation');
-            if (catEl) catEl.value = 'BALANCE QTY';
-            if (lotEl) lotEl.value = '1';
-            if (sizeEl) sizeEl.value = '';
-            if (locEl) locEl.value = 'AQ';
+            document.getElementById('newPartCategory').value = 'BALANCE QTY';
+            document.getElementById('newPartLot').value = '1';
+            document.getElementById('newPartLotSize').value = '';
+            document.getElementById('newPartLocation').value = 'AQ';
             document.getElementById('addRowModal').classList.remove('hidden');
             setTimeout(() => document.getElementById('newPartNumber')?.focus(), 50);
         }
@@ -1777,13 +1440,12 @@
         function handleAddRow(e) {
             e.preventDefault();
             const category = document.getElementById('newPartCategory').value, partNumber = document.getElementById('newPartNumber').value.trim();
-            if (category === 'BALANCE QTY') {
-                if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
-            } else if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return;
-            const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value, 10) || 0), lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value, 10) || 1300);
+            if (category === 'BALANCE QTY') { if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return; }
+            else if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return;
+            const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value,10)||0), lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value,10)||1300);
             const location = document.getElementById('newPartLocation').value, remark = document.getElementById('newPartRemark').value.trim();
             if (!partNumber) return;
-            inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category, partNumber, lot, location, lotSize, remark });
+            inventory.push({ id: inventory.reduce((m,i)=>Math.max(m,i.id||0),0)+1, category, partNumber, lot, location, lotSize, remark });
             document.getElementById('newPartNumber').value = ''; document.getElementById('newPartRemark').value = '';
             closeAddRowModal(); renderMobileCards(); addAuditLog(partNumber, `Added new part (${category}, ${lot} Lots)`); showToast(`Added ${partNumber}`);
         }
@@ -1791,10 +1453,10 @@
             const item = inventory.find(i => i.id === id); if (!item) return;
             const allowed = item.category === 'BALANCE QTY' ? canEditBalance() : canEditAdmin();
             if (!requirePermission(allowed, item.category === 'BALANCE QTY' ? 'BALANCE QTY: AQ / Admin only' : 'Delete Part: Admin only')) return;
-            pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${item.category}?`; document.getElementById('deletePartModal').classList.remove('hidden');
+            pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber||'(Empty Row)'}" from ${item.category}?`; document.getElementById('deletePartModal').classList.remove('hidden');
         }
         function closeDeletePartModal() { pendingDeletePartId = null; document.getElementById('deletePartModal').classList.add('hidden'); }
-        function deletePart(id) { const idx = inventory.findIndex(i => i.id === id); if (idx === -1) return; const removed = inventory[idx]; inventory.splice(idx, 1); renderMobileCards(); addAuditLog(removed.partNumber, `Deleted part from ${removed.category}`); showToast(`Deleted ${removed.partNumber}`); }
+        function deletePart(id) { const idx = inventory.findIndex(i => i.id === id); if (idx === -1) return; const removed = inventory[idx]; inventory.splice(idx,1); renderMobileCards(); addAuditLog(removed.partNumber, `Deleted part from ${removed.category}`); showToast(`Deleted ${removed.partNumber}`); }
         function confirmDeletePart() { if (pendingDeletePartId !== null) deletePart(pendingDeletePartId); closeDeletePartModal(); }
 
         function renderPrintTable() {
@@ -1803,20 +1465,10 @@
             const renderPrintCategory = (cat, displayTitle = cat) => {
                 const items = inventory.filter(i => i.category === cat); if (!items.length) return '';
                 let rows = `<tr class="bg-slate-200 font-extrabold"><td colspan="7" class="px-2 py-1 text-left">${displayTitle}</td></tr>`;
-                items.forEach(item => {
-                    const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0);
-                    rows += `<tr><td class="text-center font-bold">${cat.slice(0,2)}</td><td class="part-num-cell px-1.5 font-semibold">${item.partNumber || ''}</td><td class="text-center font-bold">${formatNumber(item.lot)}</td><td class="text-center">${item.location || ''}</td><td class="text-center">${formatNumber(item.lotSize)}</td><td class="text-right pr-2 font-bold">${formatNumber(qty)}</td><td class="px-1.5">${item.remark || ''}</td></tr>`;
-                });
+                items.forEach(item => { const qty = (parseInt(item.lot,10)||0)*(parseInt(item.lotSize,10)||0); rows += `<tr><td class="text-center font-bold">${cat.slice(0,2)}</td><td class="part-num-cell px-1.5 font-semibold">${item.partNumber||''}</td><td class="text-center font-bold">${formatNumber(item.lot)}</td><td class="text-center">${item.location||''}</td><td class="text-center">${formatNumber(item.lotSize)}</td><td class="text-right pr-2 font-bold">${formatNumber(qty)}</td><td class="px-1.5">${item.remark||''}</td></tr>`; });
                 return rows;
             };
-            CATEGORY_ORDER.forEach(cat => {
-                if (cat === "WAITING REWORK NCP-1ST(500)") return;
-                if (cat === "TITANIUM") {
-                    html += renderPrintCategory("TITANIUM", "WAITING REWORK NCP-1ST(500)");
-                    return;
-                }
-                html += renderPrintCategory(cat);
-            });
+            CATEGORY_ORDER.forEach(cat => { if (cat === "WAITING REWORK NCP-1ST(500)") return; if (cat === "TITANIUM") { html += renderPrintCategory("TITANIUM", "WAITING REWORK NCP-1ST(500)"); return; } html += renderPrintCategory(cat); });
             tbody.innerHTML = html; updateSummaries();
         }
 
@@ -1825,33 +1477,20 @@
             document.getElementById('vmiPreparedTo').value = vmiState.preparedTo || '';
             document.getElementById('vmiDate').value = vmiState.date || getTodayVmiFormatted();
             const canVmi = canEditVmi();
-            ['vmiShift', 'vmiPreparedTo', 'vmiDate'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.disabled = !canVmi;
-            });
-            document.querySelectorAll('#view-vmi button').forEach(btn => {
-                if (btn.getAttribute('onclick')?.includes('printSheet')) return;
-                btn.disabled = !canVmi;
-                btn.classList.toggle('opacity-50', !canVmi);
-                btn.classList.toggle('pointer-events-none', !canVmi);
-            });
+            ['vmiShift','vmiPreparedTo','vmiDate'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !canVmi; });
+            document.querySelectorAll('#view-vmi button').forEach(btn => { if (btn.getAttribute('onclick')?.includes('printSheet')) return; btn.disabled = !canVmi; btn.classList.toggle('opacity-50',!canVmi); btn.classList.toggle('pointer-events-none',!canVmi); });
             let html = '';
-            vmiState.aluminiumRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-100 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
-            vmiState.daidoRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td><td class="bg-slate-200 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
+            vmiState.aluminiumRows.forEach((r,i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-100 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
+            vmiState.daidoRows.forEach((r,i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td><td class="bg-slate-200 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`; });
             document.getElementById('vmiMainBody').innerHTML = html;
             document.getElementById('vmiGroupBody').innerHTML = vmiState.groupRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.groupRows.length}" class="bg-slate-300 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">VMI / IDL GROUP</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('groupRows',${i},'name',this.value)" class="vmi-input w-full px-1.5 py-1 font-bold"></td><td colspan="2" class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('groupRows',${i},'task',this.value)" class="vmi-input w-full px-1.5 py-1 font-semibold leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.task)}</textarea></td></tr>`).join('');
             document.getElementById('vmiPackingBody').innerHTML = vmiState.packingRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.packingRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">PACKING</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-slate-100 w-20 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5 min-w-[200px]"><textarea rows="2" onchange="updateVmiRow('packingRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold leading-tight resize-none whitespace-normal break-words">${escapeAttr(r.operator)}</textarea></td></tr>`).join('');
             document.getElementById('vmiSupportBody').innerHTML = vmiState.supportRows.map((r,i)=>`<tr><td class="bg-slate-200 font-extrabold text-center w-8 py-1">${r.code}</td><td class="bg-slate-100 font-bold w-44 px-2 py-1">${r.label}</td><td class="bg-white p-0.5"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input w-full px-2 py-1 font-bold uppercase"></td></tr>`).join('');
             document.getElementById('vmiTakMalBody').innerHTML = vmiState.takMalRows.map((r,i)=>`<tr><td class="bg-slate-100 w-8 py-1"></td><td class="bg-slate-200 w-44 p-0.5"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('takMalRows',${i},'name',this.value)" class="vmi-input w-full px-2 py-1 font-bold"></td><td class="bg-slate-200 p-0.5"><input type="text" value="${escapeAttr(r.remark)}" onchange="updateVmiRow('takMalRows',${i},'remark',this.value)" class="vmi-input w-full px-2 py-1"></td></tr>`).join('');
-            if (!canVmi) {
-                document.querySelectorAll('#view-vmi input, #view-vmi select, #view-vmi textarea').forEach(el => {
-                    el.disabled = true;
-                    el.classList.add('bg-slate-100', 'cursor-not-allowed');
-                });
-            }
+            if (!canVmi) document.querySelectorAll('#view-vmi input, #view-vmi select, #view-vmi textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100','cursor-not-allowed'); });
         }
-        function updateVmiMeta(f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); vmiState[f] = v; addAuditLog('DD VMI', `Updated ${f}: ${v}`); }
-        function updateVmiRow(s, i, f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); if (vmiState[s]?.[i]) { vmiState[s][i][f] = v; addAuditLog('DD VMI', `Updated ${s}[${i}] ${f}`); } }
+        function updateVmiMeta(f,v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); vmiState[f] = v; addAuditLog('DD VMI', `Updated ${f}: ${v}`); }
+        function updateVmiRow(s,i,f,v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); if (vmiState[s]?.[i]) { vmiState[s][i][f] = v; addAuditLog('DD VMI', `Updated ${s}[${i}] ${f}`); } }
         function resetVmiSheetConfirm() {
             if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return;
             vmiState.aluminiumRows.forEach(r => { r.partNo=''; r.lot=''; r.operator=''; }); vmiState.daidoRows.forEach(r => { r.partNo=''; r.lot=''; r.operator=''; });
@@ -1859,76 +1498,36 @@
             vmiState.date = getTodayVmiFormatted(); renderVmiSheet(); addAuditLog('DD VMI', 'Cleared DD VMI sheet entries'); showToast('DD VMI sheet cleared');
         }
 
-        function normalizePn(pn) { return String(pn || '').trim().toUpperCase(); }
-        function getShippedQtyForPn(pn) { const t = normalizePn(pn); if (!t) return 0; return (wipState.shipments || []).reduce((sum, s) => normalizePn(s.pn) === t ? sum + (parseInt(s.qty, 10) || 0) : sum, 0); }
-        function computeDdWip(row) {
-            return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0);
-        }
+        function normalizePn(pn) { return String(pn||'').trim().toUpperCase(); }
+        function getShippedQtyForPn(pn) { const t = normalizePn(pn); if (!t) return 0; return (wipState.shipments||[]).reduce((sum,s) => normalizePn(s.pn)===t ? sum + (parseInt(s.qty,10)||0) : sum, 0); }
+        function computeDdWip(row) { return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0); }
         function renderWipSheet() {
             document.getElementById('wipDate').value = wipState.date || getTodayFormatted();
             const canWip = canEditWip();
             let html = '';
-            const totals = { awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, effFg: 0, balanceStock: 0, onHand: 0, awRework: 0, ddWip: 0 };
-
+            const totals = { awVmi:0, awPacking:0, fgWaiting:0, fgStore:0, effFg:0, balanceStock:0, onHand:0, awRework:0, ddWip:0 };
             ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
                 html += `<tr class="bg-slate-200 text-slate-900 font-extrabold"><td colspan="10" class="px-2 py-1 text-left">${groupName}</td><td class="p-0.5 text-center no-print"><button type="button" onclick="addWipRow('${escapeAttr(groupName)}')" class="lift-btn px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[9px] font-bold">+ P/N</button></td></tr>`;
                 wipState.rows.filter(r => r.group === groupName).forEach(row => {
-                    const idx = wipState.rows.findIndex(r => r.sn === row.sn);
-                    const shipped = getShippedQtyForPn(row.pn);
-                    const fgStoreRaw = parseInt(row.fgStore, 10) || 0;
-                    const effFg = Math.max(0, fgStoreRaw - shipped);
-                    const rowWip = computeDdWip(row);
-
-                    totals.awVmi += (parseInt(row.awVmi, 10) || 0);
-                    totals.awPacking += (parseInt(row.awPacking, 10) || 0);
-                    totals.fgWaiting += (parseInt(row.fgWaiting, 10) || 0);
-                    totals.fgStore += fgStoreRaw;
-                    totals.effFg += effFg;
-                    totals.balanceStock += (parseInt(row.balanceStock, 10) || 0);
-                    totals.onHand += (parseInt(row.onHand, 10) || 0);
-                    totals.awRework += (parseInt(row.awRework, 10) || 0);
-                    totals.ddWip += rowWip;
-
+                    const idx = wipState.rows.findIndex(r => r.sn === row.sn), shipped = getShippedQtyForPn(row.pn), fgStoreRaw = parseInt(row.fgStore,10)||0, effFg = Math.max(0, fgStoreRaw - shipped), rowWip = computeDdWip(row);
+                    totals.awVmi += parseInt(row.awVmi,10)||0; totals.awPacking += parseInt(row.awPacking,10)||0; totals.fgWaiting += parseInt(row.fgWaiting,10)||0;
+                    totals.fgStore += fgStoreRaw; totals.effFg += effFg; totals.balanceStock += parseInt(row.balanceStock,10)||0; totals.onHand += parseInt(row.onHand,10)||0;
+                    totals.awRework += parseInt(row.awRework,10)||0; totals.ddWip += rowWip;
                     html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td class="p-0.5"><input type="text" value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awVmi)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awPacking)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgWaiting)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5 bg-emerald-50/70"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.fgStore)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold text-emerald-900 tabular-nums">${shipped>0?`<div class="no-print text-[8px] text-rose-600 font-bold text-right">-${formatNumber(shipped)} → ${formatNumber(effFg)}</div>`:''}</td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.balanceStock)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.onHand)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(row.awRework)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right font-semibold tabular-nums"></td><td class="text-right font-extrabold px-1.5 bg-slate-100 tabular-nums">${formatNumber(rowWip)}</td><td class="text-center no-print"><button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1">✕</button></td></tr>`;
                 });
             });
             document.getElementById('wipTableBody').innerHTML = html;
-
             const tfoot = document.getElementById('wipTableFoot');
-            if (tfoot) {
-                tfoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold">
-                    <td colspan="2" class="px-2 py-1 text-right uppercase">Total</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awVmi)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awPacking)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.fgWaiting)}</td>
-                    <td class="text-right px-1.5 tabular-nums bg-emerald-100/80">${formatNumber(totals.effFg)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.balanceStock)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.onHand)}</td>
-                    <td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awRework)}</td>
-                    <td class="text-right px-1.5 tabular-nums bg-slate-300">${formatNumber(totals.ddWip)}</td>
-                    <td class="no-print"></td>
-                </tr>`;
-            }
-
-            const shipments = wipState.shipments || [];
-            const shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
-            document.getElementById('wipShipmentBody').innerHTML = shipments.map((s, idx) => `<tr class="bg-white text-slate-900"><td class="p-0.5"><input type="text" value="${escapeAttr(s.date)}" onchange="updateShipmentRow(${idx},'date',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.pn)}" onchange="updateShipmentRow(${idx},'pn',this.value)" class="wip-input w-full font-bold uppercase"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.location)}" onchange="updateShipmentRow(${idx},'location',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(s.qty)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${s.qty})" onchange="updateShipmentRow(${idx},'qty',this.value)" class="wip-input w-full text-right font-extrabold tabular-nums"></td><td class="text-center no-print"><button type="button" onclick="deleteShipmentRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1.5">✕</button></td></tr>`).join('');
-
+            if (tfoot) tfoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="2" class="px-2 py-1 text-right uppercase">Total</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awVmi)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awPacking)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.fgWaiting)}</td><td class="text-right px-1.5 tabular-nums bg-emerald-100/80">${formatNumber(totals.effFg)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.balanceStock)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.onHand)}</td><td class="text-right px-1.5 tabular-nums">${formatNumber(totals.awRework)}</td><td class="text-right px-1.5 tabular-nums bg-slate-300">${formatNumber(totals.ddWip)}</td><td class="no-print"></td></tr>`;
+            const shipments = wipState.shipments || [], shipTotal = shipments.reduce((sum,s) => sum + (parseInt(s.qty,10)||0), 0);
+            document.getElementById('wipShipmentBody').innerHTML = shipments.map((s,idx) => `<tr class="bg-white text-slate-900"><td class="p-0.5"><input type="text" value="${escapeAttr(s.date)}" onchange="updateShipmentRow(${idx},'date',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.pn)}" onchange="updateShipmentRow(${idx},'pn',this.value)" class="wip-input w-full font-bold uppercase"></td><td class="p-0.5"><input type="text" value="${escapeAttr(s.location)}" onchange="updateShipmentRow(${idx},'location',this.value)" class="wip-input w-full text-center font-semibold"></td><td class="p-0.5"><input type="text" inputmode="numeric" pattern="[0-9,]*" value="${formatNumber(s.qty)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${s.qty})" onchange="updateShipmentRow(${idx},'qty',this.value)" class="wip-input w-full text-right font-extrabold tabular-nums"></td><td class="text-center no-print"><button type="button" onclick="deleteShipmentRow(${idx})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-1.5">✕</button></td></tr>`).join('');
             const shipFoot = document.getElementById('wipShipmentFoot');
-            if (shipFoot) {
-                shipFoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="3" class="px-2 py-1 text-right uppercase">Total Shipped</td><td class="text-right px-1.5 tabular-nums">${formatNumber(shipTotal)}</td><td class="no-print"></td></tr>`;
-            }
+            if (shipFoot) shipFoot.innerHTML = `<tr class="bg-slate-200 text-slate-950 font-extrabold"><td colspan="3" class="px-2 py-1 text-right uppercase">Total Shipped</td><td class="text-right px-1.5 tabular-nums">${formatNumber(shipTotal)}</td><td class="no-print"></td></tr>`;
+            const addShipBtn = document.getElementById('addShipmentBtn');
+            if (addShipBtn) { addShipBtn.disabled = !canWip; addShipBtn.classList.toggle('opacity-40',!canWip); addShipBtn.classList.toggle('pointer-events-none',!canWip); }
             if (!canWip) {
-                document.querySelectorAll('#view-wip input, #view-wip select, #view-wip textarea').forEach(el => {
-                    el.disabled = true;
-                    el.classList.add('bg-slate-100', 'cursor-not-allowed');
-                });
-                document.querySelectorAll('#view-wip button').forEach(btn => {
-                    const oc = btn.getAttribute('onclick') || '';
-                    if (oc.includes('printSheet') || oc.includes('openWipA4Preview')) return;
-                    btn.disabled = true;
-                    btn.classList.add('opacity-40', 'pointer-events-none');
-                });
+                document.querySelectorAll('#view-wip input, #view-wip select, #view-wip textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100','cursor-not-allowed'); });
+                document.querySelectorAll('#view-wip button').forEach(btn => { const oc = btn.getAttribute('onclick')||''; if (oc.includes('printSheet')||oc.includes('openWipA4Preview')) return; btn.disabled = true; btn.classList.add('opacity-40','pointer-events-none'); });
             }
             renderWipPrintSheet();
         }
@@ -1936,16 +1535,9 @@
         function updateWipDate(v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); wipState.date = v; addAuditLog('DD WIP', `Updated WIP date to ${v}`); }
         function updateWipRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; wipState.rows[i][f] = parseFormattedNumber(v); renderWipSheet(); addAuditLog('DD WIP', `Updated ${wipState.rows[i].pn} ${f} → ${formatNumber(wipState.rows[i][f])}`); }
         function updateWipPn(i,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; const oldPn = wipState.rows[i].pn; wipState.rows[i].pn = String(v||'').trim(); renderWipSheet(); addAuditLog('DD WIP', `Renamed P/N: "${oldPn}" → "${wipState.rows[i].pn}"`); }
-        function renumberWipRows() { wipState.rows.forEach((row, idx) => { row.sn = idx + 1; }); }
-        function addWipRow(g) {
-            if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return;
-            const group = g || 'ALU (WD)';
-            const newRow = { sn: 0, group, pn: '', awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 };
-            const lastGroupIdx = wipState.rows.reduce((last, r, idx) => r.group === group ? idx : last, -1);
-            if (lastGroupIdx >= 0) wipState.rows.splice(lastGroupIdx + 1, 0, newRow); else wipState.rows.push(newRow);
-            renumberWipRows(); renderWipSheet(); addAuditLog('DD WIP', `Added new P/N row to ${group}`);
-        }
-        function addShipmentRow() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.shipments.push({id:'sh-'+Date.now(),date:getTodayVmiFormatted(),pn:'',location:'',qty:0}); renderWipSheet(); addAuditLog('DD WIP', 'Added new Shipment row'); }
+        function renumberWipRows() { wipState.rows.forEach((row,idx) => { row.sn = idx + 1; }); }
+        function addWipRow(g) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; const group = g || 'ALU (WD)'; const newRow = { sn:0, group, pn:'', awVmi:0, awPacking:0, fgWaiting:0, fgStore:0, balanceStock:0, onHand:0, awRework:0 }; const lastGroupIdx = wipState.rows.reduce((last,r,idx) => r.group===group?idx:last, -1); if (lastGroupIdx>=0) wipState.rows.splice(lastGroupIdx+1,0,newRow); else wipState.rows.push(newRow); renumberWipRows(); renderWipSheet(); addAuditLog('DD WIP', `Added new P/N row to ${group}`); }
+        function addShipmentRow() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.shipments.push({ id:'sh-'+Date.now(), date:getTodayVmiFormatted(), pn:'', location:'', qty:0 }); renderWipSheet(); addAuditLog('DD WIP', 'Added new Shipment row'); }
         function updateShipmentRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.shipments[i]) return; wipState.shipments[i][f] = f==='qty'?parseFormattedNumber(v):v; renderWipSheet(); addAuditLog('DD WIP', `Updated shipment[${i}] ${f}`); }
 
         function renderAuditLogs() {
@@ -1953,20 +1545,22 @@
             if (!tbody) return;
             if (!auditLogs.length) { tbody.innerHTML = ''; noMsg?.classList.remove('hidden'); return; }
             noMsg?.classList.add('hidden');
-            tbody.innerHTML = auditLogs.slice(0,100).map(l=>`<tr><td class="px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">${l.timestamp}</td><td class="px-4 py-2.5 text-xs font-bold text-slate-800">${l.userName} <span class="text-[10px] text-slate-400">(${l.userRole})</span></td><td class="px-4 py-2.5 text-xs font-bold text-blue-700">${l.partNumber}</td><td class="px-4 py-2.5 text-xs text-slate-700">${l.change}</td></tr>`).join('');
+            tbody.innerHTML = auditLogs.slice(0,100).map(l=>`<tr><td class="px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs text-slate-500 whitespace-nowrap">${l.timestamp}</td><td class="px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-bold text-slate-800 whitespace-nowrap">${l.userName} <span class="text-[10px] text-slate-400">(${l.userRole})</span></td><td class="px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-bold text-blue-700 whitespace-nowrap">${l.partNumber}</td><td class="px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs text-slate-700">${l.change}</td></tr>`).join('');
         }
         function clearLogsConfirm() { if (!requirePermission(canEditAdmin(), 'Clear Logs: Admin only')) return; auditLogs = []; renderAuditLogs(); showToast('Audit logs cleared'); }
         function renderUsersManagement() {
             renderPinSettings();
-            const dd = document.getElementById('ddUsersList'), aq = document.getElementById('aqUsersList');
-            if (!dd || !aq) return;
-            const renderList = role => users.filter(u=>u.role===role).map(u=>`<div class="picker-item flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-sm font-bold text-slate-800">${u.name}</span><button type="button" onclick="removeUser('${u.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800">Remove</button></div>`).join('') || `<p class="text-xs text-slate-400">None</p>`;
-            dd.innerHTML = renderList('DD'); aq.innerHTML = renderList('AQ');
+            const map = { DD:'ddUsersList', AQ:'aqUsersList', WIP:'wipUsersList', VIP:'vipUsersList' };
+            Object.entries(map).forEach(([role,id]) => {
+                const el = document.getElementById(id); if (!el) return;
+                el.innerHTML = users.filter(u=>u.role===role).map(u=>`<div class="picker-item flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-sm font-bold text-slate-800">${role==='VIP'?'👑 ':''}${u.name}</span>${u.id!=='u-vip'?`<button type="button" onclick="removeUser('${u.id}')" class="text-xs font-bold text-rose-600 hover:text-rose-800">Remove</button>`:'<span class="text-[10px] font-bold text-slate-400">Default</span>'}</div>`).join('') || `<p class="text-xs text-slate-400">None</p>`;
+            });
         }
-        function handleAddUser(e) { e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Add User: Admin only')) return; const n = document.getElementById('newUserName').value.trim(), r = document.getElementById('newUserRole').value; if (!n) return; users.push({id:'u-'+Date.now(),name:n,role:r}); document.getElementById('newUserName').value=''; renderUserDropdown(); renderUsersManagement(); addAuditLog('USERS', `Added ${r}: ${n}`); showToast(`Added ${n}`); }
-        function removeUser(id) { if (!requirePermission(canEditAdmin(), 'Remove User: Admin only') || id==='u-admin') return; users = users.filter(u=>u.id!==id); if (activeUserId===id) { activeUserId=null; isRoleAuthenticated=false; } renderUserDropdown(); renderUsersManagement(); addAuditLog('USERS', `Removed user ${id}`); }
+        function handleAddUser(e) { e.preventDefault(); if (!requirePermission(canEditAdmin(), 'Add User: Admin only')) return; const n = document.getElementById('newUserName').value.trim(), r = document.getElementById('newUserRole').value; if (!n) return; users.push({ id:'u-'+Date.now(), name:n, role:r }); document.getElementById('newUserName').value=''; renderUserDropdown(); renderUsersManagement(); addAuditLog('USERS', `Added ${r}: ${n}`); showToast(`Added ${n}`); }
+        function removeUser(id) { if (!requirePermission(canEditAdmin(), 'Remove User: Admin only') || id==='u-admin' || id==='u-vip') return; users = users.filter(u=>u.id!==id); if (activeUserId===id) { activeUserId=null; isRoleAuthenticated=false; } renderUserDropdown(); renderUsersManagement(); addAuditLog('USERS', `Removed user ${id}`); }
 
         function switchTab(tabName) {
+            if (tabName === 'users' && getUserRole() === 'VIP') { showToast('👑 VIP View: Manage Users hidden'); tabName = 'mobile'; }
             ['mobile','report','vmi','wip','logs','users'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.add('hidden');
                 const b = document.getElementById(`tab-${t}`);
@@ -1991,19 +1585,18 @@
             const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
             vmiState.date = getTodayVmiFormatted(); wipState.date = reportDate;
             try {
-                const su = sessionStorage.getItem('ncp_session_user');
-                if (su && users.some(u=>u.id===su)) { activeUserId = su; isRoleAuthenticated = true; }
-            } catch (_) {}
-            setLanguage(currentLang); renderAppTitle(); renderUserDropdown(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement(); checkAppLock(); lucide.createIcons();
-            if (typeof window.initFirebaseSync === 'function') {
-                window.initFirebaseSync();
-            } else {
-                const syncEl = document.getElementById('syncStatus');
-                if (syncEl) {
-                    syncEl.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-slate-600";
-                    syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Offline`;
+                if (sessionStorage.getItem('ncp_vip_session') === '1') {
+                    isVipSession = true;
+                    const vipUser = users.find(u => u.role === 'VIP');
+                    activeUserId = vipUser ? vipUser.id : 'u-vip';
+                } else {
+                    const su = sessionStorage.getItem('ncp_session_user');
+                    if (su && users.some(u=>u.id===su)) { activeUserId = su; isRoleAuthenticated = true; }
                 }
-            }
+            } catch (_) {}
+            setLanguage(currentLang); renderAppTitle(); renderUserDropdown(); applyVipTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement(); checkAppLock(); lucide.createIcons();
+            if (typeof window.initFirebaseSync === 'function') window.initFirebaseSync();
+            else { const syncEl = document.getElementById('syncStatus'); if (syncEl) { syncEl.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-slate-600"; syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Offline`; } }
         };
     </script>
 
@@ -2046,25 +1639,34 @@
                 if (snap.exists()) {
                     const data = snap.data() || {};
                     if (typeof data.appTitle === 'string' && data.appTitle.trim()) appTitle = data.appTitle;
-                    if (data.reportDate) { reportDate = data.reportDate; const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate; const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate; }
+                    const todayStr = getTodayFormatted();
+                    const updatedDayStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('en-GB') : null;
+                    const isStaleDay =
+                        (updatedDayStr && updatedDayStr !== todayStr) ||
+                        (data.reportDate && data.reportDate !== todayStr);
+                    if (isStaleDay) {
+                        reportDate = todayStr;
+                        const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate;
+                        const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
+                    } else if (data.reportDate) {
+                        reportDate = data.reportDate;
+                        const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate;
+                        const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
+                    }
                     if (Array.isArray(data.users) && data.users.length > 0) {
                         users = data.users.map(u => u.id === 'u-admin' ? { ...u, name: 'Admin' } : u);
-                        if (!users.some(u => u.id === 'u-wip-abgmin')) users.splice(1, 0, { id: 'u-wip-abgmin', name: 'Abg Min', role: 'WIP' });
-                        if (activeUserId && !users.some(u => u.id === activeUserId)) { activeUserId = null; isRoleAuthenticated = false; }
+                        if (!users.some(u => u.id === 'u-vip')) users.splice(1, 0, { id: 'u-vip', name: 'VIP View', role: 'VIP' });
+                        if (!users.some(u => u.id === 'u-wip-abgmin')) users.splice(2, 0, { id: 'u-wip-abgmin', name: 'Abg Min', role: 'WIP' });
+                        if (activeUserId && !users.some(u => u.id === activeUserId) && !isVipSession) { activeUserId = null; isRoleAuthenticated = false; }
                     }
                     if (data.pinConfig && typeof data.pinConfig === 'object') {
-                        const syncedMain = String(data.pinConfig.main || '').replace(/\D/g, '').trim();
-                        pinConfig = {
-                            ...pinConfig,
-                            ...data.pinConfig,
-                            main: syncedMain || pinConfig.main || '1234'
-                        };
+                        const syncedMain = String(data.pinConfig.main || '').replace(/\D/g,'').trim();
+                        pinConfig = { ...pinConfig, ...data.pinConfig, main: syncedMain || pinConfig.main || '1234', VIP: String(data.pinConfig.VIP || pinConfig.VIP || '7777').trim() || '7777' };
                     }
-                    if (Array.isArray(data.inventory) && data.inventory.length > 0) inventory = data.inventory;
                     if (Array.isArray(data.inventory) && data.inventory.length > 0) {
                         inventory = data.inventory.map(item => item.category === "WAITING REWORK NCP-2ND" ? { ...item, category: "WAITING REWORK NCP-2ND(600)" } : item);
                         if (!inventory.some(item => item.category === "WAITING REWORK NCP-1ST(500)")) {
-                            inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" });
+                            inventory.push({ id: inventory.reduce((m,i)=>Math.max(m,i.id||0),0)+1, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" });
                         }
                     }
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
@@ -2073,16 +1675,11 @@
                         vmiState = { ...vmiState, ...data.vmiState, date: (data.updatedAt && getTodayFormatted() !== new Date(data.updatedAt).toLocaleDateString('en-GB')) ? todayVmi : (data.vmiState.date || todayVmi) };
                     }
                     if (data.wipState && typeof data.wipState === 'object') {
-                        const todayStr = getTodayFormatted(), updatedDayStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('en-GB') : null;
-                        wipState = {
-                            ...wipState,
-                            ...data.wipState,
-                            rows: Array.isArray(data.wipState.rows) ? data.wipState.rows : wipState.rows,
-                            shipments: Array.isArray(data.wipState.shipments) ? data.wipState.shipments : wipState.shipments,
-                            date: (updatedDayStr && updatedDayStr !== todayStr) ? todayStr : (data.wipState.date || todayStr)
-                        };
+                        const wipDayStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('en-GB') : null;
+                        wipState = { ...wipState, ...data.wipState, rows: Array.isArray(data.wipState.rows)?data.wipState.rows:wipState.rows, shipments: Array.isArray(data.wipState.shipments)?data.wipState.shipments:wipState.shipments, date: (wipDayStr && wipDayStr !== todayStr)?todayStr:(data.wipState.date||todayStr) };
                     }
-                    renderAppTitle(); renderUserDropdown(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
+                    renderAppTitle(); renderUserDropdown(); applyVipTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
+                    if (isStaleDay) pushToCloud();
                     updateSyncBadge("Live Synced");
                 } else { pushToCloud(); }
             }, (err) => { console.error("Firestore listen error:", err); updateSyncBadge("Check Rules", true); });
