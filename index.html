@@ -173,7 +173,7 @@
                         <i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>
                         Shipment History (Confirmed Only)
                     </h3>
-                    <p class="text-xs text-slate-400">Only rows confirmed with "Save to History" appear here. Test rows without saving are ignored.</p>
+                    <p class="text-xs text-slate-400">Only rows confirmed with "Save" appear here. Unsaved test rows are ignored.</p>
                 </div>
                 <button type="button" onclick="closeShipmentHistoryModal()" class="lift-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 self-start sm:self-auto">
                     Close
@@ -1090,7 +1090,7 @@
             const roles = [
                 { key: 'ADMIN', label: 'ADMIN', sub: 'Full access', accent: 'border-blue-500/40 text-blue-300' },
                 { key: 'DD', label: 'DD', sub: 'Deduct lots', accent: 'border-amber-500/40 text-amber-300' },
-                { key: 'AQ', label: 'AQ', sub: 'Add lots', accent: 'border-emerald-500/40 text-emerald-300' },
+                { key: 'AQ', label: 'AQ', sub: 'Add lots & P/N', accent: 'border-emerald-500/40 text-emerald-300' },
                 { key: 'WIP', label: 'WIP', sub: 'DD WIP & stock', accent: 'border-purple-500/40 text-purple-300' }
             ];
             roleCards.innerHTML = roles.map(r => {
@@ -1576,7 +1576,7 @@
         }
         function setLot(id, val) { if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot, 10) || 0, next = Math.max(0, parseInt(val, 10) || 0); item.lot = next; renderMobileCards(); addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`); }
         function updateField(id, field, val) { if (!requirePermission(canEditAdmin(), 'Edit field: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; item[field] = val; renderMobileCards(); addAuditLog(item.partNumber, `Updated ${field}: ${val}`); }
-        function openAddRowModal() { if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
+        function openAddRowModal() { if (!requirePermission(canEditAqAdd(), 'Add Part: AQ / Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
         function openAddBalanceModal() {
             if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
             document.getElementById('newPartCategory').value = 'BALANCE QTY'; document.getElementById('newPartLot').value = '1'; document.getElementById('newPartLotSize').value = ''; document.getElementById('newPartLocation').value = 'AQ';
@@ -1585,7 +1585,7 @@
         function closeAddRowModal() { document.getElementById('addRowModal').classList.add('hidden'); }
         function handleAddRow(e) {
             e.preventDefault(); const category = document.getElementById('newPartCategory').value, partNumber = document.getElementById('newPartNumber').value.trim();
-            if (category === 'BALANCE QTY') { if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return; } else if (!requirePermission(canEditAdmin(), 'Add Part: Admin only')) return;
+            if (category === 'BALANCE QTY') { if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return; } else if (!requirePermission(canEditAqAdd(), 'Add Part: AQ / Admin only')) return;
             const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value, 10) || 0), lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value, 10) || 1300), location = document.getElementById('newPartLocation').value, remark = document.getElementById('newPartRemark').value.trim();
             if (!partNumber) return;
             inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category, partNumber, lot, location, lotSize, remark });
@@ -1750,6 +1750,9 @@
         const db = getFirestore(app);
         const stateDocRef = doc(db, "ncp_tracker", "live_state");
 
+        // Debounce timer reference for cloud writes
+        let _pushDebounceTimer = null;
+
         function updateSyncBadge(status, isError = false) {
             const el = document.getElementById("syncStatus"); if (!el) return;
             if (isError) {
@@ -1761,6 +1764,28 @@
             } else {
                 el.className = "inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40";
                 el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> ${status}`;
+            }
+        }
+
+        async function pushToCloud() {
+            try {
+                await setDoc(stateDocRef, {
+                    appTitle,
+                    reportDate,
+                    users,
+                    pinConfig,
+                    inventory,
+                    auditLogs,
+                    shipmentHistory,
+                    vmiState,
+                    wipState,
+                    updatedAt: Date.now()
+                });
+                clearLocalMutationFlag();
+                updateSyncBadge("Live");
+            } catch (err) {
+                console.error("Firestore push error:", err);
+                updateSyncBadge("Offline", true);
             }
         }
 
@@ -1800,7 +1825,7 @@
                     saveLocalSnapshotCache();
                     renderAppTitle(); renderUserDropdown(); updateTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderAuditLogs(); renderUsersManagement();
                     if (isStaleDay) pushToCloud();
-                    updateSyncBadge("Live Synced");
+                    updateSyncBadge("Live");
                 } else pushToCloud();
             }, (err) => { console.error("Firestore listen error:", err); updateSyncBadge("Check Rules", true); });
         };
