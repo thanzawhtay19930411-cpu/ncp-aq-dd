@@ -447,6 +447,7 @@
                 <button type="button" data-stage-filter="ALL" onclick="setStageFilter('ALL')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500">All</button>
                 <button type="button" data-stage-filter="1ST" onclick="setStageFilter('1ST')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">1ST (500)</button>
                 <button type="button" data-stage-filter="2ND" onclick="setStageFilter('2ND')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40">2ND (600)</button>
+                <button type="button" data-stage-filter="BALANCE" onclick="setStageFilter('BALANCE')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">Balance</button>
             </div>
 
             <div id="mobileCardsContainer" class="space-y-6"></div>
@@ -776,11 +777,10 @@
             <form onsubmit="handleAddRow(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
-                    <select id="newPartCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
-                        <option value="TITANIUM">TITANIUM</option>
+                    <select id="newPartCategory" onchange="handleNewPartCategoryChange()" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
                         <option value="WAITING REWORK NCP-1ST(500)">WAITING REWORK NCP-1ST(500)</option>
-                        <option value="DAIDO">DAIDO</option>
                         <option value="WAITING REWORK NCP-2ND(600)">WAITING REWORK NCP-2ND(600)</option>
+                        <option value="DAIDO">DAIDO</option>
                         <option value="BALANCE QTY">BALANCE QTY</option>
                         <option value="ALUMINIUM SPACER">ALUMINIUM SPACER</option>
                     </select>
@@ -796,7 +796,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Lot Size (PCS)</label>
-                        <input type="number" id="newPartLotSize" inputmode="numeric" value="1300" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                        <input type="number" id="newPartLotSize" inputmode="numeric" value="500" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -983,26 +983,30 @@
         let selectedGateRole = null;
 
         const CATEGORY_ORDER = [
-            "TITANIUM",
             "WAITING REWORK NCP-1ST(500)",
-            "DAIDO",
             "WAITING REWORK NCP-2ND(600)",
+            "DAIDO",
             "BALANCE QTY",
             "ALUMINIUM SPACER"
         ];
+        function normalizeCategory(cat) {
+            const c = String(cat || '').trim();
+            if (c === 'TITANIUM') return 'WAITING REWORK NCP-1ST(500)';
+            if (c === 'WAITING REWORK NCP-2ND') return 'WAITING REWORK NCP-2ND(600)';
+            return c;
+        }
 
         let inventory = [
-            { id: 1, category: "TITANIUM", partNumber: "1601-Ti", lot: 32, location: "DD", lotSize: 1300, remark: "" },
-            { id: 2, category: "TITANIUM", partNumber: "FD010-Ti", lot: 191, location: "DD", lotSize: 1300, remark: "" },
-            { id: 3, category: "TITANIUM", partNumber: "1600-Ti", lot: 330, location: "DD", lotSize: 1300, remark: "" },
-            { id: 4, category: "TITANIUM", partNumber: "9300-Ti", lot: 2, location: "AQ", lotSize: 1300, remark: "" },
-            { id: 5, category: "TITANIUM", partNumber: "1602-Ti", lot: 37, location: "DD", lotSize: 1300, remark: "" },
-            { id: 6, category: "TITANIUM", partNumber: "5900-Ti", lot: 78, location: "DD", lotSize: 800, remark: "" },
-            { id: 7, category: "TITANIUM", partNumber: "3400-Ti", lot: 11, location: "DD", lotSize: 800, remark: "" },
-            { id: 8, category: "TITANIUM", partNumber: "M041-016", lot: 13, location: "DD", lotSize: 1300, remark: "" },
-            { id: 9, category: "TITANIUM", partNumber: "89500", lot: 2, location: "DD", lotSize: 1300, remark: "" },
-            { id: 10, category: "TITANIUM", partNumber: "M041-021", lot: 1, location: "DD", lotSize: 1300, remark: "" },
-            { id: 35, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" },
+            { id: 1, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 32, location: "DD", lotSize: 1300, remark: "" },
+            { id: 2, category: "WAITING REWORK NCP-1ST(500)", partNumber: "FD010-Ti", lot: 191, location: "DD", lotSize: 1300, remark: "" },
+            { id: 3, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1600-Ti", lot: 330, location: "DD", lotSize: 1300, remark: "" },
+            { id: 4, category: "WAITING REWORK NCP-1ST(500)", partNumber: "9300-Ti", lot: 2, location: "AQ", lotSize: 1300, remark: "" },
+            { id: 5, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1602-Ti", lot: 37, location: "DD", lotSize: 1300, remark: "" },
+            { id: 6, category: "WAITING REWORK NCP-1ST(500)", partNumber: "5900-Ti", lot: 78, location: "DD", lotSize: 800, remark: "" },
+            { id: 7, category: "WAITING REWORK NCP-1ST(500)", partNumber: "3400-Ti", lot: 11, location: "DD", lotSize: 800, remark: "" },
+            { id: 8, category: "WAITING REWORK NCP-1ST(500)", partNumber: "M041-016", lot: 13, location: "DD", lotSize: 1300, remark: "" },
+            { id: 9, category: "WAITING REWORK NCP-1ST(500)", partNumber: "89500", lot: 2, location: "DD", lotSize: 1300, remark: "" },
+            { id: 10, category: "WAITING REWORK NCP-1ST(500)", partNumber: "M041-021", lot: 1, location: "DD", lotSize: 1300, remark: "" },
             { id: 11, category: "DAIDO", partNumber: "76599-Daido", lot: 33, location: "DD", lotSize: 800, remark: "" },
             { id: 12, category: "DAIDO", partNumber: "OF42957-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
             { id: 13, category: "DAIDO", partNumber: "0F45591-Daido", lot: 0, location: "DD", lotSize: 800, remark: "" },
@@ -1336,7 +1340,7 @@
                 const pn = String(item.partNumber || '').trim(); if (!pn) return;
                 const key = pn.toLowerCase();
                 if (q && !key.includes(q) && !String(item.category || '').toLowerCase().includes(q)) return;
-                if (!seen.has(key)) seen.set(key, { partNumber: pn, category: item.category, totalLot: 0 });
+                if (!seen.has(key)) seen.set(key, { partNumber: pn, category: normalizeCategory(item.category), totalLot: 0 });
                 seen.get(key).totalLot += (parseInt(item.lot, 10) || 0);
             });
             const list = Array.from(seen.values());
@@ -1383,7 +1387,7 @@
             if (data.reportDate) { reportDate = data.reportDate; const di = document.getElementById('reportDateInput'); if (di) di.value = reportDate; const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate; }
             if (Array.isArray(data.users) && data.users.length > 0) users = data.users;
             if (data.pinConfig && typeof data.pinConfig === 'object') pinConfig = { ...pinConfig, ...data.pinConfig };
-            if (Array.isArray(data.inventory)) inventory = data.inventory;
+            if (Array.isArray(data.inventory)) inventory = data.inventory.map(item => ({ ...item, category: normalizeCategory(item.category) }));
             if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
             if (Array.isArray(data.shipmentHistory)) shipmentHistory = data.shipmentHistory;
             if (data.vmiState && typeof data.vmiState === 'object') vmiState = { ...vmiState, ...data.vmiState };
@@ -1464,6 +1468,7 @@
                 if (s === activeStageFilter) btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500';
                 else if (s === '1ST') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
                 else if (s === '2ND') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40';
+                else if (s === 'BALANCE') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40';
                 else btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700';
             });
             renderMobileCards();
@@ -1474,15 +1479,19 @@
             const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase(), grouped = {};
             CATEGORY_ORDER.forEach(c => grouped[c] = []);
             (inventory || []).forEach(item => {
-                const is2nd = item.category === 'WAITING REWORK NCP-2ND(600)' || Number(item.lotSize) === 600;
+                const cat = normalizeCategory(item.category);
+                const is2nd = cat === 'WAITING REWORK NCP-2ND(600)' || Number(item.lotSize) === 600;
+                const isBalance = cat === 'BALANCE QTY';
                 if (activeStageFilter === '1ST' && is2nd) return;
                 if (activeStageFilter === '2ND' && !is2nd) return;
-                if (!grouped[item.category]) grouped[item.category] = [];
-                if (!q || (item.partNumber || '').toLowerCase().includes(q) || (item.remark || '').toLowerCase().includes(q)) grouped[item.category].push(item);
+                if (activeStageFilter === 'BALANCE' && !isBalance) return;
+                if (!grouped[cat]) grouped[cat] = [];
+                if (!q || (item.partNumber || '').toLowerCase().includes(q) || (item.remark || '').toLowerCase().includes(q)) grouped[cat].push(item);
             });
             let html = '';
             const renderCategoryBlock = (cat, displayTitle = cat) => {
                 const items = grouped[cat] || [], isBalanceCat = cat === 'BALANCE QTY';
+                if (activeStageFilter === 'BALANCE' && !isBalanceCat) return '';
                 if (!items.length && !isBalanceCat) return '';
                 const catLots = items.reduce((s, i) => s + (parseInt(i.lot, 10) || 0), 0);
                 const balanceAddBtn = isBalanceCat ? `<button type="button" onclick="openAddBalanceModal()" class="no-print lift-btn px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold shadow transition">+ P/N</button>` : '';
@@ -1524,13 +1533,13 @@
                         }
                     } else if (activeRole === 'DD') lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
                     else if (activeRole === 'AQ') lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
-                    const is2ndBadge = item.category === 'WAITING REWORK NCP-2ND(600)' || Number(item.lotSize) === 600;
+                    const is2ndBadge = cat === 'WAITING REWORK NCP-2ND(600)' || Number(item.lotSize) === 600;
                     const stageBadge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${is2ndBadge ? 'bg-amber-500/15 text-amber-300 border-amber-500/40' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'}">${is2ndBadge ? '2ND (600)' : '1ST (500)'}</span>`;
                     block += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md"><div class="flex items-start justify-between gap-2"><div><div class="flex items-center gap-2 flex-wrap"><span class="font-extrabold text-base text-white">${escapeHtml(item.partNumber || '(Empty Row)')}</span>${stageBadge}</div><div class="flex items-center gap-2 mt-1 text-xs text-slate-400"><select onchange="updateField(${item.id}, 'location', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-200"><option value="" ${item.location === '' ? 'selected' : ''}>Loc: -</option><option value="DD" ${item.location === 'DD' ? 'selected' : ''}>Loc: DD</option><option value="AQ" ${item.location === 'AQ' ? 'selected' : ''}>Loc: AQ</option></select><span>Size: ${formatNumber(item.lotSize)}</span></div></div><div class="text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Total PCS</div><div class="text-lg font-extrabold text-cyan-400 tabular-nums">${formatNumber(qty)}</div></div></div>${lastBanner}<div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-2.5 flex items-center gap-2"><button type="button" onclick="openAdjustModal(${item.id}, 'DD')" class="lift-btn px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${escapeHtml(t('ddAction'))}</span></button><div class="flex-1 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div><input type="number" inputmode="numeric" value="${escapeAttr(item.lot)}" onchange="setLot(${item.id}, this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none"></div><button type="button" onclick="openAdjustModal(${item.id}, 'AQ')" class="lift-btn px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">AQ<br><span class="text-[10px]">${escapeHtml(t('aqAction'))}</span></button></div><div class="flex items-center gap-2"><input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id}, 'remark', this.value)" placeholder="${escapeAttr(t('remarkPlaceholder'))}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500">${deleteBtn}</div></div>`;
                 });
                 return block + `</div></div>`;
             };
-            CATEGORY_ORDER.forEach(cat => { if (cat === "WAITING REWORK NCP-1ST(500)") return; if (cat === "TITANIUM") { html += renderCategoryBlock("TITANIUM", "WAITING REWORK NCP-1ST(500)"); return; } html += renderCategoryBlock(cat); });
+            CATEGORY_ORDER.forEach(cat => { html += renderCategoryBlock(cat); });
             container.innerHTML = html || `<div class="text-center text-slate-400 py-8 text-sm">No matching parts found.</div>`;
             updateSummaries(); lucide.createIcons();
         }
@@ -1576,7 +1585,22 @@
         }
         function setLot(id, val) { if (!requirePermission(canEditAdmin(), 'Direct edit: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; const prev = parseInt(item.lot, 10) || 0, next = Math.max(0, parseInt(val, 10) || 0); item.lot = next; renderMobileCards(); addAuditLog(item.partNumber, `Lot set ${prev} → ${next}`); }
         function updateField(id, field, val) { if (!requirePermission(canEditAdmin(), 'Edit field: Admin only')) return renderMobileCards(); const item = inventory.find(i => i.id === id); if (!item) return; item[field] = val; renderMobileCards(); addAuditLog(item.partNumber, `Updated ${field}: ${val}`); }
-        function openAddRowModal() { if (!requirePermission(canEditAqAdd(), 'Add Part: AQ / Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
+        function handleNewPartCategoryChange() {
+            const cat = document.getElementById('newPartCategory')?.value;
+            const sizeInput = document.getElementById('newPartLotSize');
+            if (!sizeInput) return;
+            if (cat === 'WAITING REWORK NCP-1ST(500)') sizeInput.value = '500';
+            else if (cat === 'WAITING REWORK NCP-2ND(600)') sizeInput.value = '600';
+            else if (cat === 'DAIDO') sizeInput.value = '800';
+            else if (!sizeInput.value) sizeInput.value = '1300';
+        }
+        function openAddRowModal() {
+            if (!requirePermission(canEditAqAdd(), 'Add Part: AQ / Admin only')) return;
+            const catEl = document.getElementById('newPartCategory');
+            if (catEl) catEl.value = 'WAITING REWORK NCP-1ST(500)';
+            handleNewPartCategoryChange();
+            document.getElementById('addRowModal').classList.remove('hidden');
+        }
         function openAddBalanceModal() {
             if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return;
             document.getElementById('newPartCategory').value = 'BALANCE QTY'; document.getElementById('newPartLot').value = '1'; document.getElementById('newPartLotSize').value = ''; document.getElementById('newPartLocation').value = 'AQ';
@@ -1584,29 +1608,30 @@
         }
         function closeAddRowModal() { document.getElementById('addRowModal').classList.add('hidden'); }
         function handleAddRow(e) {
-            e.preventDefault(); const category = document.getElementById('newPartCategory').value, partNumber = document.getElementById('newPartNumber').value.trim();
+            e.preventDefault(); const category = normalizeCategory(document.getElementById('newPartCategory').value), partNumber = document.getElementById('newPartNumber').value.trim();
             if (category === 'BALANCE QTY') { if (!requirePermission(canEditBalance(), 'BALANCE QTY: AQ / Admin only')) return; } else if (!requirePermission(canEditAqAdd(), 'Add Part: AQ / Admin only')) return;
-            const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value, 10) || 0), lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value, 10) || 1300), location = document.getElementById('newPartLocation').value, remark = document.getElementById('newPartRemark').value.trim();
+            const defaultSize = category === 'WAITING REWORK NCP-1ST(500)' ? 500 : (category === 'WAITING REWORK NCP-2ND(600)' ? 600 : (category === 'DAIDO' ? 800 : 1300));
+            const lot = Math.max(0, parseInt(document.getElementById('newPartLot').value, 10) || 0), lotSize = Math.max(1, parseInt(document.getElementById('newPartLotSize').value, 10) || defaultSize), location = document.getElementById('newPartLocation').value, remark = document.getElementById('newPartRemark').value.trim();
             if (!partNumber) return;
             inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category, partNumber, lot, location, lotSize, remark });
             document.getElementById('newPartNumber').value = ''; document.getElementById('newPartRemark').value = '';
-            closeAddRowModal(); renderMobileCards(); addAuditLog(partNumber, `Added new part (${category}, ${lot} Lots)`); showToast(`Added ${partNumber}`);
+            closeAddRowModal(); renderMobileCards(); renderPrintTable(); addAuditLog(partNumber, `Added new part (${category}, ${lot} Lots)`); showToast(`Added ${partNumber}`);
         }
-        function openDeletePartModal(id) { const item = inventory.find(i => i.id === id); if (!item) return; const allowed = item.category === 'BALANCE QTY' ? canEditBalance() : canEditAdmin(); if (!requirePermission(allowed, item.category === 'BALANCE QTY' ? 'BALANCE QTY: AQ / Admin only' : 'Delete Part: Admin only')) return; pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${item.category}?`; document.getElementById('deletePartModal').classList.remove('hidden'); }
+        function openDeletePartModal(id) { const item = inventory.find(i => i.id === id); if (!item) return; const allowed = item.category === 'BALANCE QTY' ? canEditBalance() : canEditAdmin(); if (!requirePermission(allowed, item.category === 'BALANCE QTY' ? 'BALANCE QTY: AQ / Admin only' : 'Delete Part: Admin only')) return; pendingDeletePartId = id; document.getElementById('deletePartModalText').textContent = `Delete "${item.partNumber || '(Empty Row)'}" from ${normalizeCategory(item.category)}?`; document.getElementById('deletePartModal').classList.remove('hidden'); }
         function closeDeletePartModal() { pendingDeletePartId = null; document.getElementById('deletePartModal').classList.add('hidden'); }
-        function deletePart(id) { const idx = inventory.findIndex(i => i.id === id); if (idx === -1) return; const removed = inventory[idx]; inventory.splice(idx, 1); renderMobileCards(); addAuditLog(removed.partNumber, `Deleted part from ${removed.category}`); showToast(`Deleted ${removed.partNumber}`); }
+        function deletePart(id) { const idx = inventory.findIndex(i => i.id === id); if (idx === -1) return; const removed = inventory[idx]; inventory.splice(idx, 1); renderMobileCards(); addAuditLog(removed.partNumber, `Deleted part from ${normalizeCategory(removed.category)}`); showToast(`Deleted ${removed.partNumber}`); }
         function confirmDeletePart() { if (pendingDeletePartId !== null) deletePart(pendingDeletePartId); closeDeletePartModal(); }
 
         function renderPrintTable() {
             const tbody = document.getElementById('printTableBody'); if (!tbody) return;
             let html = '', rowNo = 0;
             const renderPrintCategory = (cat, displayTitle = cat) => {
-                const items = inventory.filter(i => i.category === cat); if (!items.length) return '';
+                const items = inventory.filter(i => normalizeCategory(i.category) === cat); if (!items.length) return '';
                 let rows = `<tr class="bg-slate-200 font-extrabold"><td colspan="7" class="px-2 py-1 text-left">${escapeHtml(displayTitle)}</td></tr>`;
                 items.forEach(item => { rowNo += 1; const qty = (parseInt(item.lot, 10) || 0) * (parseInt(item.lotSize, 10) || 0); rows += `<tr><td class="text-center font-bold">${rowNo}</td><td class="part-num-cell px-1.5 font-semibold">${escapeHtml(item.partNumber || '')}</td><td class="text-center font-bold">${formatNumber(item.lot)}</td><td class="text-center">${escapeHtml(item.location || '')}</td><td class="text-center">${formatNumber(item.lotSize)}</td><td class="text-right pr-2 font-bold">${formatNumber(qty)}</td><td class="px-1.5">${escapeHtml(item.remark || '')}</td></tr>`; });
                 return rows;
             };
-            CATEGORY_ORDER.forEach(cat => { if (cat === "WAITING REWORK NCP-1ST(500)") return; if (cat === "TITANIUM") { html += renderPrintCategory("TITANIUM", "WAITING REWORK NCP-1ST(500)"); return; } html += renderPrintCategory(cat); });
+            CATEGORY_ORDER.forEach(cat => { html += renderPrintCategory(cat); });
             tbody.innerHTML = html; updateSummaries();
         }
 
@@ -1719,7 +1744,7 @@
                 if (typeof cached.appTitle === 'string' && cached.appTitle.trim()) appTitle = cached.appTitle;
                 if (Array.isArray(cached.users) && cached.users.length > 0) users = cached.users;
                 if (cached.pinConfig && typeof cached.pinConfig === 'object') pinConfig = { ...pinConfig, ...cached.pinConfig };
-                if (Array.isArray(cached.inventory) && cached.inventory.length > 0) inventory = cached.inventory;
+                if (Array.isArray(cached.inventory) && cached.inventory.length > 0) inventory = cached.inventory.map(item => ({ ...item, category: normalizeCategory(item.category) }));
                 if (Array.isArray(cached.auditLogs)) auditLogs = cached.auditLogs;
                 if (Array.isArray(cached.shipmentHistory)) shipmentHistory = cached.shipmentHistory;
                 if (cached.vmiState && typeof cached.vmiState === 'object') vmiState = { ...vmiState, ...cached.vmiState };
@@ -1815,8 +1840,7 @@
                     }
                     if (data.pinConfig && typeof data.pinConfig === 'object') pinConfig = { ...pinConfig, ...data.pinConfig, main: String(data.pinConfig.main || '').replace(/\D/g, '').trim() || pinConfig.main || '1234', VIP: String(data.pinConfig.VIP || '').replace(/\D/g, '').trim() || pinConfig.VIP || '7777' };
                     if (Array.isArray(data.inventory) && data.inventory.length > 0) {
-                        inventory = data.inventory.map(item => item.category === "WAITING REWORK NCP-2ND" ? { ...item, category: "WAITING REWORK NCP-2ND(600)" } : item);
-                        if (!inventory.some(item => item.category === "WAITING REWORK NCP-1ST(500)")) inventory.push({ id: inventory.reduce((m, i) => Math.max(m, i.id || 0), 0) + 1, category: "WAITING REWORK NCP-1ST(500)", partNumber: "1601-Ti", lot: 0, location: "DD", lotSize: 500, remark: "" });
+                        inventory = data.inventory.map(item => ({ ...item, category: normalizeCategory(item.category) }));
                     }
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
                     if (Array.isArray(data.shipmentHistory)) shipmentHistory = data.shipmentHistory;
