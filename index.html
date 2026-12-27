@@ -1736,23 +1736,15 @@
 
         function updateSyncBadge(status, isError = false) {
             const el = document.getElementById("syncStatus"); if (!el) return;
-            if (isError) { el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30"; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> ${status}`; }
-            else if (status === "Live Synced") { el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${status}`; }
-            else { el.className = "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30"; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> ${status}`; }
-        }
-
-        let _pushDebounceTimer = null, _retryTimer = null, _retryAttempts = 0;
-
-        async function pushToCloud() {
-            saveLocalSnapshotCache();
-            try {
-                updateSyncBadge("Saving...");
-                await setDoc(stateDocRef, { appTitle, reportDate, users, pinConfig, inventory, auditLogs, shipmentHistory, vmiState, wipState, updatedAt: Date.now() });
-                _retryAttempts = 0; clearLocalMutationFlag(); updateSyncBadge("Live Synced");
-            } catch (err) {
-                console.error("Firestore save error:", err); markLocalMutation(); updateSyncBadge("Offline / Retry", true);
-                _retryAttempts = Math.min(_retryAttempts + 1, 5);
-                clearTimeout(_retryTimer); _retryTimer = setTimeout(() => { pushToCloud(); }, 2000 * _retryAttempts);
+            if (isError) {
+                el.className = "inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40";
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> ${status}`;
+            } else if (status === "Live Synced" || status === "Live") {
+                el.className = "inline-flex items-center gap-1.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.28)]";
+                el.innerHTML = `<span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span></span> Live`;
+            } else {
+                el.className = "inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40";
+                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> ${status}`;
             }
         }
 
