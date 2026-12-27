@@ -1749,7 +1749,7 @@
         }
 
         function schedulePushToCloud(delayMs = 350) {
-            markLocalMutation(); saveLocalSnapshotCache(); updateSyncBadge("Saving...");
+            markLocalMutation(); saveLocalSnapshotCache();
             clearTimeout(_pushDebounceTimer); _pushDebounceTimer = setTimeout(() => { pushToCloud(); }, delayMs);
         }
 
