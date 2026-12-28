@@ -73,52 +73,54 @@
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 9.8px;
+            font-size: 11px;
             color: #000000;
         }
         .wip-a4-table th, .wip-a4-table td {
             border: 1px solid #000000;
-            padding: 5.5px 4px;
+            padding: 6.5px 4px;
             line-height: 1.25;
             word-break: break-word;
             overflow-wrap: anywhere;
             color: #000000;
+            font-weight: 800;
         }
         .wip-a4-table thead th {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 7px 4px;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 8px 4px;
             color: #ffffff;
         }
         .wip-a4-table tfoot td {
-            font-size: 10.5px;
+            font-size: 11.5px;
             font-weight: 900;
-            padding: 6.5px 4px;
+            padding: 7.5px 4px;
             color: #000000;
         }
         .wip-a4-ship-table {
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 9.8px;
+            font-size: 11px;
             color: #000000;
         }
         .wip-a4-ship-table th, .wip-a4-ship-table td {
             border: 1px solid #000000;
-            padding: 6px 6px;
-            height: 28px;
+            padding: 7px 6px;
+            height: 32px;
             color: #000000;
+            font-weight: 800;
         }
         .wip-a4-ship-table thead th {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 7px 6px;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 8px 6px;
             color: #ffffff;
         }
         .wip-a4-ship-table tfoot td {
-            font-size: 10.5px;
+            font-size: 11.5px;
             font-weight: 900;
-            padding: 6.5px 6px;
+            padding: 7.5px 6px;
             color: #000000;
         }
 
@@ -696,15 +698,16 @@
                 <button type="button" onclick="printSheet('ncp')" class="lift-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Print A4 Report</button>
             </div>
             <div class="print-container bg-white text-black rounded-2xl p-4 sm:p-6 shadow-2xl overflow-x-auto">
-                <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-3">
-                    <div>
+                <div class="grid grid-cols-3 items-center border-b-2 border-black pb-2 mb-3 gap-2">
+                    <div class="text-left">
                         <h2 class="text-lg sm:text-xl font-black uppercase tracking-wide text-black">NCP - WAITING REWORK DD</h2>
                         <p class="text-xs font-bold text-black">Daily Inventory &amp; Rework Lot Report</p>
                     </div>
-                    <div class="text-right">
-                        <div class="text-[11px] font-extrabold uppercase text-black">Date</div>
-                        <div id="printDateDisplay" class="text-base font-black text-black">26/12/2026</div>
+                    <div class="text-center">
+                        <div class="text-[11px] font-black uppercase tracking-wider text-black">Date</div>
+                        <div id="printDateDisplay" class="text-xl sm:text-2xl font-black text-black leading-tight">26/12/2026</div>
                     </div>
+                    <div></div>
                 </div>
                 <table class="report-table text-xs text-black">
                     <thead>
@@ -1476,10 +1479,10 @@
                 });
             });
             const shipments = wipState.shipments || [], shipTotal = shipments.reduce((sum, s) => sum + (parseInt(s.qty, 10) || 0), 0);
-            let shipRows = shipments.map(s => `<tr><td style="text-align:center;font-weight:700;">${escapeHtml(s.date || '')}</td><td style="text-align:center;font-weight:800;">${escapeHtml(s.pn || '')}</td><td style="text-align:center;font-weight:700;">${escapeHtml(s.location || '')}</td><td style="text-align:center;font-weight:800;">${formatNumber(s.qty)}</td></tr>`).join('');
-            const blankCount = Math.max(4, 10 - shipments.length);
+            let shipRows = shipments.map(s => `<tr><td style="text-align:center;font-weight:800;">${escapeHtml(s.date || '')}</td><td style="text-align:center;font-weight:900;">${escapeHtml(s.pn || '')}</td><td style="text-align:center;font-weight:800;">${escapeHtml(s.location || '')}</td><td style="text-align:center;font-weight:900;">${formatNumber(s.qty)}</td></tr>`).join('');
+            const blankCount = Math.max(3, 6 - shipments.length);
             for (let i = 0; i < blankCount; i++) shipRows += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
-            return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:7px;text-align:center;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#0f172a;">DD WIP — WORK IN PROGRESS & FG STORE</div><div style="font-size:18px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${escapeHtml(wipState.date || getTodayFormatted())}</div></div><div><table class="wip-a4-table"><thead><tr style="background:#1e293b;color:#fff;font-weight:700;"><th style="width:5%;">S/N</th><th style="width:19%;text-align:left;">P/N</th><th style="width:8.5%;text-align:right;">A/W (VMI)</th><th style="width:9.5%;text-align:right;">A/W (packing)</th><th style="width:10.5%;text-align:right;">(FG) waiting</th><th style="width:9.5%;text-align:right;">FG (store)</th><th style="width:9%;text-align:right;">Balance Stock</th><th style="width:9%;text-align:right;">On Hand</th><th style="width:9.5%;text-align:right;">A.W Rework</th><th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:800;"><td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td><td style="text-align:center;">${formatNumber(totals.awVmi)}</td><td style="text-align:center;">${formatNumber(totals.awPacking)}</td><td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td><td style="text-align:center;">${formatNumber(totals.effFg)}</td><td style="text-align:center;">${formatNumber(totals.balanceStock)}</td><td style="text-align:center;">${formatNumber(totals.onHand)}</td><td style="text-align:center;">${formatNumber(totals.awRework)}</td><td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td></tr></tfoot></table></div><div style="margin-top:12px;padding-bottom:2px;page-break-inside:avoid;"><div style="text-align:center;font-size:10.5px;font-weight:800;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:4px 0;">SHIPMENT</div><table class="wip-a4-ship-table"><thead><tr style="background:#334155;color:#fff;font-weight:700;"><th style="width:20%;">Date</th><th style="width:32%;">P/N</th><th style="width:23%;">Location</th><th style="width:25%;text-align:right;">Total Qty(Pcs)</th></tr></thead><tbody>${shipRows}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:800;"><td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td><td style="text-align:center;">${formatNumber(shipTotal)}</td></tr></tfoot></table></div>`;
+            return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;text-align:center;"><div style="font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.6px;color:#000000;">DD WIP — WORK IN PROGRESS & FG STORE</div><div style="font-size:20px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${escapeHtml(wipState.date || getTodayFormatted())}</div></div><div><table class="wip-a4-table"><thead><tr style="background:#1e293b;color:#fff;font-weight:900;"><th style="width:5%;">S/N</th><th style="width:19%;text-align:left;">P/N</th><th style="width:8.5%;text-align:right;">A/W (VMI)</th><th style="width:9.5%;text-align:right;">A/W (packing)</th><th style="width:10.5%;text-align:right;">(FG) waiting</th><th style="width:9.5%;text-align:right;">FG (store)</th><th style="width:9%;text-align:right;">Balance Stock</th><th style="width:9%;text-align:right;">On Hand</th><th style="width:9.5%;text-align:right;">A.W Rework</th><th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:900;"><td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td><td style="text-align:center;">${formatNumber(totals.awVmi)}</td><td style="text-align:center;">${formatNumber(totals.awPacking)}</td><td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td><td style="text-align:center;">${formatNumber(totals.effFg)}</td><td style="text-align:center;">${formatNumber(totals.balanceStock)}</td><td style="text-align:center;">${formatNumber(totals.onHand)}</td><td style="text-align:center;">${formatNumber(totals.awRework)}</td><td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td></tr></tfoot></table></div><div style="margin-top:14px;padding-bottom:2px;page-break-inside:avoid;"><div style="text-align:center;font-size:11.5px;font-weight:900;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:5px 0;">SHIPMENT</div><table class="wip-a4-ship-table"><thead><tr style="background:#334155;color:#fff;font-weight:900;"><th style="width:20%;">Date</th><th style="width:32%;">P/N</th><th style="width:23%;">Location</th><th style="width:25%;text-align:right;">Total Qty(Pcs)</th></tr></thead><tbody>${shipRows}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:900;"><td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td><td style="text-align:center;">${formatNumber(shipTotal)}</td></tr></tfoot></table></div>`;
         }
         function renderWipPrintSheet() { const sheet = document.getElementById('wipPrintOnlySheet'); if (sheet) sheet.innerHTML = `<div class="wip-a4-paper">${buildWipA4Html()}</div>`; }
         function openWipA4Preview() { const content = document.getElementById('wipA4PreviewContent'); if (content) content.innerHTML = buildWipA4Html(); renderWipPrintSheet(); document.getElementById('wipA4PreviewModal')?.classList.remove('hidden'); lucide.createIcons(); }
