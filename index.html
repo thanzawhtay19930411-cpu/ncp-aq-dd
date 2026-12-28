@@ -207,7 +207,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: linear-gradient(135deg, #00d4ff 0%, #0284c7 58%, #0369a1 100%);
+            background: linear-gradient(135deg, #082f49 0%, #0c4a6e 55%, #0b1324 100%), radial-gradient(circle at top, rgba(0, 212, 255, 0.22), transparent 65%);
             color: #ffffff;
         }
         @media (min-width: 768px) {
@@ -228,9 +228,9 @@
             width: 96px;
             height: 96px;
             border-radius: 22px;
-            background: rgba(6, 11, 25, 0.88);
-            border: 2px solid rgba(255, 255, 255, 0.78);
-            box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55), 0 0 22px rgba(0, 212, 255, 0.45);
+            background: rgba(6, 11, 25, 0.92);
+            border: 2px solid rgba(0, 212, 255, 0.72);
+            box-shadow: 0 12px 30px rgba(2, 6, 23, 0.65), 0 0 22px rgba(0, 212, 255, 0.35);
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -360,7 +360,6 @@
     <!-- APP LOCK (MAIN LOGIN PIN) OVERLAY -->
     <div id="appLockOverlay" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto no-print">
         <div class="auth-neon-wrapper auth-flip-enter">
-            <!-- Left: Main PIN Form -->
             <div class="auth-neon-form-side order-2 md:order-1 space-y-6">
                 <div class="text-center md:text-left">
                     <span class="inline-block text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-2">Step 1 · Security Gate</span>
@@ -377,7 +376,6 @@
                 </form>
             </div>
 
-            <!-- Right: Slanted Cyan Welcome + Logo -->
             <div class="auth-neon-visual-side slant-right order-1 md:order-2 gap-4">
                 <div class="auth-neon-logo-frame">
                     <img src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
@@ -394,7 +392,6 @@
     <!-- ROLE / USER LOGIN GATE -->
     <div id="roleGateOverlay" class="fixed inset-0 z-[95] bg-slate-950/95 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto no-print">
         <div class="auth-neon-wrapper auth-flip-enter">
-            <!-- Left: Slanted Cyan Welcome + Logo (Flipped side like turning a page) -->
             <div class="auth-neon-visual-side slant-left order-1 gap-4">
                 <div class="auth-neon-logo-frame">
                     <img src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
@@ -409,7 +406,6 @@
                 </button>
             </div>
 
-            <!-- Right: Role & Account Form -->
             <div class="auth-neon-form-side order-2 space-y-4">
                 <div>
                     <span class="inline-block text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-1.5">Step 2 · Account Access</span>
@@ -679,11 +675,11 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
-                <button type="button" data-stage-filter="ALL" onclick="setStageFilter('ALL')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500">All</button>
-                <button type="button" data-stage-filter="1ST" onclick="setStageFilter('1ST')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">1ST (500)</button>
-                <button type="button" data-stage-filter="2ND" onclick="setStageFilter('2ND')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40">2ND (600)</button>
-                <button type="button" data-stage-filter="BALANCE" onclick="setStageFilter('BALANCE')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">BALANCE QTY</button>
+            <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+                <button type="button" data-stage-filter="ALL" onclick="setStageFilter('ALL')" class="stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500 shrink-0">All</button>
+                <button type="button" data-stage-filter="1ST" onclick="setStageFilter('1ST')" class="stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0">1ST (500)</button>
+                <button type="button" data-stage-filter="2ND" onclick="setStageFilter('2ND')" class="stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40 shrink-0">2ND (600)</button>
+                <button type="button" data-stage-filter="BALANCE" onclick="setStageFilter('BALANCE')" class="stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shrink-0">BALANCE QTY</button>
             </div>
 
             <div id="mobileCardsContainer" class="space-y-5 pb-10"></div>
@@ -951,7 +947,7 @@
             localStorage.setItem('ncp_lang', lang);
             ['en', 'mm', 'my'].forEach(code => {
                 const btn = document.getElementById(`lang-${code}`);
-                if (btn) btn.className = code === lang ? 'lift-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold transition-colors' : 'lift-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-slate-300 hover:text-white text-xs font-bold transition-colors';
+                if (btn) btn.className = code === lang ? 'lift-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-600 text-white text-[11px] sm:text-xs font-bold transition-colors' : 'lift-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-300 hover:text-white text-[11px] sm:text-xs font-bold transition-colors';
             });
             ['lblActiveUser','lblTabMobile','lblTabVmi','lblTabWip','lblTabLogs','lblTabUsers','lblTotalLots','lblTotalQty','lblReportDate','lblAddPartBtn','lblPrintNcpBtn','lblLogsTitle','lblLogsDesc','lblUsersTitle','lblUsersDesc','lblBackupTitle','lblExportBackup','lblImportBackup'].forEach(id => {
                 const el = document.getElementById(id);
@@ -1474,11 +1470,11 @@
             activeStageFilter = stage || 'ALL';
             document.querySelectorAll('.stage-filter-chip').forEach(btn => {
                 const s = btn.getAttribute('data-stage-filter');
-                if (s === activeStageFilter) btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500';
-                else if (s === '1ST') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
-                else if (s === '2ND') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40';
-                else if (s === 'BALANCE') btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40';
-                else btn.className = 'stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700';
+                if (s === activeStageFilter) btn.className = 'stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500 shrink-0';
+                else if (s === '1ST') btn.className = 'stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0';
+                else if (s === '2ND') btn.className = 'stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40 shrink-0';
+                else if (s === 'BALANCE') btn.className = 'stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shrink-0';
+                else btn.className = 'stage-filter-chip lift-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700 shrink-0';
             });
             renderMobileCards();
         }
@@ -1836,7 +1832,6 @@
         const db = getFirestore(app);
         const stateDocRef = doc(db, "ncp_tracker", "live_state");
 
-        // Debounce timer reference for cloud writes
         let _pushDebounceTimer = null;
 
         function updateSyncBadge(status, isError = false) {
