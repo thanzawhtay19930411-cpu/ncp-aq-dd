@@ -161,6 +161,110 @@
         .wip-input { min-width: 72px; white-space: nowrap; }
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
+
+        /* Neon Cyan Split-Screen Login Design */
+        .auth-neon-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 820px;
+            min-height: 470px;
+            background: #0b1324;
+            border: 2px solid #00d4ff;
+            border-radius: 24px;
+            box-shadow: 0 0 28px rgba(0, 212, 255, 0.32), 0 24px 60px -15px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 768px) {
+            .auth-neon-wrapper {
+                flex-direction: row;
+                align-items: stretch;
+            }
+        }
+        .auth-neon-form-side {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        @media (min-width: 768px) {
+            .auth-neon-form-side {
+                width: 52%;
+                padding: 2.5rem 2.75rem;
+            }
+        }
+        .auth-neon-visual-side {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 1.75rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #00d4ff 0%, #0284c7 58%, #0369a1 100%);
+            color: #ffffff;
+        }
+        @media (min-width: 768px) {
+            .auth-neon-visual-side {
+                width: 48%;
+                padding: 2.5rem 2rem;
+            }
+            .auth-neon-visual-side.slant-right {
+                clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+                padding-left: 3.5rem;
+            }
+            .auth-neon-visual-side.slant-left {
+                clip-path: polygon(0 0, 100% 0, 84% 100%, 0% 100%);
+                padding-right: 3.5rem;
+            }
+        }
+        .auth-neon-logo-frame {
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            background: rgba(6, 11, 25, 0.88);
+            border: 2px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55), 0 0 22px rgba(0, 212, 255, 0.45);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-neon-btn {
+            background: linear-gradient(90deg, #00d4ff 0%, #0284c7 100%);
+            color: #02101f;
+            font-weight: 800;
+            box-shadow: 0 0 18px rgba(0, 212, 255, 0.35);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+        }
+        .auth-neon-btn:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 0 26px rgba(0, 212, 255, 0.58);
+            transform: translateY(-1px);
+        }
+        .auth-neon-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+        @keyframes authPageFlipIn {
+            0% {
+                opacity: 0;
+                transform: perspective(1200px) rotateY(-12deg) translateX(28px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1200px) rotateY(0deg) translateX(0) scale(1);
+            }
+        }
+        .auth-flip-enter {
+            animation: authPageFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-origin: center center;
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden print-mode-ncp">
@@ -255,591 +359,89 @@
 
     <!-- APP LOCK (MAIN LOGIN PIN) OVERLAY -->
     <div id="appLockOverlay" class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto no-print">
-        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-xs w-full p-6 text-center space-y-5">
-            <div class="mx-auto w-16 h-16 rounded-2xl overflow-hidden border border-blue-500/40 shadow-lg bg-slate-950 flex items-center justify-center">
-                <img src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
+        <div class="auth-neon-wrapper auth-flip-enter">
+            <!-- Left: Main PIN Form -->
+            <div class="auth-neon-form-side order-2 md:order-1 space-y-6">
+                <div class="text-center md:text-left">
+                    <span class="inline-block text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-2">Step 1 · Security Gate</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Login</h2>
+                    <p class="text-xs text-slate-400 mt-1">Enter Main PIN or VIP View PIN</p>
+                </div>
+                <form onsubmit="submitAppLockPin(event)" class="space-y-4">
+                    <div>
+                        <label for="appLockPinInput" class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300/90 mb-1.5">PIN Code</label>
+                        <input type="password" id="appLockPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3.5 bg-slate-950/90 text-white text-center text-2xl font-extrabold tracking-[0.45em] border-b-2 border-cyan-400/60 border-t-0 border-x-0 rounded-xl focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-500/30 transition">
+                    </div>
+                    <p id="appLockError" class="hidden text-xs font-semibold text-rose-400 text-center md:text-left">Incorrect PIN. Please try again.</p>
+                    <button type="submit" class="auth-neon-btn w-full py-3.5 rounded-full text-sm tracking-wide">Unlock App</button>
+                </form>
             </div>
-            <div>
-                <h2 id="lockScreenTitle" class="text-lg font-extrabold text-white">NCP - WAITING REWORK DD</h2>
-                <p class="text-xs text-slate-400 mt-1">Enter Main PIN or VIP View PIN</p>
+
+            <!-- Right: Slanted Cyan Welcome + Logo -->
+            <div class="auth-neon-visual-side slant-right order-1 md:order-2 gap-4">
+                <div class="auth-neon-logo-frame">
+                    <img src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-1.5">
+                    <p class="text-xl sm:text-2xl font-black tracking-wide uppercase drop-shadow">Welcome Back!</p>
+                    <h3 id="lockScreenTitle" class="text-xs sm:text-sm font-extrabold text-white/95 uppercase tracking-wider">NCP - WAITING REWORK DD</h3>
+                    <p class="text-[11px] text-white/80">AQ &amp; DD Live Tracking System</p>
+                </div>
             </div>
-            <form onsubmit="submitAppLockPin(event)" class="space-y-3">
-                <input type="password" id="appLockPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <p id="appLockError" class="hidden text-xs font-semibold text-rose-400">Incorrect PIN. Please try again.</p>
-                <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg active:scale-95 transition">Unlock App</button>
-            </form>
         </div>
     </div>
 
     <!-- ROLE / USER LOGIN GATE -->
     <div id="roleGateOverlay" class="fixed inset-0 z-[95] bg-slate-950/95 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto no-print">
-        <div class="lift-card bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl max-w-sm w-full p-6 space-y-5">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-11 h-11 rounded-xl overflow-hidden border border-blue-500/40 bg-slate-950 shrink-0 flex items-center justify-center">
-                        <img src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <h2 id="roleGateTitle" class="text-sm font-extrabold text-white leading-tight">NCP - WAITING REWORK DD</h2>
-                        <p class="text-[11px] text-slate-400">Select your account & enter PIN</p>
-                    </div>
+        <div class="auth-neon-wrapper auth-flip-enter">
+            <!-- Left: Slanted Cyan Welcome + Logo (Flipped side like turning a page) -->
+            <div class="auth-neon-visual-side slant-left order-1 gap-4">
+                <div class="auth-neon-logo-frame">
+                    <img src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
                 </div>
-                <button type="button" onclick="logoutApp()" class="lift-btn p-2 rounded-xl bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock App">
-                    <i data-lucide="lock" class="w-4 h-4"></i>
+                <div class="space-y-1.5">
+                    <p class="text-xl sm:text-2xl font-black tracking-wide uppercase drop-shadow">Welcome!</p>
+                    <h2 id="roleGateTitle" class="text-xs sm:text-sm font-extrabold text-white/95 uppercase tracking-wider leading-tight">NCP - WAITING REWORK DD</h2>
+                    <p class="text-[11px] text-white/80">Select your account &amp; enter PIN</p>
+                </div>
+                <button type="button" onclick="logoutApp()" class="mt-2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-950/75 hover:bg-rose-600 text-white text-xs font-bold border border-white/40 transition shadow-md" title="Lock App">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock App
                 </button>
             </div>
-            <form onsubmit="submitRoleGateLogin(event)" class="space-y-3">
+
+            <!-- Right: Role & Account Form -->
+            <div class="auth-neon-form-side order-2 space-y-4">
                 <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">1. Select Role</label>
-                    <div id="roleGateRoleCards" class="grid grid-cols-2 gap-2"></div>
+                    <span class="inline-block text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-1.5">Step 2 · Account Access</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Select Role</h3>
                 </div>
-                <div id="roleGateUserStep" class="hidden space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label class="block text-[11px] font-bold uppercase text-slate-400">2. Select Account</label>
-                        <button type="button" onclick="backToRoleGateRoles()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">← Change Role</button>
+                <form onsubmit="submitRoleGateLogin(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-cyan-300/80 mb-1.5">1. Select Role</label>
+                        <div id="roleGateRoleCards" class="grid grid-cols-2 gap-2"></div>
                     </div>
-                    <div id="roleGateUserCards" class="max-h-52 overflow-y-auto space-y-1.5 pr-0.5"></div>
-                    <select id="roleGateUserSelect" class="hidden"></select>
-                </div>
-                <div id="roleGatePinStep" class="hidden space-y-2 pt-1">
-                    <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
-                        <span id="roleGateSelectedSummary" class="text-xs font-extrabold text-white">-</span>
-                        <div class="flex items-center gap-2">
-                            <span id="roleGateAdminChangeRoleLabel" class="hidden text-[10px] font-bold text-slate-400">← Change Role</span>
-                            <button type="button" onclick="backToRoleGateUsers()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300">Change</button>
+                    <div id="roleGateUserStep" class="hidden space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-[11px] font-bold uppercase text-cyan-300/80">2. Select Account</label>
+                            <button type="button" onclick="backToRoleGateRoles()" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300">← Change Role</button>
                         </div>
+                        <div id="roleGateUserCards" class="max-h-48 overflow-y-auto space-y-1.5 pr-0.5"></div>
+                        <select id="roleGateUserSelect" class="hidden"></select>
                     </div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">3. PIN Code</label>
-                    <input type="password" id="roleGatePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <p id="roleGateError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for selected account.</p>
-                    <button type="submit" class="lift-btn w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg active:scale-95 transition">Login</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Top App Header -->
-    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 no-print">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="rounded-xl shadow-sm border border-blue-500/40 w-11 h-11 flex items-center justify-center overflow-hidden shrink-0 bg-slate-950">
-                        <img id="factoryLogoImg" src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <h1 id="headerAppTitle" class="font-bold text-base sm:text-lg leading-tight">NCP - WAITING REWORK DD</h1>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <p class="text-xs text-slate-400">AQ & DD Live Tracking System</p>
-                            <span id="syncStatus" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                                Connecting...
-                            </span>
+                    <div id="roleGatePinStep" class="hidden space-y-2 pt-1">
+                        <div class="flex items-center justify-between bg-slate-950/90 border border-cyan-500/30 rounded-xl px-3 py-2">
+                            <span id="roleGateSelectedSummary" class="text-xs font-extrabold text-white">-</span>
+                            <div class="flex items-center gap-2">
+                                <span id="roleGateAdminChangeRoleLabel" class="hidden text-[10px] font-bold text-slate-400">← Change Role</span>
+                                <button type="button" onclick="backToRoleGateUsers()" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300">Change</button>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
-                <div class="flex items-center gap-1 bg-slate-800/90 border border-slate-700 rounded-xl p-1 self-start sm:self-auto">
-                    <button type="button" id="lang-en" onclick="setLanguage('en')" class="lift-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold transition-colors">
-                        <svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>
-                        <span>EN</span>
-                    </button>
-                    <button type="button" id="lang-mm" onclick="setLanguage('mm')" class="lift-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-slate-300 hover:text-white text-xs font-bold transition-colors">
-                        <svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#FECB00"/><rect y="4" width="18" height="4" fill="#34B233"/><rect y="8" width="18" height="4" fill="#EA2839"/><polygon points="9,2.1 10.1,5.4 13.6,5.4 10.8,7.4 11.8,10.7 9,8.7 6.2,10.7 7.2,7.4 4.4,5.4 7.9,5.4" fill="#fff"/></svg>
-                        <span>MM</span>
-                    </button>
-                    <button type="button" id="lang-my" onclick="setLanguage('my')" class="lift-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-slate-300 hover:text-white text-xs font-bold transition-colors">
-                        <svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 28 14" aria-hidden="true"><rect width="28" height="14" fill="#fff"/><g fill="#CC0001"><rect y="0" width="28" height="1"/><rect y="2" width="28" height="1"/><rect y="4" width="28" height="1"/><rect y="6" width="28" height="1"/><rect y="8" width="28" height="1"/><rect y="10" width="28" height="1"/><rect y="12" width="28" height="1"/></g><rect width="14" height="8" fill="#010066"/><circle cx="6.2" cy="4" r="2.6" fill="#FFCC00"/><circle cx="7.1" cy="4" r="2.1" fill="#010066"/><polygon points="10.2,2.2 10.7,3.5 12.1,3.5 11,4.3 11.4,5.6 10.2,4.8 9,5.6 9.4,4.3 8.3,3.5 9.7,3.5" fill="#FFCC00"/></svg>
-                        <span>MY</span>
-                    </button>
-                </div>
-
-                <div class="relative w-full sm:w-auto">
-                    <div id="activeUserCardTrigger" onclick="toggleUserSwitchPopover(event)" class="lift-card flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 cursor-pointer select-none">
-                        <i data-lucide="user-circle" class="w-5 h-5 text-blue-400 shrink-0"></i>
-                        <div class="flex flex-col flex-1 min-w-[110px]">
-                            <span id="lblActiveUser" class="text-[10px] text-slate-400 uppercase font-semibold tracking-wider leading-none">Active User</span>
-                            <span id="activeUserNameDisplay" class="text-sm font-semibold text-white truncate mt-0.5">Select User...</span>
-                        </div>
-                        <span id="activeRoleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 border border-slate-600 uppercase">LOCKED</span>
-                        <button type="button" onclick="event.stopPropagation(); logoutApp();" class="lift-btn ml-1 p-1 rounded-lg bg-slate-700/70 hover:bg-rose-600/80 text-slate-300 hover:text-white transition" title="Lock / Logout">
-                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                    <div id="userSwitchPopover" class="hidden absolute right-0 top-full mt-2 z-50 w-64 bg-slate-950 border border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1.5">
-                        <div class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-800">Quick Switch (Role PIN)</div>
-                        <div id="userSwitchPopoverList" class="max-h-64 overflow-y-auto space-y-1"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-800">
-            <button onclick="switchTab('mobile')" id="tab-mobile" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-blue-500 text-blue-400 whitespace-nowrap transition-colors">
-                <i data-lucide="smartphone" class="w-4 h-4"></i>
-                <span id="lblTabMobile">Update Lots (AQ/DD)</span>
-            </button>
-            <button onclick="switchTab('vmi')" id="tab-vmi" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                <span id="lblTabVmi">DD VMI</span>
-            </button>
-            <button onclick="switchTab('wip')" id="tab-wip" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="boxes" class="w-4 h-4"></i>
-                <span id="lblTabWip">DD WIP</span>
-            </button>
-            <button onclick="switchTab('logs')" id="tab-logs" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="history" class="w-4 h-4"></i>
-                <span id="lblTabLogs">Audit Log (History)</span>
-            </button>
-            <button onclick="switchTab('users')" id="tab-users" class="tab-btn flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap transition-colors">
-                <i data-lucide="users" class="w-4 h-4"></i>
-                <span id="lblTabUsers">Manage Users</span>
-            </button>
-        </div>
-    </header>
-
-    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5">
-        <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 scale-90 opacity-0 pointer-events-none transition-all duration-200 bg-slate-900/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-emerald-500/40 flex items-center gap-2.5 max-w-[90vw] no-print">
-            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-            <span id="toastMsg" class="text-sm font-semibold text-center">Updated successfully</span>
-        </div>
-
-        <!-- TAB 1: MOBILE UPDATE VIEW -->
-        <section id="view-mobile" class="space-y-4 no-print">
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <div class="lift-card bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20">
-                    <p id="lblTotalLots" class="text-xs font-semibold text-blue-300/80 uppercase">Total Lots</p>
-                    <p id="summaryTotalLot" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</p>
-                </div>
-                <div class="lift-card bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-cyan-500/20">
-                    <p id="lblTotalQty" class="text-xs font-semibold text-cyan-300/80 uppercase">Total Qty (PCS)</p>
-                    <p id="summaryTotalQty" class="text-2xl sm:text-3xl font-extrabold text-cyan-400 mt-1">0</p>
-                </div>
-                <div class="lift-card col-span-2 sm:col-span-1 bg-slate-900/90 p-4 rounded-2xl shadow-lg border border-blue-500/20 flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <p id="lblReportDate" class="text-xs font-semibold text-blue-300/80 uppercase">Report Date</p>
-                        <button type="button" onclick="openDatePicker()" class="lift-btn text-blue-400 hover:text-blue-300 active:scale-95 transition p-1 -m-1 rounded-lg" title="Pick Date">
-                            <i data-lucide="calendar" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                    <div class="relative mt-1">
-                        <input type="text" id="reportDateInput" value="26/12/2026" onchange="updateDate(this.value)" class="w-full text-lg font-bold text-white bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <input type="date" id="reportDatePicker" onchange="handleDatePickerChange(this.value)" class="sr-only" aria-label="Select Report Date">
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-3">
-                <div class="lift-card relative flex-1 rounded-2xl">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="searchInput" onfocus="openSearchDropdown()" oninput="renderMobileCards(); renderSearchDropdown();" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-3 bg-slate-900/90 text-white placeholder-slate-400 border border-slate-700 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <div id="searchDropdown" class="hidden absolute left-0 right-0 top-full mt-2 z-30 bg-slate-900/98 border border-slate-700 rounded-2xl shadow-2xl max-h-64 overflow-y-auto p-1.5 space-y-1"></div>
-                </div>
-                <button type="button" onclick="openAddRowModal()" class="lift-btn flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span id="lblAddPartBtn">Add New Part / Row</span>
-                </button>
-                <button type="button" onclick="openReportAndPrint()" class="lift-btn flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-2xl shadow-lg active:scale-95 transition shrink-0">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span id="lblPrintNcpBtn">Print A4</span>
-                </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 px-0.5">
-                <button type="button" data-stage-filter="ALL" onclick="setStageFilter('ALL')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500">All</button>
-                <button type="button" data-stage-filter="1ST" onclick="setStageFilter('1ST')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">1ST (500)</button>
-                <button type="button" data-stage-filter="2ND" onclick="setStageFilter('2ND')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40">2ND (600)</button>
-                <button type="button" data-stage-filter="BALANCE" onclick="setStageFilter('BALANCE')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">Balance</button>
-            </div>
-
-            <div id="mobileCardsContainer" class="space-y-6"></div>
-        </section>
-
-        <!-- A4 REPORT VIEW -->
-        <section id="view-report" class="hidden space-y-4">
-            <div class="flex items-center justify-between bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
-                <div class="flex items-center gap-3">
-                    <button type="button" onclick="switchTab('mobile')" class="lift-btn flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">
-                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
-                    </button>
-                    <div>
-                        <h2 class="text-sm sm:text-base font-bold text-white">A4 Report Preview</h2>
-                        <p class="text-xs text-slate-400">Ready to print on a single A4 portrait sheet</p>
-                    </div>
-                </div>
-                <button type="button" onclick="printSheet('ncp')" class="lift-btn flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
-                    <i data-lucide="printer" class="w-4 h-4"></i> Print A4
-                </button>
-            </div>
-
-            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-4 sm:p-6 overflow-x-auto">
-                <div class="flex items-center justify-center border-b-2 border-black pb-2 mb-2">
-                    <div class="text-center">
-                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-600">DATE</p>
-                        <p id="printDateDisplay" class="text-lg font-extrabold tracking-wide">26/12/2026</p>
-                    </div>
-                </div>
-                <table class="report-table text-xs">
-                    <thead>
-                        <tr class="bg-slate-800 text-white">
-                            <th class="w-8 p-1">NO.</th>
-                            <th class="p-1.5 text-left">PART NUMBER</th>
-                            <th class="p-1.5 w-14">LOT</th>
-                            <th class="p-1.5 w-14">LOC</th>
-                            <th class="p-1.5 w-16">LOT SIZE</th>
-                            <th class="p-1.5 w-20 text-right">QTY (PCS)</th>
-                            <th class="p-1.5">REMARK</th>
-                        </tr>
-                    </thead>
-                    <tbody id="printTableBody"></tbody>
-                    <tfoot>
-                        <tr class="bg-slate-200 font-extrabold text-black">
-                            <td colspan="2" class="p-1.5 text-right uppercase">Grand Total</td>
-                            <td id="printTotalLot" class="p-1.5 text-center">0</td>
-                            <td colspan="2"></td>
-                            <td id="printTotalQty" class="p-1.5 text-right pr-2">0</td>
-                            <td></td>
-                        </tr>
-                    </tfoot>
-                </table>
-
-                <!-- SUMMARY BY PART NUMBER (Auto-grouped 2-Column Grid for A4) -->
-                <div id="printPartSummarySection" class="mt-3 pt-1">
-                    <div class="text-center text-[10px] font-extrabold uppercase tracking-wider bg-slate-200 border border-black border-b-0 py-0.5 text-black">
-                        SUMMARY BY PART NUMBER (TOTAL LOT &amp; QTY)
-                    </div>
-                    <div id="printPartSummaryContainer" class="grid grid-cols-2 gap-0"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 2B: DD VMI -->
-        <section id="view-vmi" class="hidden space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
-                <div>
-                    <h2 class="text-sm sm:text-base font-bold text-white">DD VMI — Shiftly Task Status (Separate A4)</h2>
-                    <p class="text-xs text-slate-400">Independent sheet: Packing (Part + Lot), Visual Operator & TAK MAL (Absent)</p>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                    <button type="button" onclick="syncVmiDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">Auto Date (Today)</button>
-                    <button type="button" onclick="resetVmiSheetConfirm()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">Clear Sheet</button>
-                    <button type="button" onclick="printSheet('vmi')" class="lift-btn flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
-                        <i data-lucide="printer" class="w-4 h-4"></i> Print DD VMI A4
-                    </button>
-                </div>
-            </div>
-            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto">
-                <div class="min-w-[560px]">
-                    <table class="vmi-table text-[11px] table-fixed w-full">
-                        <thead>
-                            <tr>
-                                <th colspan="2" class="bg-slate-200 text-black font-extrabold text-left px-2 py-1.5">DD-VMI SHIFTLY TASK STATUS</th>
-                                <th colspan="2" class="bg-slate-100 text-black font-bold text-left px-2 py-1.5">
-                                    SHIFT:
-                                    <select id="vmiShift" onchange="updateVmiMeta('shift', this.value)" class="vmi-input font-extrabold uppercase ml-1">
-                                        <option value="MORNING">MORNING</option>
-                                        <option value="NIGHT">NIGHT</option>
-                                    </select>
-                                </th>
-                            </tr>
-                            <tr>
-                                <th colspan="2" class="bg-white text-black font-bold text-left px-2 py-1">
-                                    PREPARED TO : <input id="vmiPreparedTo" type="text" onchange="updateVmiMeta('preparedTo', this.value)" class="vmi-input font-extrabold uppercase w-28 ml-1" placeholder="ZUL">
-                                </th>
-                                <th colspan="2" class="bg-white text-black font-bold text-left px-2 py-1">
-                                    DATE: <input id="vmiDate" type="text" onchange="updateVmiMeta('date', this.value)" class="vmi-input font-extrabold w-32 ml-1" placeholder="26-Dec-26">
-                                </th>
-                            </tr>
-                            <tr class="bg-slate-300 text-black font-extrabold">
-                                <th class="w-8 p-1">MT TY</th>
-                                <th class="p-1 w-28">PART NUMBER</th>
-                                <th class="p-1 w-20">QTY OF LOT</th>
-                                <th class="p-1">VISUAL OPERATOR</th>
-                            </tr>
-                        </thead>
-                        <tbody id="vmiMainBody"></tbody>
-                        <tbody id="vmiGroupBody"></tbody>
-                    </table>
-                    <table class="vmi-table text-[11px] table-fixed w-full -mt-px">
-                        <thead>
-                            <tr class="bg-slate-300 text-black font-extrabold">
-                                <th class="w-8 p-1"></th>
-                                <th class="p-1 w-28">PART NO</th>
-                                <th class="p-1 w-20">QTY OF LOT</th>
-                                <th class="p-1">ACTIVIST OPERATOR</th>
-                            </tr>
-                        </thead>
-                        <tbody id="vmiPackingBody"></tbody>
-                    </table>
-                    <table class="vmi-table text-[11px] table-fixed w-full -mt-px"><tbody id="vmiSupportBody"></tbody></table>
-                    <table class="vmi-table text-[11px] table-fixed w-full -mt-px">
-                        <thead>
-                            <tr class="bg-slate-700 text-white font-extrabold">
-                                <th class="w-8 p-1 bg-slate-200 text-black"></th>
-                                <th class="p-1 w-48 text-left">TAK MAI</th>
-                                <th class="p-1 text-left">REMARK</th>
-                            </tr>
-                        </thead>
-                        <tbody id="vmiTakMalBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 2C: DD WIP -->
-        <section id="view-wip" class="hidden space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-900/90 p-3 sm:p-4 rounded-2xl border border-slate-800 no-print">
-                <div>
-                    <h2 class="text-sm sm:text-base font-bold text-white">DD WIP — Stock, FG Store & Shipment</h2>
-                    <p class="text-xs text-slate-400">Adding a Shipment automatically deducts from FG (store); click Save on a row to record in History</p>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                    <button type="button" onclick="openShipmentHistoryModal()" class="lift-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow transition">
-                        <i data-lucide="history" class="w-4 h-4"></i> History (<span id="shipmentHistoryCount">0</span>)
-                    </button>
-                    <button type="button" onclick="syncWipDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition">Auto Date (Today)</button>
-                    <button type="button" onclick="printSheet('wip')" class="lift-btn flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl shadow active:scale-95 transition">
-                        <i data-lucide="printer" class="w-4 h-4"></i> Print DD WIP A4
-                    </button>
-                </div>
-            </div>
-            <div class="print-container bg-white text-black rounded-2xl shadow-xl p-3 sm:p-5 overflow-x-auto space-y-4">
-                <div class="flex items-center justify-between border-b-2 border-black pb-1.5">
-                    <div class="text-xs font-extrabold uppercase tracking-wider">DD WIP — Work in Progress & FG Store</div>
-                    <div class="text-xs font-extrabold">
-                        DATE : <input id="wipDate" type="text" onchange="updateWipDate(this.value)" class="wip-input font-extrabold w-28 text-right" placeholder="26/12/2026">
-                    </div>
-                </div>
-                <table class="wip-table text-[10px]">
-                    <thead>
-                        <tr class="bg-slate-800 text-white font-bold">
-                            <th class="w-8 p-1">S/N</th>
-                            <th class="p-1 text-left min-w-[140px]">P/N</th>
-                            <th class="p-1 text-right">A/W (VMI)</th>
-                            <th class="p-1 text-right">A/W (packing)</th>
-                            <th class="p-1 text-right">(FG) waiting send to store</th>
-                            <th class="p-1 text-right">FG (store)</th>
-                            <th class="p-1 text-right">Balance Stock</th>
-                            <th class="p-1 text-right">On Hand</th>
-                            <th class="p-1 text-right">A.W Rework</th>
-                            <th class="p-1 text-right bg-slate-900">DD WIP</th>
-                            <th class="p-1 w-12 no-print">Del</th>
-                        </tr>
-                    </thead>
-                    <tbody id="wipTableBody"></tbody>
-                    <tfoot id="wipTableFoot"></tfoot>
-                </table>
-                <div class="space-y-2 pt-1">
-                    <div class="flex flex-wrap items-center justify-center gap-2">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 border border-slate-900 bg-slate-100 px-6 py-1">SHIPMENT</h3>
-                        <button type="button" id="btnAddShipment" onclick="addShipmentRow()" class="lift-btn no-print px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition shrink-0">+ Add Shipment</button>
-                    </div>
-                    <table class="wip-table text-[10px] max-w-3xl mx-auto">
-                        <thead>
-                            <tr class="bg-slate-700 text-white font-bold">
-                                <th class="p-1 w-24">Date</th>
-                                <th class="p-1 w-32">P/N</th>
-                                <th class="p-1 w-28">Location</th>
-                                <th class="p-1 w-28 text-right">Total Qty(Pcs)</th>
-                                <th class="p-1 w-20 no-print">History</th>
-                                <th class="p-1 w-14 no-print">Del</th>
-                            </tr>
-                        </thead>
-                        <tbody id="wipShipmentBody"></tbody>
-                        <tfoot id="wipShipmentFoot"></tfoot>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 3: AUDIT LOG -->
-        <section id="view-logs" class="hidden space-y-4 no-print">
-            <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div>
-                        <h2 id="lblLogsTitle" class="font-bold text-base text-slate-900">Admin Audit Log</h2>
-                        <p id="lblLogsDesc" class="text-xs text-slate-500 mt-0.5">Tracks who updated which Part Number, with exact date and time.</p>
-                    </div>
-                    <button type="button" onclick="clearLogsConfirm()" class="lift-btn px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition self-start sm:self-auto">Clear Logs</button>
-                </div>
-                <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-100 text-xs uppercase text-slate-600">
-                            <tr>
-                                <th class="px-4 py-2.5">Timestamp</th>
-                                <th class="px-4 py-2.5">User</th>
-                                <th class="px-4 py-2.5">Part Number</th>
-                                <th class="px-4 py-2.5">Change</th>
-                            </tr>
-                        </thead>
-                        <tbody id="auditLogTableBody" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-                <p id="noLogsMessage" class="hidden text-center text-xs text-slate-400 py-4">No audit logs recorded yet.</p>
-            </div>
-        </section>
-
-        <!-- TAB 4: MANAGE USERS -->
-        <section id="view-users" class="hidden space-y-4 no-print">
-            <div id="adminTitleSettingsCard" class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
-                <div>
-                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
-                        <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i> App Title Settings (Admin Only)
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-1">Change the main name shown on Header, Login Screen, and Print A4 Report.</p>
-                </div>
-                <form onsubmit="handleSaveAppTitle(event)" class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="appTitleInput" required placeholder="NCP - WAITING REWORK DD" class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button type="submit" class="lift-btn px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shrink-0">Save Name</button>
-                </form>
-            </div>
-
-            <div id="adminPinSettingsCard" class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
-                <div>
-                    <h2 class="font-bold text-base text-slate-900 flex items-center gap-2">
-                        <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i> PIN Security Settings (Admin Only)
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-1">Only Admin can change the Main Login PIN and Role PINs. Changes sync live across all phones.</p>
-                </div>
-                <form onsubmit="handleSavePins(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Main Login PIN</label>
-                        <input type="text" id="pinMainInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-extrabold text-center tracking-widest">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-blue-700 mb-1">Admin PIN</label>
-                        <input type="text" id="pinAdminInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-blue-200 bg-blue-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-amber-700 mb-1">DD Leader PIN</label>
-                        <input type="text" id="pinDdInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-amber-200 bg-amber-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-emerald-700 mb-1">AQ Operator PIN</label>
-                        <input type="text" id="pinAqInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-emerald-200 bg-emerald-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-purple-700 mb-1">Abg Min (WIP)</label>
-                        <input type="text" id="pinWipInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-purple-200 bg-purple-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-yellow-700 mb-1">VIP View PIN</label>
-                        <input type="text" id="pinVipInput" inputmode="numeric" maxlength="6" required class="w-full px-3 py-2 border border-yellow-300 bg-yellow-50 rounded-xl text-sm font-extrabold text-center tracking-widest">
-                    </div>
-                    <div class="col-span-2 sm:col-span-6 flex justify-end">
-                        <button type="submit" class="lift-btn px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Save PIN Changes</button>
+                        <label class="block text-[11px] font-bold uppercase text-cyan-300/80 mb-1">3. PIN Code</label>
+                        <input type="password" id="roleGatePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950/90 text-white text-center text-2xl font-extrabold tracking-[0.45em] border-b-2 border-cyan-400/60 border-t-0 border-x-0 rounded-xl focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-500/30">
+                        <p id="roleGateError" class="hidden text-xs font-semibold text-rose-400 text-center">Incorrect PIN for selected account.</p>
+                        <button type="submit" class="auth-neon-btn w-full py-3 rounded-full text-sm tracking-wide">Login</button>
                     </div>
                 </form>
-            </div>
-
-            <div id="adminBackupCard" class="lift-card bg-slate-900/95 border border-slate-700/80 text-white rounded-2xl shadow-lg p-4 sm:p-5 space-y-3">
-                <div class="flex items-center gap-2 text-amber-400 font-extrabold text-sm sm:text-base">
-                    <span id="lblBackupTitle">Backup & Restore Data</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button type="button" onclick="exportBackupJson()" class="lift-btn w-full py-3 px-4 rounded-2xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 transition">
-                        <span id="lblExportBackup">Export Backup (JSON)</span>
-                    </button>
-                    <label class="lift-btn w-full py-3 px-4 rounded-2xl bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-400/40 text-indigo-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition text-center">
-                        <span id="lblImportBackup">Restore Backup (JSON)</span>
-                        <input type="file" id="restoreBackupInput" accept="application/json,.json" onchange="importBackupJson(event)" class="hidden">
-                    </label>
-                </div>
-            </div>
-
-            <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-lg p-4 sm:p-5 space-y-4">
-                <div>
-                    <h2 id="lblUsersTitle" class="font-bold text-base text-slate-900 flex items-center gap-2">
-                        <i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i> Add New Operator / Leader
-                    </h2>
-                    <p id="lblUsersDesc" class="text-xs text-slate-500 mt-1">Admin can add new AQ Operators, DD Leaders, WIP, or VIP View users here.</p>
-                </div>
-                <form onsubmit="handleAddUser(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <input type="text" id="newUserName" required placeholder="Enter Name (e.g. Kyaw Kyaw)" class="px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <select id="newUserRole" class="px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="DD">DD Leader</option>
-                        <option value="AQ">AQ Operator</option>
-                        <option value="WIP">DD WIP</option>
-                        <option value="VIP">VIP View</option>
-                    </select>
-                    <button type="submit" class="lift-btn py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">+ Add User</button>
-                </form>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-amber-700 tracking-wider">DD Leaders</h3><div id="ddUsersList" class="space-y-2"></div></div>
-                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-emerald-700 tracking-wider">AQ Operators</h3><div id="aqUsersList" class="space-y-2"></div></div>
-                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-purple-700 tracking-wider">DD WIP</h3><div id="wipUsersList" class="space-y-2"></div></div>
-                    <div class="space-y-2"><h3 class="text-xs font-extrabold uppercase text-yellow-700 tracking-wider">VIP View</h3><div id="vipUsersList" class="space-y-2"></div></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Modals -->
-    <div id="addRowModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="lift-card bg-white text-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-bold text-base text-slate-900">Add New Part / Row</h3>
-                <button type="button" onclick="closeAddRowModal()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form onsubmit="handleAddRow(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
-                    <select id="newPartCategory" onchange="handleNewPartCategoryChange()" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
-                        <option value="WAITING REWORK NCP-1ST(500)">WAITING REWORK NCP-1ST(500)</option>
-                        <option value="WAITING REWORK NCP-2ND(600)">WAITING REWORK NCP-2ND(600)</option>
-                        <option value="DAIDO">DAIDO</option>
-                        <option value="BALANCE QTY">BALANCE QTY</option>
-                        <option value="ALUMINIUM SPACER">ALUMINIUM SPACER</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Part Number</label>
-                    <input type="text" id="newPartNumber" required placeholder="e.g. 1601-Ti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Initial Lots</label>
-                        <input type="number" id="newPartLot" inputmode="numeric" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Lot Size (PCS)</label>
-                        <input type="number" id="newPartLotSize" inputmode="numeric" value="500" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Location</label>
-                        <select id="newPartLocation" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
-                            <option value="DD">DD</option>
-                            <option value="AQ">AQ</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Remark</label>
-                        <input type="text" id="newPartRemark" placeholder="Optional" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
-                    </div>
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="button" onclick="closeAddRowModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
-                    <button type="submit" class="lift-btn flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">Save Part</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="deletePartModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-        <div class="lift-card bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
-            <div class="flex items-start gap-3">
-                <div class="bg-rose-500/20 p-2 rounded-xl text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-5 h-5"></i></div>
-                <div>
-                    <h3 class="font-bold text-base text-white">Delete Part Number?</h3>
-                    <p id="deletePartModalText" class="text-xs text-slate-300 mt-1">Are you sure you want to delete this part?</p>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <button type="button" onclick="closeDeletePartModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
-                <button type="button" onclick="confirmDeletePart()" class="lift-btn flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold">Delete</button>
             </div>
         </div>
     </div>
@@ -907,6 +509,405 @@
             </div>
         </div>
     </div>
+
+    <!-- ADD NEW PART / ROW MODAL -->
+    <div id="addRowModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[65] hidden flex items-center justify-center p-4 no-print">
+        <div class="lift-card bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-base text-white">Add New Part / Row</h3>
+                <button type="button" onclick="closeAddRowModal()" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleAddRow(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Category</label>
+                    <select id="newPartCategory" onchange="handleNewPartCategoryChange()" class="w-full px-3 py-2.5 bg-slate-950 text-white border border-slate-700 rounded-xl text-xs font-bold">
+                        <option value="WAITING REWORK NCP-1ST(500)">WAITING REWORK NCP-1ST(500)</option>
+                        <option value="WAITING REWORK NCP-2ND(600)">WAITING REWORK NCP-2ND(600)</option>
+                        <option value="DAIDO">DAIDO</option>
+                        <option value="BALANCE QTY">BALANCE QTY</option>
+                        <option value="ALUMINIUM SPACER">ALUMINIUM SPACER</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Part Number</label>
+                    <input type="text" id="newPartNumber" required placeholder="e.g. 1601-Ti" class="w-full px-3 py-2.5 bg-slate-950 text-white border border-slate-700 rounded-xl text-sm font-bold">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Lots</label>
+                        <input type="number" id="newPartLot" min="0" value="1" class="w-full px-2.5 py-2 bg-slate-950 text-white border border-slate-700 rounded-xl text-sm font-bold text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Lot Size</label>
+                        <input type="number" id="newPartLotSize" min="1" value="500" class="w-full px-2.5 py-2 bg-slate-950 text-white border border-slate-700 rounded-xl text-sm font-bold text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Loc</label>
+                        <select id="newPartLocation" class="w-full px-2 py-2 bg-slate-950 text-white border border-slate-700 rounded-xl text-xs font-bold">
+                            <option value="AQ">AQ</option>
+                            <option value="DD">DD</option>
+                            <option value="">-</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Remark</label>
+                    <input type="text" id="newPartRemark" placeholder="Optional remark..." class="w-full px-3 py-2 bg-slate-950 text-white border border-slate-700 rounded-xl text-xs">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeAddRowModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-xs font-bold text-slate-300 hover:bg-slate-800">Cancel</button>
+                    <button type="submit" class="lift-btn flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold">Add Part</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE PART CONFIRM MODAL -->
+    <div id="deletePartModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[65] hidden flex items-center justify-center p-4 no-print">
+        <div class="lift-card bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="bg-rose-500/20 p-2 rounded-xl text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-5 h-5"></i></div>
+                <div>
+                    <h3 class="font-bold text-base text-white">Delete Part?</h3>
+                    <p id="deletePartModalText" class="text-xs text-slate-300 mt-1">Are you sure you want to delete this part?</p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="closeDeletePartModal()" class="lift-btn flex-1 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+                <button type="button" onclick="confirmDeletePart()" class="lift-btn flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[150] pointer-events-none transition-all duration-200 scale-90 opacity-0 no-print">
+        <div class="px-4 py-2.5 rounded-full bg-slate-900/95 border border-cyan-500/50 text-white text-xs font-extrabold shadow-2xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span id="toastMsg">Ready</span>
+        </div>
+    </div>
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 no-print">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-3 pb-2 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 border border-cyan-500/40 overflow-hidden shrink-0">
+                        <img src="./logo.jpg" alt="Logo" data-logo-img class="w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 id="headerAppTitle" class="text-sm sm:text-base font-extrabold text-white truncate">NCP - WAITING REWORK DD</h1>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span class="text-[10px] text-slate-400 font-semibold">AQ &amp; DD Live Tracking System</span>
+                            <span id="syncStatus" class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Connecting...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+                    <div class="flex items-center gap-0.5 sm:gap-1 bg-slate-900 border border-slate-800 rounded-xl p-1 shrink-0">
+                        <button type="button" id="lang-en" onclick="setLanguage('en')" class="lift-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-600 text-white text-[11px] sm:text-xs font-bold transition-colors"><span>🇬🇧</span><span>EN</span></button>
+                        <button type="button" id="lang-mm" onclick="setLanguage('mm')" class="lift-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-300 hover:text-white text-[11px] sm:text-xs font-bold transition-colors"><span>🇲🇲</span><span>MM</span></button>
+                        <button type="button" id="lang-my" onclick="setLanguage('my')" class="lift-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-300 hover:text-white text-[11px] sm:text-xs font-bold transition-colors"><span>🇲🇾</span><span>MY</span></button>
+                    </div>
+                    <div class="relative shrink-0">
+                        <button type="button" id="activeUserCardTrigger" onclick="toggleUserSwitchPopover(event)" class="lift-btn flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-left">
+                            <div class="max-w-[90px] sm:max-w-none">
+                                <div id="lblActiveUser" class="text-[8px] sm:text-[9px] uppercase font-bold text-slate-400 leading-none truncate">Active User</div>
+                                <div id="activeUserNameDisplay" class="text-[11px] sm:text-xs font-extrabold text-white mt-0.5 truncate">Select User...</div>
+                            </div>
+                            <span id="activeRoleBadge" class="text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-700 text-slate-300 border border-slate-600 uppercase">LOCKED</span>
+                        </button>
+                        <div id="userSwitchPopover" class="hidden absolute right-0 mt-2 w-60 max-w-[90vw] bg-slate-950 border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 space-y-1.5">
+                            <div id="userSwitchPopoverList" class="max-h-60 overflow-y-auto space-y-1"></div>
+                            <button type="button" onclick="logoutApp()" class="w-full mt-1 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/40 transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock App
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1 overflow-x-auto pb-0.5 -mb-px">
+                <button type="button" id="tab-mobile" onclick="switchTab('mobile')" class="tab-btn whitespace-nowrap px-3.5 py-2 text-xs font-extrabold border-b-2 border-blue-500 text-blue-400 flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5"></i><span id="lblTabMobile">Update Lots (AQ/DD)</span></button>
+                <button type="button" id="tab-vmi" onclick="switchTab('vmi')" class="tab-btn whitespace-nowrap px-3.5 py-2 text-xs font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span id="lblTabVmi">DD VMI</span></button>
+                <button type="button" id="tab-wip" onclick="switchTab('wip')" class="tab-btn whitespace-nowrap px-3.5 py-2 text-xs font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5"><i data-lucide="box" class="w-3.5 h-3.5"></i><span id="lblTabWip">DD WIP</span></button>
+                <button type="button" id="tab-logs" onclick="switchTab('logs')" class="tab-btn whitespace-nowrap px-3.5 py-2 text-xs font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i><span id="lblTabLogs">Audit Log (History)</span></button>
+                <button type="button" id="tab-users" onclick="switchTab('users')" class="tab-btn whitespace-nowrap px-3.5 py-2 text-xs font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5"><i data-lucide="users" class="w-3.5 h-3.5"></i><span id="lblTabUsers">Manage Users</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full max-w-6xl mx-auto p-3 sm:p-4 space-y-4">
+
+        <!-- VIEW 1: MOBILE / LOT UPDATES -->
+        <section id="view-mobile" class="space-y-4 no-print">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                <div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div id="lblTotalLots" class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-400 truncate">Total Lots</div>
+                        <div id="summaryTotalLot" class="text-xl sm:text-2xl font-black text-white tabular-nums mt-0.5">0</div>
+                    </div>
+                    <div class="hidden sm:flex w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 items-center justify-center text-blue-400 shrink-0"><i data-lucide="layers" class="w-5 h-5"></i></div>
+                </div>
+                <div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div id="lblTotalQty" class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-400 truncate">Total Qty (PCS)</div>
+                        <div id="summaryTotalQty" class="text-xl sm:text-2xl font-black text-cyan-400 tabular-nums mt-0.5 truncate">0</div>
+                    </div>
+                    <div class="hidden sm:flex w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 items-center justify-center text-cyan-400 shrink-0"><i data-lucide="package" class="w-5 h-5"></i></div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-2">
+                    <div class="flex-1 min-w-0">
+                        <div id="lblReportDate" class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-400">Report Date</div>
+                        <input type="text" id="reportDateInput" onchange="updateDate(this.value)" class="w-full bg-transparent text-lg font-extrabold text-white focus:outline-none mt-0.5">
+                        <input type="date" id="reportDatePicker" onchange="handleDatePickerChange(this.value)" class="sr-only">
+                    </div>
+                    <button type="button" onclick="openDatePicker()" class="lift-btn p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200"><i data-lucide="calendar" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" onfocus="openSearchDropdown()" oninput="renderMobileCards(); renderSearchDropdown();" placeholder="Search Part Number (e.g. 1601-Ti, M041-021)..." class="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-slate-950 border border-slate-700 rounded-2xl shadow-2xl p-2 z-30 max-h-64 overflow-y-auto space-y-1"></div>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="openAddRowModal()" class="lift-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i><span id="lblAddPartBtn">Add New Part / Row</span></button>
+                    <button type="button" onclick="openReportAndPrint()" class="lift-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i><span id="lblPrintNcpBtn">Print A4</span></button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" data-stage-filter="ALL" onclick="setStageFilter('ALL')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-600 text-white border border-blue-500">All</button>
+                <button type="button" data-stage-filter="1ST" onclick="setStageFilter('1ST')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">1ST (500)</button>
+                <button type="button" data-stage-filter="2ND" onclick="setStageFilter('2ND')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40">2ND (600)</button>
+                <button type="button" data-stage-filter="BALANCE" onclick="setStageFilter('BALANCE')" class="stage-filter-chip lift-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">BALANCE QTY</button>
+            </div>
+
+            <div id="mobileCardsContainer" class="space-y-5 pb-10"></div>
+        </section>
+
+        <!-- VIEW 2: NCP PRINT A4 REPORT -->
+        <section id="view-report" class="hidden space-y-3">
+            <div class="flex items-center justify-between no-print bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                <button type="button" onclick="switchTab('mobile')" class="lift-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">← Back</button>
+                <button type="button" onclick="printSheet('ncp')" class="lift-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Print A4 Report</button>
+            </div>
+            <div class="print-container bg-white text-black rounded-2xl p-4 sm:p-6 shadow-2xl overflow-x-auto">
+                <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black uppercase tracking-wide">NCP - WAITING REWORK DD</h2>
+                        <p class="text-[11px] font-bold text-slate-700">Daily Inventory &amp; Rework Lot Report</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] font-bold uppercase text-slate-600">Date</div>
+                        <div id="printDateDisplay" class="text-sm font-black">26/12/2026</div>
+                    </div>
+                </div>
+                <table class="report-table text-[11px]">
+                    <thead>
+                        <tr class="bg-slate-800 text-white">
+                            <th class="w-8 py-1">NO</th>
+                            <th class="px-1.5 py-1 text-left">PART NUMBER</th>
+                            <th class="w-16 py-1">LOT</th>
+                            <th class="w-14 py-1">LOC</th>
+                            <th class="w-16 py-1">SIZE</th>
+                            <th class="w-24 px-1.5 py-1 text-right">QTY (PCS)</th>
+                            <th class="px-1.5 py-1 text-left">REMARK</th>
+                        </tr>
+                    </thead>
+                    <tbody id="printTableBody"></tbody>
+                    <tfoot>
+                        <tr class="bg-slate-200 font-black">
+                            <td colspan="2" class="px-2 py-1 text-right uppercase">Total</td>
+                            <td id="printTotalLot" class="text-center py-1">0</td>
+                            <td colspan="2"></td>
+                            <td id="printTotalQty" class="text-right pr-2 py-1">0</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div id="printPartSummarySection" class="mt-3 hidden">
+                    <div class="text-[10px] font-black uppercase bg-slate-200 border border-black border-b-0 px-2 py-0.5 text-center">SUMMARY BY PART NUMBER (TOTAL LOT &amp; QTY)</div>
+                    <div id="printPartSummaryContainer" class="grid grid-cols-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: DD VMI -->
+        <section id="view-vmi" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 no-print bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="syncVmiDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">Auto Date (Today)</button>
+                    <button type="button" onclick="resetVmiSheetConfirm()" class="lift-btn px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-xs font-bold border border-rose-500/40">Clear Sheet</button>
+                </div>
+                <button type="button" onclick="printSheet('vmi')" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Print DD VMI A4</button>
+            </div>
+            <div class="print-container bg-white text-black rounded-2xl p-4 shadow-2xl overflow-x-auto space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 border-b-2 border-black pb-2">
+                    <label class="text-xs font-bold">SHIFT: <select id="vmiShift" onchange="updateVmiMeta('shift',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold"><option value="MORNING">MORNING</option><option value="NIGHT">NIGHT</option></select></label>
+                    <label class="text-xs font-bold">PREPARED TO: <input type="text" id="vmiPreparedTo" onchange="updateVmiMeta('preparedTo',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold w-32"></label>
+                    <label class="text-xs font-bold">DATE: <input type="text" id="vmiDate" onchange="updateVmiMeta('date',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold w-32"></label>
+                </div>
+                <table class="vmi-table text-xs"><tbody id="vmiMainBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiGroupBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiPackingBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiSupportBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiTakMalBody"></tbody></table>
+            </div>
+        </section>
+
+        <!-- VIEW 4: DD WIP -->
+        <section id="view-wip" class="hidden space-y-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3 no-print">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-white">DD WIP — Stock, FG Store &amp; Shipment</h2>
+                        <p class="text-[11px] text-slate-400">Adding a Shipment automatically deducts from FG (store); click Save on a row to record in History.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openShipmentHistoryModal()" class="lift-btn px-3 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i> History (<span id="shipmentHistoryCount">0</span>)</button>
+                        <button type="button" onclick="syncWipDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold">Auto Date (Today)</button>
+                        <button type="button" onclick="printSheet('wip')" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print DD WIP A4</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="text-xs font-bold text-slate-300">WIP Date:</label>
+                    <input type="text" id="wipDate" onchange="updateWipDate(this.value)" class="px-3 py-1.5 bg-slate-950 text-white border border-slate-700 rounded-xl text-xs font-extrabold w-36">
+                </div>
+            </div>
+
+            <div class="print-container bg-white text-black rounded-2xl p-3 sm:p-4 shadow-2xl overflow-x-auto space-y-4">
+                <table class="wip-table text-[11px]">
+                    <thead>
+                        <tr class="bg-slate-800 text-white">
+                            <th class="w-10">S/N</th>
+                            <th class="text-left px-2">P/N</th>
+                            <th>A/W (VMI)</th>
+                            <th>A/W (packing)</th>
+                            <th>(FG) waiting</th>
+                            <th>FG (store)</th>
+                            <th>Balance Stock</th>
+                            <th>On Hand</th>
+                            <th>A.W Rework</th>
+                            <th>DD WIP</th>
+                            <th class="w-10 no-print">Del</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wipTableBody"></tbody>
+                    <tfoot id="wipTableFoot"></tfoot>
+                </table>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-black uppercase text-slate-900">SHIPMENT</h3>
+                        <button type="button" id="btnAddShipment" onclick="addShipmentRow()" class="no-print lift-btn px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">+ Add Shipment</button>
+                    </div>
+                    <table class="wip-table text-[11px]">
+                        <thead>
+                            <tr class="bg-slate-700 text-white">
+                                <th>Date</th>
+                                <th>P/N</th>
+                                <th>Location</th>
+                                <th>Qty (PCS)</th>
+                                <th class="w-16 no-print">History</th>
+                                <th class="w-10 no-print">Del</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wipShipmentBody"></tbody>
+                        <tfoot id="wipShipmentFoot"></tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: AUDIT LOG -->
+        <section id="view-logs" class="hidden space-y-3 no-print">
+            <div class="bg-white text-slate-900 rounded-2xl p-4 shadow-2xl space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 id="lblLogsTitle" class="text-base font-extrabold text-slate-900">Admin Audit Log</h2>
+                        <p id="lblLogsDesc" class="text-xs text-slate-500">Tracks who updated which Part Number, with exact date and time.</p>
+                    </div>
+                    <button type="button" onclick="clearLogsConfirm()" class="lift-btn px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">Clear Logs</button>
+                </div>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left min-w-[540px]">
+                        <thead class="bg-slate-100 text-slate-600 text-[11px] uppercase">
+                            <tr>
+                                <th class="px-4 py-2.5">Timestamp</th>
+                                <th class="px-4 py-2.5">User</th>
+                                <th class="px-4 py-2.5">Part Number</th>
+                                <th class="px-4 py-2.5">Change</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditLogTableBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+                <p id="noLogsMessage" class="hidden text-center text-xs text-slate-400 py-6">No audit logs recorded yet.</p>
+            </div>
+        </section>
+
+        <!-- VIEW 6: MANAGE USERS & SETTINGS -->
+        <section id="view-users" class="hidden space-y-4 no-print">
+            <div id="adminTitleSettingsCard" class="hidden bg-white text-slate-900 rounded-2xl p-4 shadow-xl space-y-3">
+                <h3 class="text-sm font-extrabold">App Name / Title</h3>
+                <form onsubmit="handleSaveAppTitle(event)" class="flex gap-2">
+                    <input type="text" id="appTitleInput" class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold">
+                    <button type="submit" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">Save</button>
+                </form>
+            </div>
+
+            <div class="bg-white text-slate-900 rounded-2xl p-4 shadow-xl space-y-3">
+                <div>
+                    <h2 id="lblUsersTitle" class="text-base font-extrabold">Add New Operator / Leader</h2>
+                    <p id="lblUsersDesc" class="text-xs text-slate-500">Admin can add new AQ Operators, DD Leaders, WIP, or VIP View users here.</p>
+                </div>
+                <form onsubmit="handleAddUser(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="newUserName" required placeholder="Operator / Leader name..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold">
+                    <select id="newUserRole" class="px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold">
+                        <option value="DD">DD</option>
+                        <option value="AQ">AQ</option>
+                        <option value="WIP">WIP</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                    <button type="submit" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">Add User</button>
+                </form>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+                    <div class="space-y-2"><h4 class="text-xs font-extrabold text-amber-700 uppercase">DD Users</h4><div id="ddUsersList" class="space-y-1.5"></div></div>
+                    <div class="space-y-2"><h4 class="text-xs font-extrabold text-emerald-700 uppercase">AQ Users</h4><div id="aqUsersList" class="space-y-1.5"></div></div>
+                    <div class="space-y-2"><h4 class="text-xs font-extrabold text-purple-700 uppercase">WIP Users</h4><div id="wipUsersList" class="space-y-1.5"></div></div>
+                    <div class="space-y-2"><h4 class="text-xs font-extrabold text-yellow-700 uppercase">VIP View</h4><div id="vipUsersList" class="space-y-1.5"></div></div>
+                </div>
+            </div>
+
+            <div id="adminPinSettingsCard" class="hidden bg-white text-slate-900 rounded-2xl p-4 shadow-xl space-y-3">
+                <h3 class="text-sm font-extrabold">Security PIN Settings</h3>
+                <form onsubmit="handleSavePins(event)" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <label class="text-xs font-bold">Main PIN<input type="text" id="pinMainInput" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-xl font-extrabold"></label>
+                    <label class="text-xs font-bold">ADMIN PIN<input type="text" id="pinAdminInput" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-xl font-extrabold"></label>
+                    <label class="text-xs font-bold">DD PIN<input type="text" id="pinDdInput" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-xl font-extrabold"></label>
+                    <label class="text-xs font-bold">AQ PIN<input type="text" id="pinAqInput" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-xl font-extrabold"></label>
+                    <label class="text-xs font-bold">WIP PIN<input type="text" id="pinWipInput" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-xl font-extrabold"></label>
+                    <label class="text-xs font-bold">VIP PIN<input type="text" id="pinVipInput" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-xl font-extrabold"></label>
+                    <button type="submit" class="col-span-2 sm:col-span-3 lift-btn py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Save PIN Codes</button>
+                </form>
+            </div>
+
+            <div id="adminBackupCard" class="hidden bg-white text-slate-900 rounded-2xl p-4 shadow-xl space-y-3">
+                <h3 id="lblBackupTitle" class="text-sm font-extrabold">Backup &amp; Restore Data</h3>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="exportBackupJson()" class="lift-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"><span id="lblExportBackup">Export Backup (JSON)</span></button>
+                    <label class="lift-btn px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
+                        <span id="lblImportBackup">Restore Backup (JSON)</span>
+                        <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script>
         const LOGO_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
