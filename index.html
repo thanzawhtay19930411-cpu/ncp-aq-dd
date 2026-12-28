@@ -1429,6 +1429,21 @@
 
         function getFormattedTimestamp() { const now = new Date(), d = String(now.getDate()).padStart(2, '0'), m = String(now.getMonth() + 1).padStart(2, '0'), y = now.getFullYear(); let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${d}/${m}/${y} ${h}:${mins} ${ampm}`; }
         function getShortTime() { const now = new Date(); let h = now.getHours(); const mins = String(now.getMinutes()).padStart(2, '0'); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${mins} ${ampm}`; }
+        function getShiftKey(ts) {
+            if (!ts) return '';
+            const d = new Date(ts);
+            if (Number.isNaN(d.getTime())) return '';
+            const h = d.getHours();
+            const isMorning = h >= 7 && h < 19;
+            if (!isMorning && h < 7) d.setDate(d.getDate() - 1);
+            const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}-${isMorning ? 'MORNING' : 'NIGHT'}`;
+        }
+        function isInCurrentShift(recOrTs) {
+            const ts = typeof recOrTs === 'number' ? recOrTs : (recOrTs && recOrTs.at);
+            if (!ts) return false;
+            return getShiftKey(ts) === getShiftKey(Date.now());
+        }
         function addAuditLog(partNumber, changeText) { const user = getActiveUser() || { name: 'System', role: 'VIEW' }; auditLogs.unshift({ id: 'log-' + Date.now(), timestamp: getFormattedTimestamp(), userName: user.name, userRole: user.role, partNumber: partNumber || '(Empty Row)', change: changeText }); renderAuditLogs(); }
         function showToast(msg) { const toast = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; toast.classList.remove('scale-90', 'opacity-0'); toast.classList.add('scale-100', 'opacity-100'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { toast.classList.remove('scale-100', 'opacity-100'); toast.classList.add('scale-90', 'opacity-0'); }, 2200); }
         function formatNumber(num) { return Number(num || 0).toLocaleString('en-US'); }
@@ -1511,30 +1526,30 @@
                     };
                     const renderLastLine = (prefix, rec, side = 'DD') => {
                         if (!rec || !rec.by) return '';
-                        const isToday = rec.date === todayStr;
+                        const isCurrentShift = rec.at ? isInCurrentShift(rec.at) : (rec.date === todayStr);
                         const shortDate = formatShortDate(rec.date);
                         const dateTimeText = [shortDate, rec.time || ''].filter(Boolean).join(' ');
                         const isAq = side === 'AQ';
-                        const themeCls = isToday
-                            ? (isAq ? 'bg-blue-500/15 border-blue-500/45 text-blue-200' : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
-                            : (isAq ? 'bg-slate-950/70 border-blue-500/25 text-blue-300/80' : 'bg-slate-950/70 border-rose-500/25 text-rose-300/80');
-                        const badgeTextCls = isAq ? 'text-cyan-300' : 'text-rose-300';
-                        return `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate"><span class="font-extrabold ${badgeTextCls}">${escapeHtml(prefix)}:</span> ${escapeHtml(rec.by)} (${escapeHtml(rec.role || '-')}) · <span class="font-bold text-slate-200">${escapeHtml(dateTimeText)}</span> (${escapeHtml(rec.delta || '')})</span></div>`;
+                        const themeCls = isCurrentShift
+                            ? (isAq ? 'bg-blue-500/20 border-blue-400/70 text-blue-100 shadow-[0_0_12px_rgba(59,130,246,0.22)]' : 'bg-rose-500/20 border-rose-400/70 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.22)]')
+                            : (isAq ? 'bg-slate-950/60 border-slate-800/80 text-blue-300/60 opacity-50' : 'bg-slate-950/60 border-slate-800/80 text-rose-300/60 opacity-50');
+                        const badgeTextCls = isAq ? (isCurrentShift ? 'text-cyan-300' : 'text-cyan-400/70') : (isCurrentShift ? 'text-rose-300' : 'text-rose-400/70');
+                        return `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate"><span class="font-extrabold ${badgeTextCls}">${escapeHtml(prefix)}:</span> ${escapeHtml(rec.by)} (${escapeHtml(rec.role || '-')}) · <span class="font-bold ${isCurrentShift ? 'text-white' : 'text-slate-400'}">${escapeHtml(dateTimeText)}</span> (${escapeHtml(rec.delta || '')})</span></div>`;
                     };
                     let lastBanner = '';
                     if (activeRole === 'ADMIN' || activeRole === 'VIP') {
                         const ddLine = renderLastLine('DD Last', item.lastDd, 'DD'), aqLine = renderLastLine('AQ Last', item.lastAq, 'AQ');
                         if (ddLine || aqLine) lastBanner = `<div class="space-y-1">${ddLine}${aqLine}</div>`;
                         else if (item.lastUpdatedAt && item.lastUpdatedBy) {
-                            const isToday = item.lastUpdatedDate === todayStr, side = item.lastUpdatedRole === 'AQ' ? 'AQ' : 'DD';
+                            const isCurrentShift = isInCurrentShift(item.lastUpdatedAt), side = item.lastUpdatedRole === 'AQ' ? 'AQ' : 'DD';
                             const isAq = side === 'AQ';
                             const shortDate = formatShortDate(item.lastUpdatedDate);
                             const dateTimeText = [shortDate, item.lastUpdatedTime || ''].filter(Boolean).join(' ');
-                            const themeCls = isToday
-                                ? (isAq ? 'bg-blue-500/15 border-blue-500/45 text-blue-200' : 'bg-rose-500/15 border-rose-500/45 text-rose-200')
-                                : (isAq ? 'bg-slate-950/70 border-blue-500/25 text-blue-300/80' : 'bg-slate-950/70 border-rose-500/25 text-rose-300/80');
-                            const badgeTextCls = isAq ? 'text-cyan-300' : 'text-rose-300';
-                            lastBanner = `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate"><span class="font-extrabold ${badgeTextCls}">Last:</span> ${escapeHtml(item.lastUpdatedBy)} (${escapeHtml(item.lastUpdatedRole || '-')}) · <span class="font-bold text-slate-200">${escapeHtml(dateTimeText)}</span> (${escapeHtml(item.lastUpdatedDelta || '')})</span></div>`;
+                            const themeCls = isCurrentShift
+                                ? (isAq ? 'bg-blue-500/20 border-blue-400/70 text-blue-100 shadow-[0_0_12px_rgba(59,130,246,0.22)]' : 'bg-rose-500/20 border-rose-400/70 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.22)]')
+                                : (isAq ? 'bg-slate-950/60 border-slate-800/80 text-blue-300/60 opacity-50' : 'bg-slate-950/60 border-slate-800/80 text-rose-300/60 opacity-50');
+                            const badgeTextCls = isAq ? (isCurrentShift ? 'text-cyan-300' : 'text-cyan-400/70') : (isCurrentShift ? 'text-rose-300' : 'text-rose-400/70');
+                            lastBanner = `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate"><span class="font-extrabold ${badgeTextCls}">Last:</span> ${escapeHtml(item.lastUpdatedBy)} (${escapeHtml(item.lastUpdatedRole || '-')}) · <span class="font-bold ${isCurrentShift ? 'text-white' : 'text-slate-400'}">${escapeHtml(dateTimeText)}</span> (${escapeHtml(item.lastUpdatedDelta || '')})</span></div>`;
                         }
                     } else if (activeRole === 'DD') lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
                     else if (activeRole === 'AQ') lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
@@ -1570,8 +1585,8 @@
             e.preventDefault(); const val = parseInt(document.getElementById('adjustModalInput').value, 10);
             if (!val || val <= 0 || adjustContext.id === null) return;
             const id = adjustContext.id, mode = adjustContext.mode, delta = mode === 'DD' ? -val : val, item = inventory.find(i => i.id === id);
-            closeAdjustModal(); const todayStr = getTodayFormatted(), lastRec = item ? (mode === 'DD' ? item.lastDd : item.lastAq) : null;
-            if (lastRec && lastRec.date === todayStr) {
+            closeAdjustModal(); const lastRec = item ? (mode === 'DD' ? item.lastDd : item.lastAq) : null;
+            if (lastRec && (lastRec.at ? isInCurrentShift(lastRec.at) : lastRec.date === getTodayFormatted())) {
                 pendingDuplicateAdjust = { id, delta }; syncDuplicateModalLabels();
                 document.getElementById('duplicateWarningText').textContent = t('dupMsg').replace('{pn}', item.partNumber || '(Empty Row)').replace('{user}', lastRec.by || 'User').replace('{role}', lastRec.role || mode).replace('{time}', lastRec.time || '').replace('{delta}', lastRec.delta || '');
                 document.getElementById('duplicateWarningModal')?.classList.remove('hidden'); lucide.createIcons(); return;
