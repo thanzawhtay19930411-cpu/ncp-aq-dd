@@ -123,7 +123,7 @@
         }
 
         @media print {
-            @page { size: A4 portrait; margin: 7mm; }
+            @page { size: A4 portrait; margin: 6mm; }
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
@@ -142,15 +142,18 @@
             body.print-mode-wip #view-report, body.print-mode-wip #view-vmi { display: none !important; }
             .print-container { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; transform: none !important; overflow: visible !important; }
             .lift-card, .lift-btn, .picker-item { transform: none !important; box-shadow: none !important; }
-            table.report-table th, table.report-table td { padding: 3px 5px !important; font-size: 10px !important; border: 1px solid #000 !important; }
+            table.report-table th, table.report-table td { padding: 2.5px 4px !important; font-size: 9.5px !important; line-height: 1.15 !important; border: 1px solid #000 !important; }
+            #printPartSummarySection { margin-top: 8px !important; page-break-inside: avoid !important; break-inside: avoid !important; }
+            table.summary-pn-table th, table.summary-pn-table td { padding: 2px 4px !important; font-size: 8.8px !important; line-height: 1.15 !important; border: 1px solid #000 !important; }
             table.vmi-table th, table.vmi-table td { padding: 3px 5px !important; font-size: 9.5px !important; border: 1px solid #000 !important; }
             table.wip-table th, table.wip-table td { padding: 3px 4px !important; font-size: 8.5px !important; border: 1px solid #000 !important; min-width: 0 !important; white-space: normal !important; word-break: break-word !important; }
             .wip-input { min-width: 0 !important; width: 100% !important; white-space: normal !important; border: none !important; background: transparent !important; padding: 0 !important; color: #000 !important; text-align: center !important; }
             .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; font-size: 9px !important; font-weight: 800; letter-spacing: 0.5px; }
         }
         .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; }
-        table.report-table, table.vmi-table, table.wip-table { border-collapse: collapse; width: 100%; }
-        table.report-table th, table.report-table td { border: 1px solid #000000 !important; }
+        table.report-table, table.summary-pn-table, table.vmi-table, table.wip-table { border-collapse: collapse; width: 100%; }
+        table.report-table th, table.report-table td,
+        table.summary-pn-table th, table.summary-pn-table td { border: 1px solid #000000 !important; }
         table.vmi-table th, table.vmi-table td { border: 1px solid #0f172a; }
         table.wip-table th, table.wip-table td { border: 1px solid #1e293b; }
         table.wip-table th { border-right: 1px solid #64748b !important; border-bottom: 1px solid #0f172a !important; min-width: 78px; white-space: nowrap; }
@@ -500,6 +503,14 @@
                         </tr>
                     </tfoot>
                 </table>
+
+                <!-- SUMMARY BY PART NUMBER (Auto-grouped 2-Column Grid for A4) -->
+                <div id="printPartSummarySection" class="mt-3 pt-1">
+                    <div class="text-center text-[10px] font-extrabold uppercase tracking-wider bg-slate-200 border border-black border-b-0 py-0.5 text-black">
+                        SUMMARY BY PART NUMBER (TOTAL LOT &amp; QTY)
+                    </div>
+                    <div id="printPartSummaryContainer" class="grid grid-cols-2 gap-0"></div>
+                </div>
             </div>
         </section>
 
@@ -1622,6 +1633,56 @@
         function deletePart(id) { const idx = inventory.findIndex(i => i.id === id); if (idx === -1) return; const removed = inventory[idx]; inventory.splice(idx, 1); renderMobileCards(); addAuditLog(removed.partNumber, `Deleted part from ${normalizeCategory(removed.category)}`); showToast(`Deleted ${removed.partNumber}`); }
         function confirmDeletePart() { if (pendingDeletePartId !== null) deletePart(pendingDeletePartId); closeDeletePartModal(); }
 
+        function renderPrintPartSummary() {
+            const section = document.getElementById('printPartSummarySection');
+            const container = document.getElementById('printPartSummaryContainer');
+            if (!section || !container) return;
+            const map = new Map();
+            (inventory || []).forEach(item => {
+                const rawPn = String(item.partNumber || '').trim();
+                if (!rawPn) return;
+                const key = rawPn.toUpperCase();
+                const lot = parseInt(item.lot, 10) || 0;
+                const qty = lot * (parseInt(item.lotSize, 10) || 0);
+                if (!map.has(key)) map.set(key, { partNumber: rawPn, totalLot: 0, totalQty: 0 });
+                const entry = map.get(key);
+                entry.totalLot += lot;
+                entry.totalQty += qty;
+            });
+            const entries = Array.from(map.values()).filter(e => e.totalQty > 0 || e.totalLot > 0);
+            if (!entries.length) {
+                section.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            section.classList.remove('hidden');
+            const mid = Math.ceil(entries.length / 2);
+            const leftEntries = entries.slice(0, mid);
+            const rightEntries = entries.slice(mid);
+            const buildHalfTable = (list, isRight = false) => {
+                const rows = list.map(e => `
+                    <tr>
+                        <td class="px-1.5 py-0.5 font-semibold truncate">${escapeHtml(e.partNumber)}</td>
+                        <td class="px-1 py-0.5 text-center font-bold w-12">${formatNumber(e.totalLot)}</td>
+                        <td class="px-1.5 py-0.5 text-right font-bold w-20">${formatNumber(e.totalQty)}</td>
+                    </tr>
+                `).join('');
+                return `
+                    <table class="summary-pn-table text-[10px] w-full ${isRight ? '-ml-px' : ''}">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="px-1.5 py-0.5 text-left">PART NUMBER</th>
+                                <th class="px-1 py-0.5 w-12 text-center">LOT</th>
+                                <th class="px-1.5 py-0.5 w-20 text-right">TOTAL QTY</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows || '<tr><td colspan="3" class="px-1.5 py-0.5 text-center text-slate-400">-</td></tr>'}</tbody>
+                    </table>
+                `;
+            };
+            container.innerHTML = buildHalfTable(leftEntries, false) + buildHalfTable(rightEntries, true);
+        }
+
         function renderPrintTable() {
             const tbody = document.getElementById('printTableBody'); if (!tbody) return;
             let html = '', rowNo = 0;
@@ -1632,7 +1693,9 @@
                 return rows;
             };
             CATEGORY_ORDER.forEach(cat => { html += renderPrintCategory(cat); });
-            tbody.innerHTML = html; updateSummaries();
+            tbody.innerHTML = html;
+            renderPrintPartSummary();
+            updateSummaries();
         }
 
         function renderVmiSheet() {
