@@ -754,75 +754,103 @@
                 <button type="button" onclick="printSheet('vmi')" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Print DD VMI A4</button>
             </div>
             <div class="print-container bg-white text-black rounded-2xl p-4 shadow-2xl overflow-x-auto space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 border-b-2 border-black pb-2">
-                    <label class="text-xs font-bold">SHIFT: <select id="vmiShift" onchange="updateVmiMeta('shift',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold"><option value="MORNING">MORNING</option><option value="NIGHT">NIGHT</option></select></label>
-                    <label class="text-xs font-bold">PREPARED TO: <input type="text" id="vmiPreparedTo" onchange="updateVmiMeta('preparedTo',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold w-32"></label>
-                    <label class="text-xs font-bold">DATE: <input type="text" id="vmiDate" onchange="updateVmiMeta('date',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold w-32"></label>
+                <div class="border-2 border-black min-w-[680px]">
+                    <table class="vmi-table text-xs w-full" style="border-collapse:collapse;table-layout:fixed;">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" class="bg-[#222222] text-white font-black uppercase text-center py-1.5 px-2 text-[10.5px] tracking-wide border border-black whitespace-nowrap" style="width:32%;background:#222222;color:#ffffff;">DD-VMI SHIFTLY TASK STATUS</td>
+                                <td colspan="2" class="bg-white text-black font-black uppercase py-1.5 px-3 text-[11px] border border-black whitespace-nowrap" style="width:68%;">SHIFT: <select id="vmiShift" onchange="updateVmiMeta('shift',this.value)" class="ml-1 bg-transparent font-black focus:outline-none"><option value="MORNING">MORNING</option><option value="NIGHT">NIGHT</option></select></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="bg-white text-black font-black uppercase py-1.5 px-2 text-[11px] border border-black whitespace-nowrap">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="shrink-0">PREPARED TO :</span>
+                                        <input type="text" id="vmiPreparedTo" onchange="updateVmiMeta('preparedTo',this.value)" class="bg-transparent font-black focus:outline-none w-20 min-w-0">
+                                    </div>
+                                </td>
+                                <td colspan="2" class="bg-white text-black font-black uppercase py-1.5 px-3 text-[11px] border border-black whitespace-nowrap">
+                                    <div class="flex items-center gap-2">
+                                        <span class="shrink-0">DATE:</span>
+                                        <input type="text" id="vmiDate" onchange="updateVmiMeta('date',this.value)" class="bg-transparent font-black focus:outline-none w-32 min-w-0">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="bg-[#999999] text-black font-black text-center text-[10px] leading-tight" style="background:#999999;">
+                                <th class="border border-black py-1 px-0.5 w-10 whitespace-nowrap">MT<br>TY</th>
+                                <th class="border border-black py-1 px-1 w-32 whitespace-nowrap">PART<br>NUMBER</th>
+                                <th class="border border-black py-1 px-1 w-28 whitespace-nowrap">QTY OF<br>LOT</th>
+                                <th class="border border-black py-1 px-2 whitespace-nowrap">VISUAL OPERATOR</th>
+                            </tr>
+                        </tbody>
+                        <tbody id="vmiMainBody"></tbody>
+                        <tbody id="vmiGroupBody"></tbody>
+                        <tbody id="vmiPackingBody"></tbody>
+                        <tbody id="vmiSupportBody"></tbody>
+                        <tbody id="vmiTakMalBody"></tbody>
+                    </table>
                 </div>
-                <table class="vmi-table text-xs"><tbody id="vmiMainBody"></tbody></table>
-                <table class="vmi-table text-xs"><tbody id="vmiGroupBody"></tbody></table>
-                <table class="vmi-table text-xs"><tbody id="vmiPackingBody"></tbody></table>
-                <table class="vmi-table text-xs"><tbody id="vmiSupportBody"></tbody></table>
-                <table class="vmi-table text-xs"><tbody id="vmiTakMalBody"></tbody></table>
             </div>
         </section>
 
         <!-- VIEW 4: DD WIP -->
         <section id="view-wip" class="hidden space-y-3">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3 no-print">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-sm sm:text-base font-extrabold text-white">DD WIP — Stock, FG Store &amp; Shipment</h2>
-                        <p class="text-[11px] text-slate-400">Adding a Shipment automatically deducts from FG (store); click Save on a row to record in History.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="openShipmentHistoryModal()" class="lift-btn px-3 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i> History (<span id="shipmentHistoryCount">0</span>)</button>
-                        <button type="button" onclick="downloadWipExcel()" class="lift-btn px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download DD WIP</button>
-                        <button type="button" onclick="syncWipDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold">Auto Date (Today)</button>
-                        <button type="button" onclick="printSheet('wip')" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print DD WIP A4</button>
-                    </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 no-print bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="flex items-center gap-1.5 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-300">
+                        <span>DATE:</span>
+                        <input type="text" id="wipDate" onchange="updateWipDate(this.value)" class="w-24 bg-transparent text-white font-extrabold focus:outline-none">
+                    </label>
+                    <button type="button" onclick="syncWipDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">Today</button>
+                    <button type="button" onclick="openShipmentHistoryModal()" class="lift-btn px-3 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 text-xs font-bold border border-cyan-500/40 flex items-center gap-1.5">
+                        <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                        History (<span id="shipmentHistoryCount">0</span>)
+                    </button>
                 </div>
-                <div class="flex items-center gap-2">
-                    <label class="text-xs font-bold text-slate-300">WIP Date:</label>
-                    <input type="text" id="wipDate" onchange="updateWipDate(this.value)" class="px-3 py-1.5 bg-slate-950 text-white border border-slate-700 rounded-xl text-xs font-extrabold w-36">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="downloadWipExcel()" class="lift-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download DD WIP
+                    </button>
+                    <button type="button" onclick="printSheet('wip')" class="lift-btn px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Print DD WIP A4
+                    </button>
                 </div>
             </div>
 
             <div class="print-container bg-white text-black rounded-2xl p-3 sm:p-4 shadow-2xl overflow-x-auto space-y-4">
-                <table class="wip-table text-[11px]">
+                <table class="wip-table text-xs w-full min-w-[920px]">
                     <thead>
-                        <tr class="bg-slate-800 text-white">
-                            <th class="w-10">S/N</th>
-                            <th class="text-left px-2">P/N</th>
-                            <th>A/W (VMI)</th>
-                            <th>A/W (packing)</th>
-                            <th>(FG) waiting</th>
-                            <th>FG (store)</th>
-                            <th>Balance Stock</th>
-                            <th>On Hand</th>
-                            <th>A.W Rework</th>
-                            <th>DD WIP</th>
-                            <th class="w-10 no-print">Del</th>
+                        <tr class="bg-slate-900 text-white font-extrabold text-[11px]">
+                            <th class="w-10 py-2 text-center">S/N</th>
+                            <th class="px-2 py-2 text-left min-w-[160px]">P/N</th>
+                            <th class="px-2 py-2 text-right">A/W (VMI)</th>
+                            <th class="px-2 py-2 text-right">A/W (packing)</th>
+                            <th class="px-2 py-2 text-right">(FG) waiting</th>
+                            <th class="px-2 py-2 text-right bg-emerald-900">FG (store)</th>
+                            <th class="px-2 py-2 text-right">Balance Stock</th>
+                            <th class="px-2 py-2 text-right">On Hand</th>
+                            <th class="px-2 py-2 text-right">A.W Rework</th>
+                            <th class="px-2 py-2 text-right bg-slate-800">DD WIP</th>
+                            <th class="w-10 py-2 text-center no-print">Del</th>
                         </tr>
                     </thead>
                     <tbody id="wipTableBody"></tbody>
                     <tfoot id="wipTableFoot"></tfoot>
                 </table>
 
-                <div class="space-y-2">
+                <div class="space-y-2 pt-2">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-xs font-black uppercase text-slate-900">SHIPMENT</h3>
-                        <button type="button" id="btnAddShipment" onclick="addShipmentRow()" class="no-print lift-btn px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">+ Add Shipment</button>
+                        <h3 class="text-xs font-black uppercase tracking-wide text-slate-900">SHIPMENT</h3>
+                        <button type="button" id="btnAddShipment" onclick="addShipmentRow()" class="no-print lift-btn px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold">+ Add Shipment</button>
                     </div>
-                    <table class="wip-table text-[11px]">
+                    <table class="wip-table text-xs w-full min-w-[600px]">
                         <thead>
-                            <tr class="bg-slate-700 text-white">
-                                <th>Date</th>
-                                <th>P/N</th>
-                                <th>Location</th>
-                                <th>Qty (PCS)</th>
-                                <th class="w-16 no-print">History</th>
-                                <th class="w-10 no-print">Del</th>
+                            <tr class="bg-slate-800 text-white font-extrabold text-[11px]">
+                                <th class="px-2 py-1.5 text-center w-28">Date</th>
+                                <th class="px-2 py-1.5 text-left">P/N</th>
+                                <th class="px-2 py-1.5 text-center w-32">Location</th>
+                                <th class="px-2 py-1.5 text-right w-32">Total Qty (Pcs)</th>
+                                <th class="px-2 py-1.5 text-center w-20 no-print">History</th>
+                                <th class="px-2 py-1.5 text-center w-12 no-print">Del</th>
                             </tr>
                         </thead>
                         <tbody id="wipShipmentBody"></tbody>
@@ -1732,14 +1760,16 @@
             ['vmiShift', 'vmiPreparedTo', 'vmiDate'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !canVmi; });
             document.querySelectorAll('#view-vmi button').forEach(btn => { if (btn.getAttribute('onclick')?.includes('printSheet')) return; btn.disabled = !canVmi; btn.classList.toggle('opacity-50', !canVmi); btn.classList.toggle('pointer-events-none', !canVmi); });
             let html = '';
-            vmiState.aluminiumRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-100 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`; });
-            vmiState.daidoRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td><td class="bg-slate-200 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`; });
+            vmiState.aluminiumRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-white font-black text-black p-0 w-10 border border-black"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle border border-black w-32"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-2 text-center font-bold bg-transparent"></td><td class="bg-[#d9d9d9] p-0.5 align-middle border border-black w-28" style="background:#d9d9d9;"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-2 text-center font-bold bg-transparent"></td><td class="bg-white p-0.5 border border-black"><input type="text" value="${escapeAttr(r.operator)}" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-2 bg-transparent"></td></tr>`; });
+            vmiState.daidoRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-[#bfbfbf] font-black text-black p-0 w-10 border border-black" style="background:#bfbfbf;"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle border border-black w-32"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-2 text-center font-black text-sm bg-transparent"></td><td class="bg-[#d9d9d9] p-0.5 align-middle border border-black w-28" style="background:#d9d9d9;"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-2 text-center font-black bg-transparent"></td><td class="bg-white p-0.5 border border-black"><input type="text" value="${escapeAttr(r.operator)}" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-2 bg-transparent"></td></tr>`; });
             document.getElementById('vmiMainBody').innerHTML = html;
-            document.getElementById('vmiGroupBody').innerHTML = vmiState.groupRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.groupRows.length}" class="bg-slate-300 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">VMI / IDL GROUP</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('groupRows',${i},'name',this.value)" class="vmi-input w-full px-1.5 py-1 font-bold"></td><td colspan="2" class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('groupRows',${i},'task',this.value)" class="vmi-input w-full px-1.5 py-1 font-semibold leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.task)}</textarea></td></tr>`).join('');
-            document.getElementById('vmiPackingBody').innerHTML = vmiState.packingRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.packingRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">OTHERS</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-slate-100 w-20 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('packingRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`).join('');
-            document.getElementById('vmiSupportBody').innerHTML = vmiState.supportRows.map((r,i)=>`<tr><td class="bg-slate-200 font-extrabold text-center w-8 py-1">${escapeHtml(r.code)}</td><td class="bg-slate-100 font-bold w-48 px-2 py-1">${escapeHtml(r.label)}</td><td class="bg-white p-0.5"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input w-full px-2 py-1 font-bold uppercase"></td></tr>`).join('');
-            const takMaiHeader = `<tr><td class="w-8 py-1" style="background:#0f172a;color:#ffffff;"></td><td class="w-48 px-2 py-1.5 font-black uppercase" style="background:#0f172a;color:#ffffff;">TAK MAI</td><td class="px-2 py-1.5 font-black uppercase" style="background:#0f172a;color:#ffffff;">REMARK</td></tr>`;
-            document.getElementById('vmiTakMalBody').innerHTML = takMaiHeader + vmiState.takMalRows.map((r,i)=>`<tr><td class="bg-slate-100 w-8 py-1"></td><td class="bg-slate-200 w-48 p-0.5"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('takMalRows',${i},'name',this.value)" class="vmi-input w-full px-2 py-1 font-bold"></td><td class="bg-slate-200 p-0.5"><input type="text" value="${escapeAttr(r.remark)}" onchange="updateVmiRow('takMalRows',${i},'remark',this.value)" class="vmi-input w-full px-2 py-1"></td></tr>`).join('');
+            document.getElementById('vmiGroupBody').innerHTML = vmiState.groupRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.groupRows.length}" class="bg-[#bfbfbf] font-black text-black p-0 w-10 border border-black" style="background:#bfbfbf;"><div class="vertical-text mx-auto">VMI / IDL GROUP</div></td>`:''}<td class="bg-white w-32 p-0.5 align-middle border-x border-black border-y-0"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('groupRows',${i},'name',this.value)" class="vmi-input w-full px-1.5 py-1.5 font-extrabold bg-transparent whitespace-nowrap"></td><td colspan="2" class="bg-white p-0.5 border-x border-black border-y-0"><input type="text" value="${escapeAttr(r.task)}" onchange="updateVmiRow('groupRows',${i},'task',this.value)" class="vmi-input w-full px-1.5 py-1.5 font-bold bg-transparent"></td></tr>`).join('');
+            const othersHeader = `<tr class="text-black font-black text-center text-[10px] whitespace-nowrap"><td rowspan="${vmiState.packingRows.length + 1}" class="bg-[#bfbfbf] font-black text-black p-0 w-10 border border-black" style="background:#bfbfbf;"><div class="vertical-text mx-auto">OTHERS</div></td><td class="bg-[#a6a6a6] border border-black py-1 px-1 w-32" style="background:#a6a6a6;">PART NO</td><td class="bg-[#a6a6a6] border border-black py-1 px-1 w-28" style="background:#a6a6a6;">QTY OF LOT</td><td class="bg-[#a6a6a6] border border-black py-1 px-2" style="background:#a6a6a6;">ACTIVIST OPERATOR</td></tr>`;
+            document.getElementById('vmiPackingBody').innerHTML = othersHeader + vmiState.packingRows.map((r,i)=>`<tr><td class="bg-white w-32 p-0.5 align-middle border border-black"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-2.5 text-center font-black bg-transparent"></td><td class="bg-white w-28 p-0.5 align-middle border border-black"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-2.5 text-center font-black bg-transparent"></td><td class="bg-white p-0.5 border border-black"><input type="text" value="${escapeAttr(r.operator)}" onchange="updateVmiRow('packingRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-2.5 text-center font-black bg-transparent"></td></tr>`).join('');
+            const supportSpacer = `<tr><td class="bg-[#a6a6a6] w-10 h-5 border border-black" style="background:#a6a6a6;"></td><td colspan="3" class="bg-white h-5 border border-black"></td></tr>`;
+            document.getElementById('vmiSupportBody').innerHTML = supportSpacer + vmiState.supportRows.map((r,i)=>`<tr><td class="bg-white font-black text-center w-10 py-1.5 border border-black whitespace-nowrap">${escapeHtml(r.code)}</td><td class="bg-white font-black w-32 px-2 py-1.5 text-[10px] border border-black whitespace-nowrap">${escapeHtml(r.label)}</td><td colspan="2" class="bg-white p-0.5 border border-black"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input w-full px-2 py-1 font-black uppercase bg-transparent"></td></tr>`).join('');
+            const takMaiHeader = `<tr><td class="w-10 py-1 border border-black" style="background:#000000;color:#ffffff;"></td><td class="w-32 px-2 py-1 font-black uppercase border border-black text-[11px] whitespace-nowrap" style="background:#000000;color:#ffffff;">TAK MAI</td><td colspan="2" class="px-2 py-1 font-black uppercase border border-black text-[11px] whitespace-nowrap" style="background:#000000;color:#ffffff;">REMARK</td></tr>`;
+            document.getElementById('vmiTakMalBody').innerHTML = takMaiHeader + vmiState.takMalRows.map((r,i)=>`<tr><td class="bg-white w-10 py-1 border border-black"></td><td class="bg-[#bfbfbf] w-32 p-0.5 border border-black" style="background:#bfbfbf;"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('takMalRows',${i},'name',this.value)" class="vmi-input w-full px-2 py-1 font-bold bg-transparent whitespace-nowrap"></td><td colspan="2" class="bg-[#bfbfbf] p-0.5 border border-black" style="background:#bfbfbf;"><input type="text" value="${escapeAttr(r.remark)}" onchange="updateVmiRow('takMalRows',${i},'remark',this.value)" class="vmi-input w-full px-2 py-1 bg-transparent"></td></tr>`).join('');
             if (!canVmi) document.querySelectorAll('#view-vmi input, #view-vmi select, #view-vmi textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100', 'cursor-not-allowed'); });
         }
         function updateVmiMeta(f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); vmiState[f] = v; addAuditLog('DD VMI', `Updated ${f}: ${v}`); }
