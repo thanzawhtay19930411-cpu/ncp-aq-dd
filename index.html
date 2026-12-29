@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="NCP Tracker">
+    <meta name="theme-color" content="#0f172a">
     <title>NCP - Waiting Rework DD Tracker</title>
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="./logo.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="./logo.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        /* Base dark slate-navy canvas with Myanmar/Latin font support */
         body {
             font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
             background: radial-gradient(circle at top, #0f172a 0%, #060b19 65%, #020617 100%);
@@ -54,7 +59,6 @@
             transform: translateY(-1px);
         }
 
-        /* Dedicated hidden A4 print container for DD WIP mode */
         #wipPrintOnlySheet { display: none; }
 
         .wip-a4-paper {
@@ -124,35 +128,6 @@
             color: #000000;
         }
 
-        /* DD-VMI Shiftly Task Status A4 table styling */
-        table.vmi-sheet {
-            width: 100%;
-            border-collapse: collapse;
-            color: #000000;
-            background: #ffffff;
-        }
-        table.vmi-sheet th, table.vmi-sheet td {
-            border: 1.2px solid #000000;
-            color: #000000;
-            box-sizing: border-box;
-        }
-        .vmi-vertical {
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-            text-align: center;
-            white-space: nowrap;
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-        }
-        .vmi-input {
-            width: 100%;
-            background: transparent;
-            color: #000000;
-            border: none;
-            outline: none;
-        }
-
         @media print {
             @page { size: A4 portrait; margin: 6mm; }
             body {
@@ -179,15 +154,16 @@
             #printPartSummarySection { margin-top: 10px !important; page-break-inside: avoid !important; break-inside: avoid !important; }
             table.summary-pn-table th, table.summary-pn-table td { padding: 3.5px 5px !important; font-size: 11px !important; line-height: 1.25 !important; border: 1px solid #000 !important; color: #000000 !important; }
             table.summary-pn-table thead th { font-size: 10.5px !important; font-weight: 900 !important; color: #ffffff !important; }
-            table.vmi-sheet th, table.vmi-sheet td { padding: 3px 5px !important; font-size: 9.5px !important; border: 1px solid #000000 !important; }
+            table.vmi-table th, table.vmi-table td { padding: 3px 5px !important; font-size: 9.5px !important; border: 1px solid #000 !important; }
             table.wip-table th, table.wip-table td { padding: 3px 4px !important; font-size: 8.5px !important; border: 1px solid #000 !important; min-width: 0 !important; white-space: normal !important; word-break: break-word !important; }
             .wip-input { min-width: 0 !important; width: 100% !important; white-space: normal !important; border: none !important; background: transparent !important; padding: 0 !important; color: #000 !important; text-align: center !important; }
             .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; font-size: 9px !important; font-weight: 800; letter-spacing: 0.5px; }
         }
         .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; }
-        table.report-table, table.summary-pn-table, table.wip-table { border-collapse: collapse; width: 100%; }
+        table.report-table, table.summary-pn-table, table.vmi-table, table.wip-table { border-collapse: collapse; width: 100%; }
         table.report-table th, table.report-table td,
         table.summary-pn-table th, table.summary-pn-table td { border: 1px solid #000000 !important; }
+        table.vmi-table th, table.vmi-table td { border: 1px solid #0f172a; }
         table.wip-table th, table.wip-table td { border: 1px solid #1e293b; }
         table.wip-table th { border-right: 1px solid #64748b !important; border-bottom: 1px solid #0f172a !important; min-width: 78px; white-space: nowrap; }
         table.wip-table td { border: 1px solid #334155 !important; white-space: nowrap; }
@@ -195,7 +171,6 @@
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
 
-        /* Copper / Burnt Orange Split-Screen Auth Theme */
         .auth-neon-wrapper {
             position: relative;
             width: 100%;
@@ -210,7 +185,10 @@
             flex-direction: column;
         }
         @media (min-width: 768px) {
-            .auth-neon-wrapper { flex-direction: row; align-items: stretch; }
+            .auth-neon-wrapper {
+                flex-direction: row;
+                align-items: stretch;
+            }
         }
         .auth-neon-form-side {
             position: relative;
@@ -222,7 +200,10 @@
             justify-content: center;
         }
         @media (min-width: 768px) {
-            .auth-neon-form-side { width: 52%; padding: 2.5rem 2.75rem; }
+            .auth-neon-form-side {
+                width: 52%;
+                padding: 2.5rem 2.75rem;
+            }
         }
         .auth-neon-visual-side {
             position: relative;
@@ -238,9 +219,18 @@
             color: #ffffff;
         }
         @media (min-width: 768px) {
-            .auth-neon-visual-side { width: 48%; padding: 2.5rem 2rem; }
-            .auth-neon-visual-side.slant-right { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%); padding-left: 3.5rem; }
-            .auth-neon-visual-side.slant-left { clip-path: polygon(0 0, 100% 0, 84% 100%, 0% 100%); padding-right: 3.5rem; }
+            .auth-neon-visual-side {
+                width: 48%;
+                padding: 2.5rem 2rem;
+            }
+            .auth-neon-visual-side.slant-right {
+                clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+                padding-left: 3.5rem;
+            }
+            .auth-neon-visual-side.slant-left {
+                clip-path: polygon(0 0, 100% 0, 84% 100%, 0% 100%);
+                padding-right: 3.5rem;
+            }
         }
         .auth-neon-logo-frame {
             width: 96px;
@@ -262,13 +252,28 @@
             box-shadow: 0 0 20px rgba(234, 88, 12, 0.38);
             transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
         }
-        .auth-neon-btn:hover { filter: brightness(1.1); box-shadow: 0 0 28px rgba(251, 146, 60, 0.6); transform: translateY(-1px); }
-        .auth-neon-btn:active { transform: translateY(0) scale(0.98); }
-        @keyframes authPageFlipIn {
-            0% { opacity: 0; transform: perspective(1200px) rotateY(-12deg) translateX(28px) scale(0.98); }
-            100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) translateX(0) scale(1); }
+        .auth-neon-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 28px rgba(251, 146, 60, 0.6);
+            transform: translateY(-1px);
         }
-        .auth-flip-enter { animation: authPageFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: center center; }
+        .auth-neon-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+        @keyframes authPageFlipIn {
+            0% {
+                opacity: 0;
+                transform: perspective(1200px) rotateY(-12deg) translateX(28px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1200px) rotateY(0deg) translateX(0) scale(1);
+            }
+        }
+        .auth-flip-enter {
+            animation: authPageFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-origin: center center;
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden print-mode-ncp">
@@ -286,12 +291,14 @@
                     </h3>
                     <p class="text-xs text-slate-400">Only rows confirmed with "Save" appear here. Unsaved test rows are ignored.</p>
                 </div>
-                <button type="button" onclick="closeShipmentHistoryModal()" class="lift-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 self-start sm:self-auto">Close</button>
+                <button type="button" onclick="closeShipmentHistoryModal()" class="lift-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 self-start sm:self-auto">
+                    Close
+                </button>
             </div>
             <div class="p-3 sm:p-4 border-b border-slate-800 bg-slate-950/60 grid grid-cols-1 sm:grid-cols-3 gap-2.5 shrink-0">
                 <input type="text" id="shipHistorySearchPn" oninput="renderShipmentHistoryModal()" placeholder="Search P/N (e.g. 100528900, GMB4010)..." class="px-3 py-2 bg-slate-900 text-white placeholder-slate-500 border border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500">
                 <input type="text" id="shipHistorySearchLoc" oninput="renderShipmentHistoryModal()" placeholder="Filter Location (e.g. DWZ, Ebel)..." class="px-3 py-2 bg-slate-900 text-white placeholder-slate-500 border border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                <input type="text" id="shipHistorySearchDate" oninput="renderShipmentHistoryModal()" placeholder="Filter Date (e.g. 29-12-26)..." class="px-3 py-2 bg-slate-900 text-white placeholder-slate-500 border border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <input type="text" id="shipHistorySearchDate" oninput="renderShipmentHistoryModal()" placeholder="Filter Date (e.g. 26-12-26)..." class="px-3 py-2 bg-slate-900 text-white placeholder-slate-500 border border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500">
             </div>
             <div class="flex-1 overflow-auto p-3 sm:p-4">
                 <div class="border border-slate-800 rounded-xl overflow-x-auto">
@@ -314,6 +321,27 @@
         </div>
     </div>
 
+    <!-- IN-APP A4 PREVIEW MODAL FOR DD WIP -->
+    <div id="wipA4PreviewModal" class="fixed inset-0 z-[110] bg-slate-950/85 backdrop-blur-sm hidden flex flex-col p-3 sm:p-5 no-print">
+        <div class="max-w-5xl w-full mx-auto flex items-center justify-between bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3 mb-3 shrink-0">
+            <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-white">DD WIP — A4 Preview (Full to DD WIP)</h3>
+                <p class="text-xs text-slate-400">Exact print layout: 10 columns + Total + SHIPMENT blank rows</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="printSheet('wip')" class="lift-btn flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Print A4
+                </button>
+                <button type="button" onclick="closeWipA4Preview()" class="lift-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">
+                    Close
+                </button>
+            </div>
+        </div>
+        <div class="flex-1 overflow-auto rounded-2xl bg-slate-800/80 p-3 sm:p-6">
+            <div id="wipA4PreviewContent" class="wip-a4-paper shadow-2xl"></div>
+        </div>
+    </div>
+
     <!-- QUICK ACCOUNT SWITCH PIN MODAL -->
     <div id="switchAccountPinModal" class="fixed inset-0 z-[105] bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
         <div class="lift-card bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
@@ -323,7 +351,9 @@
                     <h3 id="switchPinTitle" class="font-bold text-base text-white">Switch Account</h3>
                     <p id="switchPinSubtitle" class="text-xs text-slate-400 mt-0.5">Enter Role PIN to switch immediately</p>
                 </div>
-                <button type="button" onclick="closeSwitchAccountModal()" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button type="button" onclick="closeSwitchAccountModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
             <form onsubmit="submitSwitchAccountPin(event)" class="space-y-3">
                 <input type="password" id="switchAccountPinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" class="w-full px-4 py-3 bg-slate-950 text-white text-center text-2xl font-extrabold tracking-[0.4em] border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -354,6 +384,7 @@
                     <button type="submit" class="auth-neon-btn w-full py-3.5 rounded-full text-sm tracking-wide">Unlock App</button>
                 </form>
             </div>
+
             <div class="auth-neon-visual-side slant-right order-1 md:order-2 gap-4">
                 <div class="auth-neon-logo-frame">
                     <img src="./logo.jpg" alt="Factory Logo" data-logo-img class="w-full h-full object-cover">
@@ -383,6 +414,7 @@
                     <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock App
                 </button>
             </div>
+
             <div class="auth-neon-form-side order-2 space-y-4">
                 <div>
                     <span class="inline-block text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-400/40 mb-1.5">Step 2 · Account Access</span>
@@ -419,7 +451,6 @@
         </div>
     </div>
 
-    <!-- DELETE WIP / SHIPMENT MODAL -->
     <div id="deleteWipModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="lift-card bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
             <div class="flex items-start gap-3">
@@ -441,7 +472,6 @@
         </div>
     </div>
 
-    <!-- ADJUST LOT MODAL -->
     <div id="adjustLotModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="lift-card bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
             <div class="flex items-start justify-between gap-2">
@@ -469,7 +499,6 @@
         </div>
     </div>
 
-    <!-- DUPLICATE WARNING MODAL -->
     <div id="duplicateWarningModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4 no-print">
         <div class="lift-card bg-slate-900 border border-amber-500/50 rounded-2xl shadow-2xl max-w-xs w-full p-5 space-y-4">
             <div class="flex items-start gap-3">
@@ -555,7 +584,7 @@
         </div>
     </div>
 
-    <!-- CENTERED TOAST NOTIFICATION -->
+    <!-- TOAST NOTIFICATION -->
     <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[150] pointer-events-none transition-all duration-200 scale-90 opacity-0 no-print">
         <div class="px-4 py-2.5 rounded-full bg-slate-900/95 border border-cyan-500/50 text-white text-xs font-extrabold shadow-2xl flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
@@ -680,7 +709,7 @@
                     </div>
                     <div class="text-center">
                         <div class="text-[11px] font-black uppercase tracking-wider text-black">Date</div>
-                        <div id="printDateDisplay" class="text-xl sm:text-2xl font-black text-black leading-tight">29/12/2026</div>
+                        <div id="printDateDisplay" class="text-xl sm:text-2xl font-black text-black leading-tight">26/12/2026</div>
                     </div>
                     <div></div>
                 </div>
@@ -714,7 +743,7 @@
             </div>
         </section>
 
-        <!-- VIEW 3: DD VMI (DD-VMI SHIFTLY TASK STATUS / TAK MAI) -->
+        <!-- VIEW 3: DD VMI -->
         <section id="view-vmi" class="hidden space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 no-print bg-slate-900 border border-slate-800 rounded-2xl p-3">
                 <div class="flex items-center gap-2">
@@ -723,48 +752,17 @@
                 </div>
                 <button type="button" onclick="printSheet('vmi')" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Print DD VMI A4</button>
             </div>
-            <div class="print-container bg-white text-black rounded-2xl p-4 sm:p-5 shadow-2xl overflow-x-auto">
-                <table class="vmi-sheet text-xs">
-                    <colgroup>
-                        <col style="width: 38px;">
-                        <col style="width: 132px;">
-                        <col style="width: 112px;">
-                        <col style="width: auto;">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th colspan="2" class="bg-slate-500 text-white text-left px-2.5 py-2 text-[11px] font-black uppercase">DD-VMI SHIFTLY TASK STATUS</th>
-                            <th colspan="2" class="bg-white text-left px-3 py-1.5 text-[11px] font-black">
-                                <span>SHIFT:</span>
-                                <select id="vmiShift" onchange="updateVmiMeta('shift',this.value)" class="ml-1 font-black uppercase bg-transparent">
-                                    <option value="MORNING">MORNING</option>
-                                    <option value="NIGHT">NIGHT</option>
-                                </select>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th colspan="2" class="bg-white text-left px-2.5 py-1.5 text-[11px] font-black">
-                                <span>PREPARED TO :</span>
-                                <input type="text" id="vmiPreparedTo" onchange="updateVmiMeta('preparedTo',this.value)" class="ml-1 font-black uppercase bg-transparent w-32">
-                            </th>
-                            <th colspan="2" class="bg-white text-left px-3 py-1.5 text-[12px] font-black">
-                                <span>DATE:</span>
-                                <input type="text" id="vmiDate" onchange="updateVmiMeta('date',this.value)" class="ml-1 font-black bg-transparent w-36">
-                            </th>
-                        </tr>
-                        <tr class="bg-slate-300 text-black font-black text-[10.5px] uppercase">
-                            <th class="py-1.5 px-1 text-center">MT<br>TY</th>
-                            <th class="py-1.5 px-2 text-center">PART<br>NUMBER</th>
-                            <th class="py-1.5 px-2 text-center">QTY OF<br>LOT</th>
-                            <th class="py-1.5 px-2 text-center">VISUAL OPERATOR</th>
-                        </tr>
-                    </thead>
-                    <tbody id="vmiMainBody"></tbody>
-                    <tbody id="vmiGroupBody"></tbody>
-                    <tbody id="vmiPackingBody"></tbody>
-                    <tbody id="vmiSupportBody"></tbody>
-                    <tbody id="vmiTakMalBody"></tbody>
-                </table>
+            <div class="print-container bg-white text-black rounded-2xl p-4 shadow-2xl overflow-x-auto space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 border-b-2 border-black pb-2">
+                    <label class="text-xs font-bold">SHIFT: <select id="vmiShift" onchange="updateVmiMeta('shift',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold"><option value="MORNING">MORNING</option><option value="NIGHT">NIGHT</option></select></label>
+                    <label class="text-xs font-bold">PREPARED TO: <input type="text" id="vmiPreparedTo" onchange="updateVmiMeta('preparedTo',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold w-32"></label>
+                    <label class="text-xs font-bold">DATE: <input type="text" id="vmiDate" onchange="updateVmiMeta('date',this.value)" class="ml-1 border border-slate-400 rounded px-2 py-0.5 font-extrabold w-32"></label>
+                </div>
+                <table class="vmi-table text-xs"><tbody id="vmiMainBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiGroupBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiPackingBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiSupportBody"></tbody></table>
+                <table class="vmi-table text-xs"><tbody id="vmiTakMalBody"></tbody></table>
             </div>
         </section>
 
@@ -919,9 +917,8 @@
     </main>
 
     <script>
-        // Inline SVG fallback for logo images so missing local assets never leave blank boxes
         const LOGO_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#0f172a"/><rect x="6" y="6" width="116" height="116" rx="20" fill="none" stroke="#ea580c" stroke-width="5"/><text x="64" y="76" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#fb923c" text-anchor="middle">NCP</text></svg>`
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#0f172a"/><rect x="6" y="6" width="116" height="116" rx="20" fill="none" stroke="#3b82f6" stroke-width="4"/><text x="64" y="76" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#e2e8f0" text-anchor="middle">NCP</text></svg>`
         );
         function initLogoFallbacks() {
             document.querySelectorAll('img[data-logo-img]').forEach(img => {
@@ -945,9 +942,9 @@
 
         let currentLang = localStorage.getItem('ncp_lang') || 'en';
         const I18N = {
-            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add new AQ Operators, DD Leaders, WIP, or VIP View users here.', backupTitle: 'Backup & Restore Data', exportBackup: 'Export Backup (JSON)', importBackup: 'Restore Backup (JSON)', dupTitle: 'Duplicate Warning', dupCancel: 'Cancel', dupProceed: 'Proceed Anyway', dupMsg: '{pn} was already updated by {user} ({role}) in this shift at {time} ({delta}). Are you sure you want to update again?' },
-            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။', backupTitle: 'စာရင်းများ Backup သိမ်းရန် / ပြန်ထည့်ရန်', exportBackup: 'စာရင်း Backup ထုတ်သိမ်းရန်', importBackup: 'Backup စာရင်း ပြန်ထည့်ရန်', dupTitle: 'သတိပေးချက် (Duplicate Warning)', dupCancel: 'မလုပ်တော့ပါ', dupProceed: 'ဆက်လုပ်မယ်', dupMsg: '{pn} ကို {user} ({role}) က ဒီဆိုင်းထဲ {time} က ({delta}) ပြင်ထားပြီးပါပြီ။ ထပ်ပြင်မှာ သေချာပါသလား?' },
-            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ, Ketua DD, WIP atau VIP View baharu di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)', dupTitle: 'Amaran Pendua (Duplicate Warning)', dupCancel: 'Batal', dupProceed: 'Teruskan', dupMsg: '{pn} telah dikemas kini oleh {user} ({role}) dalam syif ini pada {time} ({delta}). Adakah anda pasti mahu mengemas kini lagi?' }
+            en: { activeUser: 'Active User', tabMobile: 'Update Lots (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Audit Log (History)', tabUsers: 'Manage Users', totalLots: 'Total Lots', totalQty: 'Total Qty (PCS)', reportDate: 'Report Date', searchPlaceholder: 'Search Part Number (e.g. 1601-Ti, M041-021)...', addPartBtn: 'Add New Part / Row', printNcpBtn: 'Print A4', ddAction: '− Deduct', aqAction: '+ Add', remarkPlaceholder: 'Add remark...', ddModalTitle: 'Deduct Lots (DD)', aqModalTitle: 'Add Lots (AQ)', ddModalLabel: 'Deduct Lots (−)', aqModalLabel: 'Add Lots (+)', ddConfirm: 'Deduct', aqConfirm: 'Add', logsTitle: 'Admin Audit Log', logsDesc: 'Tracks who updated which Part Number, with exact date and time.', usersTitle: 'Add New Operator / Leader', usersDesc: 'Admin can add new AQ Operators, DD Leaders, WIP, or VIP View users here.', backupTitle: 'Backup & Restore Data', exportBackup: 'Export Backup (JSON)', importBackup: 'Restore Backup (JSON)', dupTitle: 'Duplicate Warning', dupCancel: 'Cancel', dupProceed: 'Proceed Anyway', dupMsg: '{pn} was already updated by {user} ({role}) today at {time} ({delta}). Are you sure you want to update again?' },
+            mm: { activeUser: 'အသုံးပြုသူ', tabMobile: 'Lot ပြင်ရန် (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'မှတ်တမ်း (History)', tabUsers: 'အသုံးပြုသူများ', totalLots: 'စုစုပေါင်း Lot', totalQty: 'စုစုပေါင်း အရေအတွက်', reportDate: 'နေ့စွဲ', searchPlaceholder: 'Part Number ရှာရန် (ဥပမာ 1601-Ti, M041-021)...', addPartBtn: 'Part အသစ်ထည့်ရန်', printNcpBtn: 'Print A4', ddAction: '− နှုတ်', aqAction: '+ ပေါင်း', remarkPlaceholder: 'မှတ်ချက်ထည့်ရန်...', ddModalTitle: 'နှုတ်မည့် Lot အရေအတွက်', aqModalTitle: 'ပေါင်းထည့်မည့် Lot အရေအတွက်', ddModalLabel: 'နှုတ်မည့် Lot (−)', aqModalLabel: 'ပေါင်းမည့် Lot (+)', ddConfirm: 'Auto နှုတ်မယ်', aqConfirm: 'Auto ပေါင်းမယ်', logsTitle: 'Admin Audit Log (မှတ်တမ်း)', logsDesc: 'ဘယ်သူက ဘယ်အချိန်၊ ဘယ် Part Number ကို ပြင်သွားလဲဆိုတာ ရက်စွဲနဲ့ အချိန်အတိအကျ မှတ်ထားပေးပါတယ်။', usersTitle: 'Operator / Leader အသစ်ထည့်ရန်', usersDesc: 'AQ Operator သို့မဟုတ် DD Leader နာမည်အသစ်တွေကို Admin က ဒီမှာ ထပ်တိုးလို့ရပါတယ်။', backupTitle: 'စာရင်းများ Backup သိမ်းရန် / ပြန်ထည့်ရန်', exportBackup: 'စာရင်း Backup ထုတ်သိမ်းရန်', importBackup: 'Backup စာရင်း ပြန်ထည့်ရန်', dupTitle: 'သတိပေးချက် (Duplicate Warning)', dupCancel: 'မလုပ်တော့ပါ', dupProceed: 'ဆက်လုပ်မယ်', dupMsg: '{pn} ကို {user} ({role}) က ဒီနေ့ {time} က ({delta}) ပြင်ထားပြီးပါပြီ။ ထပ်ပြင်မှာ သေချာပါသလား?' },
+            my: { activeUser: 'Pengguna Aktif', tabMobile: 'Kemas Kini Lot (AQ/DD)', tabVmi: 'DD VMI', tabWip: 'DD WIP', tabLogs: 'Log Audit (Sejarah)', tabUsers: 'Urus Pengguna', totalLots: 'Jumlah Lot', totalQty: 'Jumlah Kuantiti (PCS)', reportDate: 'Tarikh Laporan', searchPlaceholder: 'Cari Part Number (cth: 1601-Ti, M041-021)...', addPartBtn: 'Tambah Part / Baris Baru', printNcpBtn: 'Cetak A4', ddAction: '− Tolak', aqAction: '+ Tambah', remarkPlaceholder: 'Tambah catatan...', ddModalTitle: 'Tolak Lot (DD)', aqModalTitle: 'Tambah Lot (AQ)', ddModalLabel: 'Tolak Lot (−)', aqModalLabel: 'Tambah Lot (+)', ddConfirm: 'Tolak', aqConfirm: 'Tambah', logsTitle: 'Log Audit Admin', logsDesc: 'Merekod siapa yang mengemas kini Part Number dengan tarikh dan masa yang tepat.', usersTitle: 'Tambah Operator / Ketua Baru', usersDesc: 'Admin boleh menambah Operator AQ, Ketua DD, WIP atau VIP View baharu di sini.', backupTitle: 'Sandaran & Pulihkan Data', exportBackup: 'Eksport Sandaran (JSON)', importBackup: 'Pulihkan Sandaran (JSON)', dupTitle: 'Amaran Pendua (Duplicate Warning)', dupCancel: 'Batal', dupProceed: 'Teruskan', dupMsg: '{pn} telah dikemas kini oleh {user} ({role}) hari ini pada {time} ({delta}). Adakah anda pasti mahu mengemas kini lagi?' }
         };
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
         function syncDuplicateModalLabels() {
@@ -970,8 +967,7 @@
                 if (el && map[key]) el.textContent = t(map[key]);
             });
             syncDuplicateModalLabels();
-            const searchEl = document.getElementById('searchInput');
-            if (searchEl) searchEl.placeholder = t('searchPlaceholder');
+            document.getElementById('searchInput').placeholder = t('searchPlaceholder');
             renderMobileCards();
         }
 
@@ -1066,27 +1062,20 @@
         let wipState = {
             date: "29/12/2026",
             rows: [
-                { sn: 1, group: "ALU (SEAGATE)", pn: "100528900", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 79200, balanceStock: 1332, onHand: 0, awRework: 0 },
-                { sn: 2, group: "ALU (SEAGATE)", pn: "728395100", awVmi: 0, awPacking: 60450, fgWaiting: 30600, fgStore: 57600, balanceStock: 0, onHand: 37620, awRework: 0 },
+                { sn: 1, group: "ALU (SEAGATE)", pn: "100528900", awVmi: 0, awPacking: 52900, fgWaiting: 0, fgStore: 115200, balanceStock: 0, onHand: 486864, awRework: 0 },
+                { sn: 2, group: "ALU (SEAGATE)", pn: "728395100", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 224031, balanceStock: 0, onHand: 0, awRework: 0 },
                 { sn: 3, group: "ALU (WD)", pn: "13G0724", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 612, onHand: 0, awRework: 0 },
-                { sn: 4, group: "ALU (WD)", pn: "OF42956", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
-                { sn: 5, group: "ALU (WD)", pn: "OF40961", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
-                { sn: 6, group: "ALU (WD)", pn: "M041-0028", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 171000, balanceStock: 993, onHand: 0, awRework: 0 },
-                { sn: 7, group: "ALU (WD)", pn: "M041-00003", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1467, onHand: 76908, awRework: 0 },
-                { sn: 8, group: "ALU (WD)", pn: "M041-00003 (thickness control)", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 45000, balanceStock: 1287, onHand: 0, awRework: 0 },
-                { sn: 9, group: "ALU (TOSHIBA)", pn: "GMB4010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1048, onHand: 0, awRework: 0 },
-                { sn: 10, group: "ALU (TOSHIBA)", pn: "GMB8010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1463, onHand: 0, awRework: 0 },
-                { sn: 11, group: "ALU (TOSHIBA)", pn: "GMBB010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 161, onHand: 0, awRework: 0 },
-                { sn: 12, group: "ALU (TOSHIBA)", pn: "GMA1010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
-                { sn: 13, group: "ALU (TOSHIBA)", pn: "GMA3010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1725, onHand: 0, awRework: 0 },
-                { sn: 14, group: "DAIDO", pn: "76599-202", awVmi: 1300, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 216, onHand: 0, awRework: 0 },
-                { sn: 15, group: "DAIDO", pn: "OF42957", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
-                { sn: 16, group: "DAIDO", pn: "OF45591", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 }
+                { sn: 4, group: "ALU (WD)", pn: "M041-0028", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 171000, balanceStock: 993, onHand: 0, awRework: 0 },
+                { sn: 5, group: "ALU (WD)", pn: "M041-003", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 76866, balanceStock: 0, onHand: 0, awRework: 0 },
+                { sn: 6, group: "ALU (WD)", pn: "M041-003 (thickness control)", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 45000, balanceStock: 1287, onHand: 0, awRework: 0 },
+                { sn: 7, group: "ALU (TOSHIBA)", pn: "GMB4010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1048, onHand: 0, awRework: 0 },
+                { sn: 8, group: "ALU (TOSHIBA)", pn: "GMBB010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1463, onHand: 0, awRework: 0 },
+                { sn: 9, group: "ALU (TOSHIBA)", pn: "GMA3010", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 1725, onHand: 0, awRework: 0 },
+                { sn: 10, group: "DAIDO", pn: "76599-202", awVmi: 1300, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 216, onHand: 0, awRework: 0 },
+                { sn: 11, group: "DAIDO", pn: "OF42957", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 },
+                { sn: 12, group: "DAIDO", pn: "OF45591", awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 }
             ],
-            shipments: [
-                { id: 'sh-1', date: '29-12-26', pn: '100528900', location: 'DWZ', qty: 57600, savedToHistory: false },
-                { id: 'sh-2', date: '29-12-26', pn: 'GMB4010', location: 'Ebel', qty: 57600, savedToHistory: false }
-            ]
+            shipments: []
         };
 
         const LOCAL_PENDING_KEY = 'ncp_pending_cloud_sync_v1';
@@ -1490,9 +1479,11 @@
             let shipRows = shipments.map(s => `<tr><td style="text-align:center;font-weight:800;">${escapeHtml(s.date || '')}</td><td style="text-align:center;font-weight:900;">${escapeHtml(s.pn || '')}</td><td style="text-align:center;font-weight:800;">${escapeHtml(s.location || '')}</td><td style="text-align:center;font-weight:900;">${formatNumber(s.qty)}</td></tr>`).join('');
             const blankCount = Math.max(3, 6 - shipments.length);
             for (let i = 0; i < blankCount; i++) shipRows += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
-            return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;text-align:center;"><div style="font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.6px;color:#000000;">DD WIP — WORK IN PROGRESS & FG STORE</div><div style="font-size:20px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${escapeHtml(wipState.date || getTodayFormatted())}</div></div><div><table class="wip-a4-table"><thead><tr style="background:#1e293b;color:#fff;font-weight:900;"><th style="width:5%;">S/N</th><th style="width:19%;text-align:left;">P/N</th><th style="width:8.5%;text-align:right;">A/W (VMI)</th><th style="width:9.5%;text-align:right;">A/W (packing)</th><th style="width:10.5%;text-align:right;">(FG) waiting</th><th style="width:9.5%;text-align:right;">FG (store)</th><th style="width:9%;text-align:right;">Balance Stock</th><th style="width:9%;text-align:right;">On Hand</th><th style="width:9.5%;text-align:right;">A.W Rework</th><th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:900;"><td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td><td style="text-align:center;">${formatNumber(totals.awVmi)}</td><td style="text-align:center;">${formatNumber(totals.awPacking)}</td><td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td><td style="text-align:center;">${formatNumber(totals.effFg)}</td><td style="text-align:center;">${formatNumber(totals.balanceStock)}</td><td style="text-align:center;">${formatNumber(totals.onHand)}</td><td style="text-align:center;">${formatNumber(totals.awRework)}</td><td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td></tr></tfoot></table></div><div style="margin-top:14px;padding-bottom:2px;page-break-inside:avoid;"><div style="text-align:center;font-size:11.5px;font-weight:900;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:5px 0;">SHIPMENT</div><table class="wip-a4-ship-table"><thead><tr style="background:#334155;color:#fff;font-weight:900;"><th style="width:20%;">Date</th><th style="width:32%;">P/N</th><th style="width:23%;">Location</th><th style="width:25%;text-align:right;">Total Qty(Pcs)</th></tr></thead><tbody>${shipRows}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:900;"><td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td><td style="text-align:center;">${formatNumber(shipTotal)}</td></tr></tfoot></table></div>`;
+            return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;text-align:center;"><div style="font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.6px;color:#000000;">DD WIP — WORK IN PROGRESS &amp; FG STORE</div><div style="font-size:20px;font-weight:900;letter-spacing:0.8px;color:#000000;margin-top:2px;">DATE : ${escapeHtml(wipState.date || getTodayFormatted())}</div></div><div><table class="wip-a4-table"><thead><tr style="background:#1e293b;color:#fff;font-weight:900;"><th style="width:5%;">S/N</th><th style="width:19%;text-align:left;">P/N</th><th style="width:8.5%;text-align:right;">A/W (VMI)</th><th style="width:9.5%;text-align:right;">A/W (packing)</th><th style="width:10.5%;text-align:right;">(FG) waiting</th><th style="width:9.5%;text-align:right;">FG (store)</th><th style="width:9%;text-align:right;">Balance Stock</th><th style="width:9%;text-align:right;">On Hand</th><th style="width:9.5%;text-align:right;">A.W Rework</th><th style="width:10.5%;text-align:right;background:#0f172a;">DD WIP</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:900;"><td colspan="2" style="text-align:right;text-transform:uppercase;">Total</td><td style="text-align:center;">${formatNumber(totals.awVmi)}</td><td style="text-align:center;">${formatNumber(totals.awPacking)}</td><td style="text-align:center;">${formatNumber(totals.fgWaiting)}</td><td style="text-align:center;">${formatNumber(totals.effFg)}</td><td style="text-align:center;">${formatNumber(totals.balanceStock)}</td><td style="text-align:center;">${formatNumber(totals.onHand)}</td><td style="text-align:center;">${formatNumber(totals.awRework)}</td><td style="text-align:center;background:#cbd5e1;">${formatNumber(totals.ddWip)}</td></tr></tfoot></table></div><div style="margin-top:14px;padding-bottom:2px;page-break-inside:avoid;"><div style="text-align:center;font-size:11.5px;font-weight:900;border:1px solid #000;border-bottom:none;background:#f1f5f9;padding:5px 0;">SHIPMENT</div><table class="wip-a4-ship-table"><thead><tr style="background:#334155;color:#fff;font-weight:900;"><th style="width:20%;">Date</th><th style="width:32%;">P/N</th><th style="width:23%;">Location</th><th style="width:25%;text-align:right;">Total Qty(Pcs)</th></tr></thead><tbody>${shipRows}</tbody><tfoot><tr style="background:#e2e8f0;font-weight:900;"><td colspan="3" style="text-align:right;text-transform:uppercase;">Total Shipped</td><td style="text-align:center;">${formatNumber(shipTotal)}</td></tr></tfoot></table></div>`;
         }
         function renderWipPrintSheet() { const sheet = document.getElementById('wipPrintOnlySheet'); if (sheet) sheet.innerHTML = `<div class="wip-a4-paper">${buildWipA4Html()}</div>`; }
+        function openWipA4Preview() { const content = document.getElementById('wipA4PreviewContent'); if (content) content.innerHTML = buildWipA4Html(); renderWipPrintSheet(); document.getElementById('wipA4PreviewModal')?.classList.remove('hidden'); lucide.createIcons(); }
+        function closeWipA4Preview() { document.getElementById('wipA4PreviewModal')?.classList.add('hidden'); }
 
         function setStageFilter(stage) {
             activeStageFilter = stage || 'ALL';
@@ -1555,7 +1546,14 @@
                         if (ddLine || aqLine) lastBanner = `<div class="space-y-1">${ddLine}${aqLine}</div>`;
                         else if (item.lastUpdatedAt && item.lastUpdatedBy) {
                             const isCurrentShift = isInCurrentShift(item.lastUpdatedAt), side = item.lastUpdatedRole === 'AQ' ? 'AQ' : 'DD';
-                            lastBanner = renderLastLine(side === 'AQ' ? 'AQ Last' : 'DD Last', { at: item.lastUpdatedAt, date: item.lastUpdatedDate, time: item.lastUpdatedTime, by: item.lastUpdatedBy, role: item.lastUpdatedRole, delta: item.lastUpdatedDelta }, side);
+                            const isAq = side === 'AQ';
+                            const shortDate = formatShortDate(item.lastUpdatedDate);
+                            const dateTimeText = [shortDate, item.lastUpdatedTime || ''].filter(Boolean).join(' ');
+                            const themeCls = isCurrentShift
+                                ? (isAq ? 'bg-blue-500/20 border-blue-400/70 text-blue-100 shadow-[0_0_12px_rgba(59,130,246,0.22)]' : 'bg-rose-500/20 border-rose-400/70 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.22)]')
+                                : (isAq ? 'bg-slate-950/60 border-slate-800/80 text-blue-300/60 opacity-50' : 'bg-slate-950/60 border-slate-800/80 text-rose-300/60 opacity-50');
+                            const badgeTextCls = isAq ? (isCurrentShift ? 'text-cyan-300' : 'text-cyan-400/70') : (isCurrentShift ? 'text-rose-300' : 'text-rose-400/70');
+                            lastBanner = `<div class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${themeCls}"><i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate"><span class="font-extrabold ${badgeTextCls}">Last:</span> ${escapeHtml(item.lastUpdatedBy)} (${escapeHtml(item.lastUpdatedRole || '-')}) · <span class="font-bold ${isCurrentShift ? 'text-white' : 'text-slate-400'}">${escapeHtml(dateTimeText)}</span> (${escapeHtml(item.lastUpdatedDelta || '')})</span></div>`;
                         }
                     } else if (activeRole === 'DD') lastBanner = renderLastLine('DD Last', item.lastDd, 'DD');
                     else if (activeRole === 'AQ') lastBanner = renderLastLine('AQ Last', item.lastAq, 'AQ');
@@ -1665,14 +1663,37 @@
                 entry.totalQty += qty;
             });
             const entries = Array.from(map.values()).filter(e => e.totalQty > 0 || e.totalLot > 0);
-            if (!entries.length) { section.classList.add('hidden'); container.innerHTML = ''; return; }
+            if (!entries.length) {
+                section.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
             section.classList.remove('hidden');
             const mid = Math.ceil(entries.length / 2);
+            const leftEntries = entries.slice(0, mid);
+            const rightEntries = entries.slice(mid);
             const buildHalfTable = (list, isRight = false) => {
-                const rows = list.map(e => `<tr><td class="px-1.5 py-1 font-extrabold text-black truncate">${escapeHtml(e.partNumber)}</td><td class="px-1 py-1 text-center font-black text-black w-14">${formatNumber(e.totalLot)}</td><td class="px-1.5 py-1 text-right font-black text-black w-24">${formatNumber(e.totalQty)}</td></tr>`).join('');
-                return `<table class="summary-pn-table text-[11px] w-full ${isRight ? '-ml-px' : ''}"><thead><tr class="bg-slate-800 text-white"><th class="px-1.5 py-1 text-left font-black">PART NUMBER</th><th class="px-1 py-1 w-14 text-center font-black">LOT</th><th class="px-1.5 py-1 w-24 text-right font-black">TOTAL QTY</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="px-1.5 py-1 text-center text-slate-600">-</td></tr>'}</tbody></table>`;
+                const rows = list.map(e => `
+                    <tr>
+                        <td class="px-1.5 py-1 font-extrabold text-black truncate">${escapeHtml(e.partNumber)}</td>
+                        <td class="px-1 py-1 text-center font-black text-black w-14">${formatNumber(e.totalLot)}</td>
+                        <td class="px-1.5 py-1 text-right font-black text-black w-24">${formatNumber(e.totalQty)}</td>
+                    </tr>
+                `).join('');
+                return `
+                    <table class="summary-pn-table text-[11px] w-full ${isRight ? '-ml-px' : ''}">
+                        <thead>
+                            <tr class="bg-slate-800 text-white">
+                                <th class="px-1.5 py-1 text-left font-black">PART NUMBER</th>
+                                <th class="px-1 py-1 w-14 text-center font-black">LOT</th>
+                                <th class="px-1.5 py-1 w-24 text-right font-black">TOTAL QTY</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows || '<tr><td colspan="3" class="px-1.5 py-1 text-center text-slate-600">-</td></tr>'}</tbody>
+                    </table>
+                `;
             };
-            container.innerHTML = buildHalfTable(entries.slice(0, mid), false) + buildHalfTable(entries.slice(mid), true);
+            container.innerHTML = buildHalfTable(leftEntries, false) + buildHalfTable(rightEntries, true);
         }
 
         function renderPrintTable() {
@@ -1691,23 +1712,19 @@
         }
 
         function renderVmiSheet() {
-            document.getElementById('vmiShift').value = vmiState.shift || 'MORNING';
-            document.getElementById('vmiPreparedTo').value = vmiState.preparedTo || '';
-            document.getElementById('vmiDate').value = vmiState.date || getTodayVmiFormatted();
+            document.getElementById('vmiShift').value = vmiState.shift || 'MORNING'; document.getElementById('vmiPreparedTo').value = vmiState.preparedTo || ''; document.getElementById('vmiDate').value = vmiState.date || getTodayVmiFormatted();
             const canVmi = canEditVmi();
             ['vmiShift', 'vmiPreparedTo', 'vmiDate'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !canVmi; });
-            document.querySelectorAll('#view-vmi button').forEach(btn => {
-                if (btn.getAttribute('onclick')?.includes('printSheet')) return;
-                btn.disabled = !canVmi; btn.classList.toggle('opacity-50', !canVmi); btn.classList.toggle('pointer-events-none', !canVmi);
-            });
-            let mainHtml = '';
-            vmiState.aluminiumRows.forEach((r, i) => { mainHtml += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-300 font-black text-black p-0 w-8 align-middle"><div class="vmi-vertical mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-1"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-200/80 p-1"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-1"><textarea rows="1" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input px-1.5 py-1 resize-none">${escapeHtml(r.operator)}</textarea></td></tr>`; });
-            vmiState.daidoRows.forEach((r, i) => { const isLast = i === vmiState.daidoRows.length - 1; mainHtml += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-300 font-black text-black p-0 w-8 align-middle"><div class="vmi-vertical mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-1.5"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input px-1.5 py-1 text-center ${isLast?'font-black text-base':'font-extrabold text-sm'}"></td><td class="bg-slate-300/80 p-1.5"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input px-1.5 py-1 text-center ${isLast?'font-black text-sm':'font-extrabold'}"></td><td class="bg-white p-1.5"><textarea rows="1" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input px-1.5 py-1 resize-none">${escapeHtml(r.operator)}</textarea></td></tr>`; });
-            document.getElementById('vmiMainBody').innerHTML = mainHtml;
-            document.getElementById('vmiGroupBody').innerHTML = vmiState.groupRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.groupRows.length+1}" class="bg-slate-400/75 font-black text-black p-0 w-8 align-middle"><div class="vmi-vertical mx-auto">VMI / IDL GROUP</div></td>`:''}<td class="bg-white w-28 p-1"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('groupRows',${i},'name',this.value)" class="vmi-input px-1.5 py-1 font-extrabold text-[11px]"></td><td colspan="2" class="bg-white p-1"><textarea rows="1" onchange="updateVmiRow('groupRows',${i},'task',this.value)" class="vmi-input px-1.5 py-1 font-bold text-[11px] resize-none">${escapeHtml(r.task)}</textarea></td></tr>`).join('') + `<tr><td colspan="3" class="bg-white h-8"></td></tr>`;
-            document.getElementById('vmiPackingBody').innerHTML = `<tr class="bg-slate-300 font-black text-[10.5px] uppercase"><td rowspan="${vmiState.packingRows.length+1}" class="bg-slate-300 font-black text-black p-0 w-8 align-middle"><div class="vmi-vertical mx-auto">OTHERS</div></td><th class="py-1.5 px-2 text-center">PART NO</th><th class="py-1.5 px-2 text-center">QTY OF LOT</th><th class="py-1.5 px-2 text-center">ACTIVIST OPERATOR</th></tr>` + vmiState.packingRows.map((r,i)=>`<tr><td class="bg-white w-28 p-1.5"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input px-1.5 py-1 text-center font-black text-sm"></td><td class="bg-white w-24 p-1.5"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input px-1.5 py-1 text-center font-black text-sm"></td>${i===0?`<td rowspan="${vmiState.packingRows.length}" class="bg-white p-2 align-middle text-center"><textarea rows="2" onchange="updateVmiRow('packingRows',0,'operator',this.value)" class="vmi-input px-2 py-1 text-center font-black text-sm resize-none">${escapeHtml(r.operator)}</textarea></td>`:''}</tr>`).join('');
-            document.getElementById('vmiSupportBody').innerHTML = `<tr><td colspan="4" class="bg-slate-300 h-2"></td></tr>` + vmiState.supportRows.map((r,i)=>`<tr><td class="bg-slate-300 font-black text-center w-8 py-1.5">${escapeHtml(r.code)}</td><td class="bg-slate-100 font-black w-48 px-2 py-1.5 text-[10.5px]">${escapeHtml(r.label)}</td><td colspan="2" class="bg-white p-1"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input px-2 py-1 font-black text-xs uppercase"></td></tr>`).join('');
-            document.getElementById('vmiTakMalBody').innerHTML = `<tr class="bg-slate-900 text-white font-black text-[11px] uppercase"><td class="bg-slate-300"></td><td style="background:#0f172a;color:#ffffff;" class="px-2.5 py-1.5 font-black">TAK MAI</td><td colspan="2" style="background:#0f172a;color:#ffffff;" class="px-2.5 py-1.5 text-center font-black">REMARK</td></tr>` + vmiState.takMalRows.map((r,i)=>`<tr><td class="bg-slate-300 h-7"></td><td class="bg-slate-300/85 w-48 p-1"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('takMalRows',${i},'name',this.value)" class="vmi-input px-2 py-1 font-black text-xs uppercase"></td><td colspan="2" class="bg-slate-300/85 p-1"><input type="text" value="${escapeAttr(r.remark)}" onchange="updateVmiRow('takMalRows',${i},'remark',this.value)" class="vmi-input px-2 py-1 font-semibold text-xs"></td></tr>`).join('');
+            document.querySelectorAll('#view-vmi button').forEach(btn => { if (btn.getAttribute('onclick')?.includes('printSheet')) return; btn.disabled = !canVmi; btn.classList.toggle('opacity-50', !canVmi); btn.classList.toggle('pointer-events-none', !canVmi); });
+            let html = '';
+            vmiState.aluminiumRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.aluminiumRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">ALUMINIUM</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('aluminiumRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-slate-100 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('aluminiumRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('aluminiumRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`; });
+            vmiState.daidoRows.forEach((r, i) => { html += `<tr>${i===0?`<td rowspan="${vmiState.daidoRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">DAIDO</div></td>`:''}<td class="bg-white p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('daidoRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold text-sm"></td><td class="bg-slate-200 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('daidoRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('daidoRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`; });
+            document.getElementById('vmiMainBody').innerHTML = html;
+            document.getElementById('vmiGroupBody').innerHTML = vmiState.groupRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.groupRows.length}" class="bg-slate-300 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">VMI / IDL GROUP</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('groupRows',${i},'name',this.value)" class="vmi-input w-full px-1.5 py-1 font-bold"></td><td colspan="2" class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('groupRows',${i},'task',this.value)" class="vmi-input w-full px-1.5 py-1 font-semibold leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.task)}</textarea></td></tr>`).join('');
+            document.getElementById('vmiPackingBody').innerHTML = vmiState.packingRows.map((r,i)=>`<tr>${i===0?`<td rowspan="${vmiState.packingRows.length}" class="bg-slate-200 font-extrabold text-black p-0 w-8"><div class="vertical-text mx-auto">OTHERS</div></td>`:''}<td class="bg-white w-28 p-0.5 align-middle"><input type="text" value="${escapeAttr(r.partNo)}" onchange="updateVmiRow('packingRows',${i},'partNo',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-slate-100 w-20 p-0.5 align-middle"><input type="number" value="${escapeAttr(r.lot)}" onchange="updateVmiRow('packingRows',${i},'lot',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-extrabold"></td><td class="bg-white p-0.5"><textarea rows="2" onchange="updateVmiRow('packingRows',${i},'operator',this.value)" class="vmi-input w-full px-1.5 py-1 text-center font-bold leading-tight resize-none whitespace-normal break-words">${escapeHtml(r.operator)}</textarea></td></tr>`).join('');
+            document.getElementById('vmiSupportBody').innerHTML = vmiState.supportRows.map((r,i)=>`<tr><td class="bg-slate-200 font-extrabold text-center w-8 py-1">${escapeHtml(r.code)}</td><td class="bg-slate-100 font-bold w-48 px-2 py-1">${escapeHtml(r.label)}</td><td class="bg-white p-0.5"><input type="text" value="${escapeAttr(r.person)}" onchange="updateVmiRow('supportRows',${i},'person',this.value)" class="vmi-input w-full px-2 py-1 font-bold uppercase"></td></tr>`).join('');
+            const takMaiHeader = `<tr><td class="w-8 py-1" style="background:#0f172a;color:#ffffff;"></td><td class="w-48 px-2 py-1.5 font-black uppercase" style="background:#0f172a;color:#ffffff;">TAK MAI</td><td class="px-2 py-1.5 font-black uppercase" style="background:#0f172a;color:#ffffff;">REMARK</td></tr>`;
+            document.getElementById('vmiTakMalBody').innerHTML = takMaiHeader + vmiState.takMalRows.map((r,i)=>`<tr><td class="bg-slate-100 w-8 py-1"></td><td class="bg-slate-200 w-48 p-0.5"><input type="text" value="${escapeAttr(r.name)}" onchange="updateVmiRow('takMalRows',${i},'name',this.value)" class="vmi-input w-full px-2 py-1 font-bold"></td><td class="bg-slate-200 p-0.5"><input type="text" value="${escapeAttr(r.remark)}" onchange="updateVmiRow('takMalRows',${i},'remark',this.value)" class="vmi-input w-full px-2 py-1"></td></tr>`).join('');
             if (!canVmi) document.querySelectorAll('#view-vmi input, #view-vmi select, #view-vmi textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100', 'cursor-not-allowed'); });
         }
         function updateVmiMeta(f, v) { if (!requirePermission(canEditVmi(), 'DD VMI: Admin only')) return renderVmiSheet(); vmiState[f] = v; addAuditLog('DD VMI', `Updated ${f}: ${v}`); }
@@ -1755,7 +1772,7 @@
             if (addShipBtn) { addShipBtn.disabled = !canWip; addShipBtn.classList.toggle('opacity-40', !canWip); addShipBtn.classList.toggle('pointer-events-none', !canWip); }
             if (!canWip) {
                 document.querySelectorAll('#view-wip input, #view-wip select, #view-wip textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100', 'cursor-not-allowed'); });
-                document.querySelectorAll('#view-wip button').forEach(btn => { const oc = btn.getAttribute('onclick') || ''; if (oc.includes('printSheet') || oc.includes('openShipmentHistoryModal')) return; btn.disabled = true; btn.classList.add('opacity-40', 'pointer-events-none'); });
+                document.querySelectorAll('#view-wip button').forEach(btn => { const oc = btn.getAttribute('onclick') || ''; if (oc.includes('printSheet') || oc.includes('openWipA4Preview') || oc.includes('openShipmentHistoryModal')) return; btn.disabled = true; btn.classList.add('opacity-40', 'pointer-events-none'); });
             }
             renderWipPrintSheet();
         }
@@ -1854,7 +1871,16 @@
         async function pushToCloud() {
             try {
                 await setDoc(stateDocRef, {
-                    appTitle, reportDate, users, pinConfig, inventory, auditLogs, shipmentHistory, vmiState, wipState, updatedAt: Date.now()
+                    appTitle,
+                    reportDate,
+                    users,
+                    pinConfig,
+                    inventory,
+                    auditLogs,
+                    shipmentHistory,
+                    vmiState,
+                    wipState,
+                    updatedAt: Date.now()
                 });
                 clearLocalMutationFlag();
                 updateSyncBadge("Live");
