@@ -13,6 +13,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <style>
         body {
             font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
@@ -776,6 +777,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="openShipmentHistoryModal()" class="lift-btn px-3 py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i> History (<span id="shipmentHistoryCount">0</span>)</button>
+                        <button type="button" onclick="downloadWipExcel()" class="lift-btn px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download DD WIP</button>
                         <button type="button" onclick="syncWipDateToToday()" class="lift-btn px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold">Auto Date (Today)</button>
                         <button type="button" onclick="printSheet('wip')" class="lift-btn px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print DD WIP A4</button>
                     </div>
@@ -918,7 +920,7 @@
 
     <script>
         const LOGO_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#0f172a"/><rect x="6" y="6" width="116" height="116" rx="20" fill="none" stroke="#3b82f6" stroke-width="4"/><text x="64" y="76" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#e2e8f0" text-anchor="middle">NCP</text></svg>`
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#0f172a"/><rect x="6" y="6" width="116" height="116" rx="20" fill="none" stroke="#ea580c" stroke-width="5"/><text x="64" y="76" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#fed7aa" text-anchor="middle">NCP</text></svg>`
         );
         function initLogoFallbacks() {
             document.querySelectorAll('img[data-logo-img]').forEach(img => {
@@ -1449,6 +1451,19 @@
             return getShiftKey(ts) === getShiftKey(Date.now());
         }
         function addAuditLog(partNumber, changeText) { const user = getActiveUser() || { name: 'System', role: 'VIEW' }; auditLogs.unshift({ id: 'log-' + Date.now(), timestamp: getFormattedTimestamp(), userName: user.name, userRole: user.role, partNumber: partNumber || '(Empty Row)', change: changeText }); renderAuditLogs(); }
+        function renderAuditLogs() {
+            const tbody = document.getElementById('auditLogTableBody'), noMsg = document.getElementById('noLogsMessage');
+            if (!tbody) return;
+            const list = Array.isArray(auditLogs) ? auditLogs : [];
+            if (!list.length) { tbody.innerHTML = ''; noMsg?.classList.remove('hidden'); return; }
+            noMsg?.classList.add('hidden');
+            tbody.innerHTML = list.slice(0, 200).map(log => `<tr>
+                <td class="px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(log.timestamp || '')}</td>
+                <td class="px-4 py-2.5 text-xs font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(log.userName || '')} <span class="text-[10px] font-bold text-slate-500">(${escapeHtml(log.userRole || '')})</span></td>
+                <td class="px-4 py-2.5 text-xs font-extrabold text-blue-700 whitespace-nowrap">${escapeHtml(log.partNumber || '')}</td>
+                <td class="px-4 py-2.5 text-xs font-semibold text-slate-700">${escapeHtml(log.change || '')}</td>
+            </tr>`).join('');
+        }
         function showToast(msg) { const toast = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; toast.classList.remove('scale-90', 'opacity-0'); toast.classList.add('scale-100', 'opacity-100'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { toast.classList.remove('scale-100', 'opacity-100'); toast.classList.add('scale-90', 'opacity-0'); }, 2200); }
         function formatNumber(num) { return Number(num || 0).toLocaleString('en-US'); }
         function calculateTotals() { let totalLot = 0, totalQty = 0; (inventory || []).forEach(item => { const l = parseInt(item.lot, 10) || 0, s = parseInt(item.lotSize, 10) || 0; totalLot += l; totalQty += (l * s); }); return { totalLot, totalQty }; }
@@ -1772,11 +1787,68 @@
             if (addShipBtn) { addShipBtn.disabled = !canWip; addShipBtn.classList.toggle('opacity-40', !canWip); addShipBtn.classList.toggle('pointer-events-none', !canWip); }
             if (!canWip) {
                 document.querySelectorAll('#view-wip input, #view-wip select, #view-wip textarea').forEach(el => { el.disabled = true; el.classList.add('bg-slate-100', 'cursor-not-allowed'); });
-                document.querySelectorAll('#view-wip button').forEach(btn => { const oc = btn.getAttribute('onclick') || ''; if (oc.includes('printSheet') || oc.includes('openWipA4Preview') || oc.includes('openShipmentHistoryModal')) return; btn.disabled = true; btn.classList.add('opacity-40', 'pointer-events-none'); });
+                document.querySelectorAll('#view-wip button').forEach(btn => { const oc = btn.getAttribute('onclick') || ''; if (oc.includes('printSheet') || oc.includes('openWipA4Preview') || oc.includes('openShipmentHistoryModal') || oc.includes('downloadWipExcel')) return; btn.disabled = true; btn.classList.add('opacity-40', 'pointer-events-none'); });
             }
             renderWipPrintSheet();
         }
         function syncWipDateToToday() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.date = getTodayFormatted(); renderWipSheet(); addAuditLog('DD WIP', `Synced WIP date to ${wipState.date}`); showToast(`DD WIP Date: ${wipState.date}`); }
+
+        function downloadWipExcel() {
+            try {
+                const dateLabel = `DATE : ${wipState.date || getTodayFormatted()}`;
+                const headers = ['S/N', 'P/N', 'A/W ( VMI )', 'A/W ( packing )', '( FG ) waiting send to store', 'FG ( store )', 'Balance Stock', 'On Hand', 'A.W Rework', 'DD WIP'];
+                const rows = [
+                    ['', '', dateLabel, '', '', '', '', '', '', ''],
+                    headers
+                ];
+
+                ["ALU (SEAGATE)", "ALU (WD)", "ALU (TOSHIBA)", "DAIDO"].forEach(groupName => {
+                    rows.push(['', groupName, '', '', '', '', '', '', '', '']);
+                    (wipState.rows || []).filter(r => r.group === groupName).forEach(row => {
+                        const shipped = getShippedQtyForPn(row.pn);
+                        const fgStoreRaw = parseInt(row.fgStore, 10) || 0;
+                        const effFg = Math.max(0, fgStoreRaw - shipped);
+                        const awVmi = parseInt(row.awVmi, 10) || 0;
+                        const awPacking = parseInt(row.awPacking, 10) || 0;
+                        const fgWaiting = parseInt(row.fgWaiting, 10) || 0;
+                        const balanceStock = parseInt(row.balanceStock, 10) || 0;
+                        const onHand = parseInt(row.onHand, 10) || 0;
+                        const awRework = parseInt(row.awRework, 10) || 0;
+                        const rowWip = computeDdWip(row);
+
+                        rows.push([row.sn, row.pn || '', awVmi, awPacking, fgWaiting, effFg, balanceStock, onHand, awRework, rowWip]);
+                    });
+                });
+
+                const safeDate = String(wipState.date || getTodayFormatted()).replace(/[/:]/g, '-');
+                const fileBase = `DD-WIP-${safeDate}`;
+
+                if (typeof XLSX !== 'undefined' && XLSX.utils) {
+                    const ws = XLSX.utils.aoa_to_sheet(rows);
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, 'DD WIP');
+                    XLSX.writeFile(wb, `${fileBase}.xlsx`);
+                } else {
+                    const csvEscape = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+                    const csv = rows.map(r => r.map(csvEscape).join(',')).join('\r\n');
+                    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${fileBase}.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                }
+
+                addAuditLog('DD WIP', `Downloaded DD WIP Excel (exact import format, no Total/Shipment) — ${wipState.date || getTodayFormatted()}`);
+                showToast('DD WIP downloaded (exact import format)');
+            } catch (err) {
+                console.error('DD WIP export error:', err);
+                showToast('Failed to download DD WIP file');
+            }
+        }
         function updateWipDate(v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); wipState.date = v; addAuditLog('DD WIP', `Updated WIP date to ${v}`); }
         function updateWipRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; wipState.rows[i][f] = parseFormattedNumber(v); renderWipSheet(); addAuditLog('DD WIP', `Updated ${wipState.rows[i].pn} ${f} → ${formatNumber(wipState.rows[i][f])}`); }
         function updateWipPn(i,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.rows[i]) return; const oldPn = wipState.rows[i].pn; wipState.rows[i].pn = String(v||'').trim(); renderWipSheet(); addAuditLog('DD WIP', `Renamed P/N: "${oldPn}" → "${wipState.rows[i].pn}"`); }
@@ -1784,13 +1856,6 @@
         function addWipRow(g) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; const nextSn = wipState.rows.reduce((m, r) => Math.max(m, parseInt(r.sn, 10) || 0), 0) + 1; wipState.rows.push({ sn: nextSn, group: g || 'ALU (WD)', pn: '', awVmi: 0, awPacking: 0, fgWaiting: 0, fgStore: 0, balanceStock: 0, onHand: 0, awRework: 0 }); renumberWipRows(); renderWipSheet(); addAuditLog('DD WIP', `Added P/N row in ${g || 'DD WIP'}`); }
         function addShipmentRow() { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return; wipState.shipments.push({ id: 'sh-' + Date.now(), date: getTodayVmiFormatted(), pn: '', location: '', qty: 0, savedToHistory: false }); renderWipSheet(); addAuditLog('DD WIP', 'Added new Shipment row (auto-deducts FG Store by P/N)'); showToast('Shipment row added'); }
         function updateShipmentRow(i,f,v) { if (!requirePermission(canEditWip(), 'DD WIP: Admin / Abg Min only')) return renderWipSheet(); if (!wipState.shipments[i]) return; wipState.shipments[i][f] = f==='qty'?parseFormattedNumber(v):v; wipState.shipments[i].savedToHistory = false; renderWipSheet(); addAuditLog('DD WIP', `Updated shipment[${i}] ${f}`); }
-
-        function renderAuditLogs() {
-            const tbody = document.getElementById('auditLogTableBody'), noMsg = document.getElementById('noLogsMessage'); if (!tbody) return;
-            if (!auditLogs.length) { tbody.innerHTML = ''; noMsg?.classList.remove('hidden'); return; }
-            noMsg?.classList.add('hidden');
-            tbody.innerHTML = auditLogs.slice(0,100).map(l=>`<tr><td class="px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(l.timestamp)}</td><td class="px-4 py-2.5 text-xs font-bold text-slate-800">${escapeHtml(l.userName)} <span class="text-[10px] text-slate-400">(${escapeHtml(l.userRole)})</span></td><td class="px-4 py-2.5 text-xs font-bold text-blue-700">${escapeHtml(l.partNumber)}</td><td class="px-4 py-2.5 text-xs text-slate-700">${escapeHtml(l.change)}</td></tr>`).join('');
-        }
         function clearLogsConfirm() { if (!requirePermission(canEditAdmin(), 'Clear Logs: Admin only')) return; auditLogs = []; renderAuditLogs(); showToast('Audit logs cleared'); }
         function renderUsersManagement() {
             renderPinSettings();
@@ -1931,7 +1996,7 @@
         };
 
         const wrapSync = (fnName) => { const orig = window[fnName]; if (typeof orig === 'function') window[fnName] = function(...args) { const res = orig.apply(this, args); schedulePushToCloud(350); return res; }; };
-        ['updateDate','adjustLot','setLot','updateField','handleSaveAppTitle','handleAddUser','removeUser','clearLogsConfirm','handleAddRow','deletePart','handleSavePins','restoreBackupData','updateVmiMeta','updateVmiRow','resetVmiSheetConfirm','syncVmiDateToToday','updateWipDate','updateWipRow','updateWipPn','addWipRow','confirmDeleteWip','addShipmentRow','updateShipmentRow','saveShipmentToHistory','syncWipDateToToday'].forEach(wrapSync);
+        ['updateDate','adjustLot','setLot','updateField','handleSaveAppTitle','handleAddUser','removeUser','clearLogsConfirm','handleAddRow','deletePart','handleSavePins','restoreBackupData','updateVmiMeta','updateVmiRow','resetVmiSheetConfirm','syncVmiDateToToday','updateWipDate','updateWipRow','updateWipPn','addWipRow','confirmDeleteWip','addShipmentRow','updateShipmentRow','saveShipmentToHistory'].forEach(wrapSync);
         if (document.readyState === "complete" || document.readyState === "interactive") window.initFirebaseSync();
     </script>
 </body>
