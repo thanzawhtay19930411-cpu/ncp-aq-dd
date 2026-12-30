@@ -155,10 +155,12 @@
             #printPartSummarySection { margin-top: 10px !important; page-break-inside: avoid !important; break-inside: avoid !important; }
             table.summary-pn-table th, table.summary-pn-table td { padding: 3.5px 5px !important; font-size: 11px !important; line-height: 1.25 !important; border: 1px solid #000 !important; color: #000000 !important; }
             table.summary-pn-table thead th { font-size: 10.5px !important; font-weight: 900 !important; color: #ffffff !important; }
-            table.vmi-table th, table.vmi-table td { padding: 3px 5px !important; font-size: 9.5px !important; border: 1px solid #000 !important; }
+            table.vmi-table th, table.vmi-table td { padding: 5px 6px !important; font-size: 13px !important; line-height: 1.25 !important; border: 1.5px solid #000 !important; }
+            table.vmi-table input, table.vmi-table select { font-size: 13.5px !important; font-weight: 800 !important; color: #000000 !important; }
+            table.vmi-table th { font-size: 12.5px !important; font-weight: 900 !important; }
             table.wip-table th, table.wip-table td { padding: 3px 4px !important; font-size: 8.5px !important; border: 1px solid #000 !important; min-width: 0 !important; white-space: normal !important; word-break: break-word !important; }
             .wip-input { min-width: 0 !important; width: 100% !important; white-space: normal !important; border: none !important; background: transparent !important; padding: 0 !important; color: #000 !important; text-align: center !important; }
-            .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; font-size: 9px !important; font-weight: 800; letter-spacing: 0.5px; }
+            .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; font-size: 12px !important; font-weight: 900 !important; letter-spacing: 0.6px; }
         }
         .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; }
         table.report-table, table.summary-pn-table, table.vmi-table, table.wip-table { border-collapse: collapse; width: 100%; }
@@ -758,28 +760,28 @@
                     <table class="vmi-table text-xs w-full" style="border-collapse:collapse;table-layout:fixed;">
                         <tbody>
                             <tr>
-                                <td colspan="2" class="bg-[#222222] text-white font-black uppercase text-center py-1.5 px-2 text-[10.5px] tracking-wide border border-black whitespace-nowrap" style="width:32%;background:#222222;color:#ffffff;">DD-VMI SHIFTLY TASK STATUS</td>
-                                <td colspan="2" class="bg-white text-black font-black uppercase py-1.5 px-3 text-[11px] border border-black whitespace-nowrap" style="width:68%;">SHIFT: <select id="vmiShift" onchange="updateVmiMeta('shift',this.value)" class="ml-1 bg-transparent font-black focus:outline-none"><option value="MORNING">MORNING</option><option value="NIGHT">NIGHT</option></select></td>
+                                <td colspan="2" class="bg-[#222222] text-white font-black uppercase text-center py-2 px-2 text-xs sm:text-[13px] tracking-wide border border-black whitespace-nowrap" style="width:32%;background:#222222;color:#ffffff;">DD-VMI SHIFTLY TASK STATUS</td>
+                                <td colspan="2" class="bg-white text-black font-black uppercase py-2 px-3 text-xs sm:text-[13px] border border-black whitespace-nowrap" style="width:68%;">SHIFT: <select id="vmiShift" onchange="updateVmiMeta('shift',this.value)" class="ml-1 bg-transparent font-black text-xs sm:text-[13px] focus:outline-none"><option value="MORNING">MORNING</option><option value="NIGHT">NIGHT</option></select></td>
                             </tr>
                             <tr>
-                                <td colspan="2" class="bg-white text-black font-black uppercase py-1.5 px-2 text-[11px] border border-black whitespace-nowrap">
+                                <td colspan="2" class="bg-white text-black font-black uppercase py-2 px-2 text-xs sm:text-[13px] border border-black whitespace-nowrap">
                                     <div class="flex items-center gap-1.5">
                                         <span class="shrink-0">PREPARED TO :</span>
-                                        <input type="text" id="vmiPreparedTo" onchange="updateVmiMeta('preparedTo',this.value)" class="bg-transparent font-black focus:outline-none w-20 min-w-0">
+                                        <input type="text" id="vmiPreparedTo" onchange="updateVmiMeta('preparedTo',this.value)" class="bg-transparent font-black text-xs sm:text-[13px] focus:outline-none w-24 min-w-0">
                                     </div>
                                 </td>
-                                <td colspan="2" class="bg-white text-black font-black uppercase py-1.5 px-3 text-[11px] border border-black whitespace-nowrap">
+                                <td colspan="2" class="bg-white text-black font-black uppercase py-2 px-3 text-xs sm:text-[13px] border border-black whitespace-nowrap">
                                     <div class="flex items-center gap-2">
                                         <span class="shrink-0">DATE:</span>
-                                        <input type="text" id="vmiDate" onchange="updateVmiMeta('date',this.value)" class="bg-transparent font-black focus:outline-none w-32 min-w-0">
+                                        <input type="text" id="vmiDate" onchange="updateVmiMeta('date',this.value)" class="bg-transparent font-black text-xs sm:text-[13px] focus:outline-none w-36 min-w-0">
                                     </div>
                                 </td>
                             </tr>
-                            <tr class="bg-[#999999] text-black font-black text-center text-[10px] leading-tight" style="background:#999999;">
-                                <th class="border border-black py-1 px-0.5 w-10 whitespace-nowrap">MT<br>TY</th>
-                                <th class="border border-black py-1 px-1 w-32 whitespace-nowrap">PART<br>NUMBER</th>
-                                <th class="border border-black py-1 px-1 w-28 whitespace-nowrap">QTY OF<br>LOT</th>
-                                <th class="border border-black py-1 px-2 whitespace-nowrap">VISUAL OPERATOR</th>
+                            <tr class="bg-[#999999] text-black font-black text-center text-[11.5px] leading-tight" style="background:#999999;">
+                                <th class="border border-black py-1.5 px-0.5 w-11 whitespace-nowrap">MT<br>TY</th>
+                                <th class="border border-black py-1.5 px-1 w-36 whitespace-nowrap">PART<br>NUMBER</th>
+                                <th class="border border-black py-1.5 px-1 w-28 whitespace-nowrap">QTY OF<br>LOT</th>
+                                <th class="border border-black py-1.5 px-2 whitespace-nowrap">VISUAL OPERATOR</th>
                             </tr>
                         </tbody>
                         <tbody id="vmiMainBody"></tbody>
