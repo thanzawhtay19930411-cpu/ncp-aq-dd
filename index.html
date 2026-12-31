@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="NCP Tracker">
     <meta name="theme-color" content="#0f172a">
-    <title>NCP - Waiting Rework DD Tracker</title>
+    <title>NCP &amp; DD-WIP</title>
     <link rel="icon" type="image/jpeg" href="./logo.jpg">
     <link rel="shortcut icon" type="image/jpeg" href="./logo.jpg">
     <link rel="apple-touch-icon" sizes="180x180" href="./logo.jpg">
@@ -251,7 +251,7 @@
                 <div class="text-center md:text-left">
                     <span class="inline-block text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-400/40 mb-2">Step 1 · Security Gate</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Login</h2>
-                    <p class="text-xs text-slate-400 mt-1">Enter your security PIN to continue</p>
+                    <p class="text-xs text-slate-400 mt-1">Enter your security PIN to continue (Default: 1234 / VIP: 7777)</p>
                 </div>
                 <form onsubmit="submitAppLockPin(event)" class="space-y-4">
                     <div>
@@ -719,6 +719,11 @@
                     <button type="button" data-ot-val="11" onclick="applyQuickOt('11')" class="ot-quick-btn lift-btn py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/50 text-amber-300 text-xs sm:text-sm font-extrabold">+11h</button>
                     <button type="button" data-ot-val="OFF" onclick="applyQuickOt('OFF')" class="ot-quick-btn lift-btn py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/50 text-rose-300 text-xs sm:text-sm font-extrabold">OFF</button>
                 </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-ot-val="AL" onclick="applyQuickOt('AL')" class="ot-quick-btn lift-btn py-2 rounded-xl bg-lime-500/20 hover:bg-lime-500/35 border border-lime-400/60 text-lime-200 text-xs sm:text-sm font-black tracking-wide">AL</button>
+                    <button type="button" data-ot-val="MC" onclick="applyQuickOt('MC')" class="ot-quick-btn lift-btn py-2 rounded-xl bg-yellow-400/20 hover:bg-yellow-400/35 border border-yellow-300/60 text-yellow-200 text-xs sm:text-sm font-black tracking-wide">MC</button>
+                    <button type="button" data-ot-val="NPL" onclick="applyQuickOt('NPL')" class="ot-quick-btn lift-btn py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/60 text-pink-200 text-xs sm:text-sm font-black tracking-wide">NPL</button>
+                </div>
             </div>
             <div class="lift-card bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -747,9 +752,10 @@
             <div class="lift-card bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-xs sm:text-sm font-black uppercase tracking-wide text-cyan-300">DAILY OT MATRIX (26 → 25)</h3>
-                    <div class="flex items-center gap-2">
-                        <button type="button" id="otFilterOffBtn" onclick="toggleOtMatrixFilter('OFF')" class="px-3 py-1 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">OFF</button>
-                        <button type="button" id="otFilterActiveBtn" onclick="toggleOtMatrixFilter('ACTIVE')" class="px-3 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">&gt; 0h</button>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" id="otFilterOffBtn" onclick="toggleOtMatrixFilter('OFF')" class="px-2.5 py-1 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">OFF</button>
+                        <button type="button" id="otFilterActiveBtn" onclick="toggleOtMatrixFilter('ACTIVE')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">&gt; 0h</button>
+                        <button type="button" id="otFilterLeaveBtn" onclick="toggleOtMatrixFilter('LEAVE')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 border border-pink-500/40 text-pink-200 text-xs font-extrabold">AL/MC/NPL</button>
                     </div>
                 </div>
                 <div class="overflow-x-auto border border-slate-800 rounded-xl">
@@ -905,7 +911,7 @@
         }
         let otState = {
             selectedDay: 31, selectedEmpId: 'emp-1', entryType: 'normal', matrixFilter: 'ALL',
-            employees: [{ id:'emp-1', empId:'VMI-01', name:'Than Zaw', role:'VMI', basic:2150, bonus:80, deductions:0, days:{ 28:{normal:3.5,sunday:0,ph:0,off:false}, 29:{normal:3.5,sunday:0,ph:0,off:false}, 30:{normal:3.5,sunday:0,ph:0,off:false}, 31:{normal:0,sunday:0,ph:0,off:false} } }]
+            employees: [{ id:'emp-1', empId:'VMI-01', name:'Than Zaw', role:'VMI', basic:2150, bonus:80, deductions:0, days:{ 28:{normal:3.5,sunday:0,ph:0,off:false,status:''}, 29:{normal:3.5,sunday:0,ph:0,off:false,status:''}, 30:{normal:3.5,sunday:0,ph:0,off:false,status:''}, 31:{normal:0,sunday:0,ph:0,off:false,status:''} } }]
         };
         let users = [
             { id:'u-admin', name:'Admin', role:'ADMIN' }, { id:'u-vip-view', name:'VIP View', role:'VIP' }, { id:'u-wip-abgmin', name:'Abg Min', role:'WIP' },
@@ -1102,10 +1108,22 @@
         function requirePermission(allowed, msg) { if (!allowed) { showToast(msg || 'View Only — No permission'); return false; } return true; }
 
         function normalizeOtDayEntry(val) {
-            if (typeof val === 'number') return { normal:val, sunday:0, ph:0, off:false };
-            if (val === 'OFF') return { normal:0, sunday:0, ph:0, off:true };
-            if (val && typeof val === 'object') return { normal:parseFloat(val.normal)||0, sunday:parseFloat(val.sunday)||0, ph:parseFloat(val.ph)||0, off:Boolean(val.off) };
-            return { normal:0, sunday:0, ph:0, off:false };
+            if (typeof val === 'number') return { normal:val, sunday:0, ph:0, off:false, status:'' };
+            if (val === 'OFF') return { normal:0, sunday:0, ph:0, off:true, status:'OFF' };
+            if (typeof val === 'string') {
+                const up = val.trim().toUpperCase();
+                if (up === 'OFF') return { normal:0, sunday:0, ph:0, off:true, status:'OFF' };
+                if (['AL','MC','NPL'].includes(up)) return { normal:0, sunday:0, ph:0, off:false, status:up };
+                const num = parseFloat(val);
+                return { normal:Number.isFinite(num)?num:0, sunday:0, ph:0, off:false, status:'' };
+            }
+            if (val && typeof val === 'object') {
+                const rawStatus = String(val.status || '').trim().toUpperCase();
+                const off = Boolean(val.off) || rawStatus === 'OFF';
+                const status = off ? 'OFF' : (['AL','MC','NPL'].includes(rawStatus) ? rawStatus : '');
+                return { normal:parseFloat(val.normal)||0, sunday:parseFloat(val.sunday)||0, ph:parseFloat(val.ph)||0, off, status };
+            }
+            return { normal:0, sunday:0, ph:0, off:false, status:'' };
         }
         function getOtEmployeeBreakdown(emp) {
             const days = (emp && emp.days) || {}; let normal = 0, sunday = 0, ph = 0;
@@ -1162,9 +1180,10 @@
             const emp = otState.employees.find(x => x.id === otState.selectedEmpId) || otState.employees[0]; if (!emp) return;
             const day = otState.selectedDay; if (!emp.days) emp.days = {};
             const entry = normalizeOtDayEntry(emp.days[day]), typeKey = otState.entryType || 'normal';
-            if (code === 'OFF') emp.days[day] = { normal:0, sunday:0, ph:0, off:true };
-            else { const hrs = parseFloat(code)||0; if (hrs===0) emp.days[day]={normal:0,sunday:0,ph:0,off:false,markedZero:true}; else { entry.off=false; entry.markedZero=false; entry[typeKey]=(entry[typeKey]||0)+hrs; emp.days[day]=entry; } }
-            renderOtView(); addAuditLog('VMI OT', `${emp.name} ${getCycleDayLabel(day)} (${typeKey}) → ${code === 'OFF' ? 'OFF' : code + 'h'}`); showToast(`${emp.name} (${getCycleDayLabel(day)}): ${code === 'OFF' ? 'OFF' : code + 'h'}`);
+            if (code === 'OFF') emp.days[day] = { normal:0, sunday:0, ph:0, off:true, status:'OFF' };
+            else if (['AL','MC','NPL'].includes(code)) emp.days[day] = { normal:0, sunday:0, ph:0, off:false, status:code };
+            else { const hrs = parseFloat(code)||0; if (hrs===0) emp.days[day]={normal:0,sunday:0,ph:0,off:false,status:'',markedZero:true}; else { entry.off=false; entry.status=''; entry.markedZero=false; entry[typeKey]=(entry[typeKey]||0)+hrs; emp.days[day]=entry; } }
+            renderOtView(); addAuditLog('VMI OT', `${emp.name} ${getCycleDayLabel(day)} (${typeKey}) → ${code}`); showToast(`${emp.name} (${getCycleDayLabel(day)}): ${code === 'OFF' ? 'OFF' : (['AL','MC','NPL'].includes(code) ? code : code + 'h')}`);
         }
         function updateOtSalaryField(empId, field, rawVal) {
             if (!requirePermission(canEditOt(), 'View Only')) return renderOtView();
@@ -1178,11 +1197,14 @@
             const emp = otState.employees.find(x => x.id === empId); if (!emp) return;
             if (!emp.days) emp.days = {};
             const entry = normalizeOtDayEntry(emp.days[day]), typeKey = otState.entryType || 'normal', total = entry.normal + entry.sunday + entry.ph;
-            if (entry.off) emp.days[day] = { normal:0, sunday:0, ph:0, off:false };
-            else if (total < 3.5) emp.days[day] = { normal:typeKey==='normal'?3.5:0, sunday:typeKey==='sunday'?3.5:0, ph:typeKey==='ph'?3.5:0, off:false };
-            else if (total < 7.5) emp.days[day] = { normal:typeKey==='normal'?7.5:0, sunday:typeKey==='sunday'?7.5:0, ph:typeKey==='ph'?7.5:0, off:false };
-            else if (total < 11) emp.days[day] = { normal:typeKey==='normal'?11:0, sunday:typeKey==='sunday'?11:0, ph:typeKey==='ph'?11:0, off:false };
-            else emp.days[day] = { normal:0, sunday:0, ph:0, off:true };
+            if (entry.status === 'AL') emp.days[day] = { normal:0, sunday:0, ph:0, off:false, status:'MC' };
+            else if (entry.status === 'MC') emp.days[day] = { normal:0, sunday:0, ph:0, off:false, status:'NPL' };
+            else if (entry.status === 'NPL') emp.days[day] = { normal:0, sunday:0, ph:0, off:true, status:'OFF' };
+            else if (entry.off) emp.days[day] = { normal:0, sunday:0, ph:0, off:false, status:'' };
+            else if (total < 3.5) emp.days[day] = { normal:typeKey==='normal'?3.5:0, sunday:typeKey==='sunday'?3.5:0, ph:typeKey==='ph'?3.5:0, off:false, status:'' };
+            else if (total < 7.5) emp.days[day] = { normal:typeKey==='normal'?7.5:0, sunday:typeKey==='sunday'?7.5:0, ph:typeKey==='ph'?7.5:0, off:false, status:'' };
+            else if (total < 11) emp.days[day] = { normal:typeKey==='normal'?11:0, sunday:typeKey==='sunday'?11:0, ph:typeKey==='ph'?11:0, off:false, status:'' };
+            else emp.days[day] = { normal:0, sunday:0, ph:0, off:false, status:'AL' };
             otState.selectedEmpId = empId; otState.selectedDay = day; renderOtView(); addAuditLog('VMI OT', `${emp.name} ${getCycleDayLabel(day)} cycled`);
         }
         function renderOtView() {
@@ -1205,7 +1227,7 @@
             if (sumEl && activeEmp) {
                 const de = normalizeOtDayEntry((activeEmp.days || {})[otState.selectedDay]), tot = de.normal + de.sunday + de.ph, parts = [];
                 if (de.normal) parts.push(`1.5x ${de.normal}h`); if (de.sunday) parts.push(`2.0x ${de.sunday}h`); if (de.ph) parts.push(`3.0x ${de.ph}h`);
-                sumEl.textContent = de.off ? 'OFF' : `Total ${tot}h` + (parts.length ? ` · ${parts.join(' · ')}` : '');
+                sumEl.textContent = de.status ? de.status : (de.off ? 'OFF' : `Total ${tot}h` + (parts.length ? ` · ${parts.join(' · ')}` : ''));
             }
             document.querySelectorAll('.ot-quick-btn').forEach(btn => { btn.disabled = !canEdit; btn.classList.toggle('opacity-50', !canEdit); btn.classList.toggle('cursor-not-allowed', !canEdit); });
             const salBody = document.getElementById('otSalaryTableBody');
@@ -1220,16 +1242,20 @@
                 head.innerHTML = `<tr><th class="px-3 py-2.5 text-left sticky left-0 bg-slate-950 z-10">Employee</th>${OT_CYCLE_DAYS.map(d => `<th class="px-2 py-2.5 min-w-[64px] ${Number(otState.selectedDay) === d ? 'text-cyan-300 bg-cyan-950/50' : ''}">${getCycleDayLabel(d)}</th>`).join('')}</tr>`;
                 const matrixList = filtered.filter(emp => {
                     const entry = normalizeOtDayEntry((emp.days || {})[otState.selectedDay]), tot = entry.normal + entry.sunday + entry.ph;
-                    if (otState.matrixFilter === 'OFF') return entry.off;
+                    if (otState.matrixFilter === 'OFF') return entry.off || entry.status === 'OFF';
                     if (otState.matrixFilter === 'ACTIVE') return tot > 0;
+                    if (otState.matrixFilter === 'LEAVE') return ['AL','MC','NPL'].includes(entry.status);
                     return true;
                 });
                 body.innerHTML = matrixList.map(emp => {
                     const cells = OT_CYCLE_DAYS.map(d => {
                         const rawEntry = (emp.days || {})[d], entry = normalizeOtDayEntry(rawEntry), tot = entry.normal + entry.sunday + entry.ph;
-                        const isMarkedZero = Boolean(rawEntry && typeof rawEntry === 'object' && rawEntry.markedZero && !entry.off && tot === 0);
+                        const isMarkedZero = Boolean(rawEntry && typeof rawEntry === 'object' && rawEntry.markedZero && !entry.off && !entry.status && tot === 0);
                         let cls = 'bg-slate-900/70 border-slate-800 text-slate-500', label = '';
-                        if (entry.off) { cls = 'bg-rose-600/25 border-rose-500/50 text-rose-300 font-extrabold'; label = 'OFF'; }
+                        if (entry.status === 'AL') { cls = 'bg-lime-400/90 border-lime-300 text-slate-950 font-black'; label = 'AL'; }
+                        else if (entry.status === 'MC') { cls = 'bg-yellow-300/90 border-yellow-200 text-slate-950 font-black'; label = 'MC'; }
+                        else if (entry.status === 'NPL') { cls = 'bg-pink-400/90 border-pink-300 text-slate-950 font-black'; label = 'NPL'; }
+                        else if (entry.off || entry.status === 'OFF') { cls = 'bg-rose-600/25 border-rose-500/50 text-rose-300 font-extrabold'; label = 'OFF'; }
                         else if (entry.ph > 0) { cls = 'bg-fuchsia-600/25 border-fuchsia-500/50 text-fuchsia-200 font-extrabold'; label = `${tot}·PH`; }
                         else if (entry.sunday > 0) { cls = 'bg-amber-600/25 border-amber-500/50 text-amber-200 font-extrabold'; label = `${tot}·S`; }
                         else if (tot > 0) { cls = 'bg-emerald-600/25 border-emerald-500/50 text-emerald-300 font-extrabold'; label = String(tot); }
@@ -1263,7 +1289,7 @@
                 document.getElementById('appLockOverlay')?.classList.add('hidden'); document.getElementById('roleGateOverlay')?.classList.add('hidden');
                 renderUserDropdown(); updateTabVisibility(); renderUsersManagement(); renderVmiSheet(); renderWipSheet(); renderOtView(); renderMobileCards(); showToast('VIP View (Read-Only)'); return;
             }
-            if (entered === normalizedPins.main) {
+            if (entered === normalizedPins.main || entered === normalizedPins.ADMIN) {
                 try { localStorage.setItem('ncp_app_unlocked','1'); sessionStorage.removeItem('ncp_session_user'); } catch (_) {}
                 if (err) err.classList.add('hidden'); if (input) input.value = '';
                 isRoleAuthenticated = false; activeUserId = null; selectedGateRole = null; checkAppLock(); showToast('Main PIN OK — Select Role & Account');
@@ -1293,7 +1319,7 @@
             }
             if (!targetUser) { if (err) { err.textContent = 'Please select a role and account first.'; err.classList.remove('hidden'); } return; }
             const roleKey = String(targetUser.role || '').toUpperCase(), expectedPin = getExpectedPinForRole(roleKey);
-            if (entered === expectedPin) {
+            if (entered === expectedPin || (roleKey === 'ADMIN' && entered === normalizePinConfig(pinConfig).main)) {
                 activeUserId = targetUser.id; isRoleAuthenticated = true;
                 try { localStorage.setItem('ncp_app_unlocked','1'); sessionStorage.setItem('ncp_session_user', activeUserId); } catch (_) {}
                 err.classList.add('hidden'); input.value = ''; document.getElementById('roleGateOverlay').classList.add('hidden');
@@ -1481,10 +1507,15 @@
                 html += `<div class="space-y-3"><div class="flex items-center justify-between px-1"><h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-300 flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-blue-500 inline-block"></span>${escapeHtml(cat)}</h2><div class="flex items-center gap-2">${balanceAddBtn}<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${formatNumber(catLots)} Lots</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
                 items.forEach(item => {
                     const qty = (parseInt(item.lot,10)||0) * (parseInt(item.lotSize,10)||0);
+                    const is2nd = cat === 'WAITING REWORK NCP-2ND(600)' || Number(item.lotSize) === 600;
+                    const is1st = cat === 'WAITING REWORK NCP-1ST(500)';
+                    const stageBadge = is2nd
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">2ND (600)</span>`
+                        : (is1st ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">1ST (500)</span>` : '');
                     const ddInfo = getLastRecordState(item.lastDd, 'DD'), aqInfo = getLastRecordState(item.lastAq, 'AQ');
                     const ddBadge = ddInfo ? `<div class="px-3 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1.5 transition ${ddInfo.isLit ? 'shift-glow-dd' : 'shift-dimmed'}"><i data-lucide="clock-3" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${escapeHtml(ddInfo.text)}</span></div>` : '';
                     const aqBadge = aqInfo ? `<div class="px-3 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1.5 transition ${aqInfo.isLit ? 'shift-glow-aq' : 'shift-dimmed'}"><i data-lucide="clock-3" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${escapeHtml(aqInfo.text)}</span></div>` : '';
-                    html += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2.5 shadow-md"><div class="flex items-start justify-between gap-2"><div><div class="flex items-center gap-2 flex-wrap"><span class="font-extrabold text-base text-white">${escapeHtml(item.partNumber||'(Empty Row)')}</span></div><div class="flex items-center gap-2 mt-1 text-xs text-slate-400"><select onchange="updateField(${item.id},'location',this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-200"><option value="" ${item.location===''?'selected':''}>Loc: -</option><option value="DD" ${item.location==='DD'?'selected':''}>Loc: DD</option><option value="AQ" ${item.location==='AQ'?'selected':''}>Loc: AQ</option></select><span>Size: ${formatNumber(item.lotSize)}</span></div></div><div class="text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Total PCS</div><div class="text-lg font-extrabold text-cyan-400 tabular-nums">${formatNumber(qty)}</div></div></div>${(ddBadge || aqBadge) ? `<div class="space-y-1.5">${ddBadge}${aqBadge}</div>` : ''}<div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-2.5 flex items-center gap-2"><button type="button" onclick="openAdjustModal(${item.id},'DD')" class="lift-btn px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${escapeHtml(t('ddAction'))}</span></button><div class="flex-1 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div><input type="number" inputmode="numeric" value="${escapeAttr(item.lot)}" onchange="setLot(${item.id},this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none"></div><button type="button" onclick="openAdjustModal(${item.id},'AQ')" class="lift-btn px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">AQ<br><span class="text-[10px]">${escapeHtml(t('aqAction'))}</span></button></div><div class="flex items-center gap-2"><input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id},'remark',this.value)" placeholder="${escapeAttr(t('remarkPlaceholder'))}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"><button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`;
+                    html += `<div class="lift-card bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2.5 shadow-md"><div class="flex items-start justify-between gap-2"><div><div class="flex items-center gap-2 flex-wrap"><span class="font-extrabold text-base text-white">${escapeHtml(item.partNumber||'(Empty Row)')}</span>${stageBadge}</div><div class="flex items-center gap-2 mt-1 text-xs text-slate-400"><select onchange="updateField(${item.id},'location',this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-slate-200"><option value="" ${item.location===''?'selected':''}>Loc: -</option><option value="DD" ${item.location==='DD'?'selected':''}>Loc: DD</option><option value="AQ" ${item.location==='AQ'?'selected':''}>Loc: AQ</option></select><span>Size: ${formatNumber(item.lotSize)}</span></div></div><div class="text-right"><div class="text-[10px] font-bold uppercase text-slate-400">Total PCS</div><div class="text-lg font-extrabold text-cyan-400 tabular-nums">${formatNumber(qty)}</div></div></div>${(ddBadge || aqBadge) ? `<div class="space-y-1.5">${ddBadge}${aqBadge}</div>` : ''}<div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-2.5 flex items-center gap-2"><button type="button" onclick="openAdjustModal(${item.id},'DD')" class="lift-btn px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs leading-tight shrink-0">DD<br><span class="text-[10px]">${escapeHtml(t('ddAction'))}</span></button><div class="flex-1 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Lot</div><input type="number" inputmode="numeric" value="${escapeAttr(item.lot)}" onchange="setLot(${item.id},this.value)" class="w-full bg-transparent text-center text-2xl font-extrabold text-white focus:outline-none"></div><button type="button" onclick="openAdjustModal(${item.id},'AQ')" class="lift-btn px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs leading-tight shrink-0 shadow">AQ<br><span class="text-[10px]">${escapeHtml(t('aqAction'))}</span></button></div><div class="flex items-center gap-2"><input type="text" value="${escapeAttr(item.remark)}" onchange="updateField(${item.id},'remark',this.value)" placeholder="${escapeAttr(t('remarkPlaceholder'))}" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"><button type="button" onclick="openDeletePartModal(${item.id})" class="no-print lift-btn p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Delete Part"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`;
                 });
                 html += `</div></div>`;
             });
@@ -1607,14 +1638,8 @@
             vmiState.packingRows.forEach(r=>{r.partNo='';r.lot='';r.operator='';});
             vmiState.supportRows.forEach(r=>{r.person='';});
             vmiState.takMalRows.forEach(r=>{r.name='';r.remark='';});
-            markLocalMutation();
-            renderVmiSheet();
-            addAuditLog('DD VMI', 'Admin cleared DD VMI sheet');
-            showToast('Cleared');
+            markLocalMutation(); renderVmiSheet(); addAuditLog('DD VMI', 'Admin cleared DD VMI sheet'); showToast('Cleared');
         }
-        function updateVmiMeta(f,v) { if (!requirePermission(canEditVmi(), 'Admin only')) return renderVmiSheet(); vmiState[f]=v; markLocalMutation(); }
-        function updateVmiRow(s,i,f,v) { if (!requirePermission(canEditVmi(), 'Admin only')) return renderVmiSheet(); if (vmiState[s]?.[i]) { vmiState[s][i][f]=v; markLocalMutation(); } }
-        function resetVmiSheetConfirm() { if (!requirePermission(canEditVmi(), 'Admin only')) return; vmiState.aluminiumRows.forEach(r=>{r.partNo='';r.lot='';r.operator='';}); markLocalMutation(); renderVmiSheet(); showToast('Cleared'); }
 
         function normalizePn(pn) { return String(pn||'').trim().toUpperCase(); }
         function getShippedQtyForPn(pn) { const t = normalizePn(pn); if (!t) return 0; return (wipState.shipments||[]).reduce((s,x)=>normalizePn(x.pn)===t?s+(parseInt(x.qty,10)||0):s,0); }
