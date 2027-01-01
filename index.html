@@ -1116,9 +1116,9 @@
         // Dates follow today automatically; a manual change is kept until the day ends
         function applyAutoDates() {
             const day = new Date().toDateString(); let changed = false;
-            if (wipState.reportDay !== day) { wipState.reportDay = day; reportDate = getTodayFormatted(); changed = true; }
-            if (wipState.autoDay !== day) { wipState.autoDay = day; wipState.date = getTodayFormatted(); changed = true; }
-            if (vmiState.autoDay !== day) { vmiState.autoDay = day; vmiState.date = getTodayVmiFormatted(); changed = true; }
+            if (wipState.reportFor !== day) { wipState.reportFor = day; reportDate = getTodayFormatted(); changed = true; }
+            if (wipState.dateFor !== day) { wipState.dateFor = day; wipState.date = getTodayFormatted(); changed = true; }
+            if (vmiState.dateFor !== day) { vmiState.dateFor = day; vmiState.date = getTodayVmiFormatted(); changed = true; }
             const di = document.getElementById('reportDateInput'); if (di && document.activeElement !== di) di.value = reportDate;
             const pd = document.getElementById('printDateDisplay'); if (pd) pd.textContent = reportDate;
             return changed;
@@ -1135,8 +1135,8 @@
             if (Array.isArray(data.shipmentHistory)) shipmentHistory = data.shipmentHistory;
             if (Array.isArray(data.otHistory)) otHistory = data.otHistory;
             if (data.lastUpdatedInfo && typeof data.lastUpdatedInfo === 'object') lastUpdatedInfo = data.lastUpdatedInfo;
-            if (data.vmiState && typeof data.vmiState === 'object') vmiState = { ...vmiState, ...data.vmiState };
-            if (data.wipState && typeof data.wipState === 'object') wipState = { ...wipState, ...data.wipState };
+            if (data.vmiState && typeof data.vmiState === 'object') vmiState = { ...vmiState, dateFor: undefined, ...data.vmiState };
+            if (data.wipState && typeof data.wipState === 'object') wipState = { ...wipState, dateFor: undefined, reportFor: undefined, ...data.wipState };
             if (data.otState && typeof data.otState === 'object') { const { selectedDay, selectedEmpId, entryType, matrixFilter, ...shared } = data.otState; otState = { ...otState, ...shared }; }
             applyAutoDates();
         }
