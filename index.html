@@ -150,6 +150,30 @@
             font-weight: 700;
             padding: 6px 10px;
         }
+        /* Phones: no focus zoom, salary table as one card per employee */
+        @media screen and (pointer: coarse) {
+            input:not(.text-2xl):not(.text-lg), select, textarea { font-size: 16px !important; }
+        }
+        @media screen and (max-width: 640px) {
+            table:has(> #otSalaryTableBody) { display: block; min-width: 0 !important; }
+            table:has(> #otSalaryTableBody) thead { display: none; }
+            #otSalaryTableBody { display: block; }
+            #otSalaryTableBody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border-bottom: 6px solid #1e293b; }
+            #otSalaryTableBody td { display: block; padding: 0; min-width: 0; text-align: left; }
+            #otSalaryTableBody td:first-child, #otSalaryTableBody td:nth-child(10), #otSalaryTableBody td:nth-child(11) { grid-column: 1 / -1; }
+            #otSalaryTableBody td:nth-child(10) { font-size: 18px; color: #6ee7b7; }
+            #otSalaryTableBody td::before { display: block; font-size: 10px; font-weight: 800; color: #94a3b8; margin-bottom: 2px; }
+            #otSalaryTableBody td input[type=number] { width: 100%; }
+            #otSalaryTableBody td:nth-child(2)::before { content: "BASIC"; }
+            #otSalaryTableBody td:nth-child(3)::before { content: "BONUS"; }
+            #otSalaryTableBody td:nth-child(4)::before { content: "ALLOW"; }
+            #otSalaryTableBody td:nth-child(5)::before { content: "1.5x HRS"; }
+            #otSalaryTableBody td:nth-child(6)::before { content: "2.0x SUN"; }
+            #otSalaryTableBody td:nth-child(7)::before { content: "3.0x PH"; }
+            #otSalaryTableBody td:nth-child(8)::before { content: "TRANSPORT"; }
+            #otSalaryTableBody td:nth-child(9)::before { content: "DEDUCTIONS"; }
+            #otSalaryTableBody td:nth-child(10)::before { content: "NET PAY"; }
+        }
         /* Auth gate neon card styling */
         .auth-neon-wrapper {
             position: relative; width: 100%; max-width: 820px; min-height: 470px;
@@ -742,8 +766,8 @@
                     <input type="text" id="otNewEmpId" required placeholder="EMP ID (e.g. VMI-05)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
                     <input type="text" id="otNewEmpName" required placeholder="Name (e.g. Ko Ko)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
                     <input type="text" id="otNewEmpPin" inputmode="numeric" maxlength="6" placeholder="PIN (e.g. 1234)" class="px-3 py-2 rounded-xl bg-slate-900 border border-amber-500/50 text-xs font-bold text-amber-200 placeholder-amber-300/50">
-                    <input type="number" id="otNewEmpBasic" min="0" value="2150" placeholder="Basic" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
-                    <input type="number" id="otNewEmpBonus" min="0" value="80" placeholder="Bonus" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
+                    <input type="number" id="otNewEmpBasic" inputmode="decimal" min="0" value="2150" placeholder="Basic" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
+                    <input type="number" id="otNewEmpBonus" inputmode="decimal" min="0" value="80" placeholder="Bonus" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
                     <div class="flex gap-1.5">
                         <button type="submit" class="lift-btn flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Save</button>
                         <button type="button" onclick="toggleOtAddForm(false)" class="px-2.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">✕</button>
@@ -790,6 +814,7 @@
                     <select id="otFuelDay" onchange="otFuelDayChoice=this.value" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
                     <button type="button" onclick="addOtFuel()" class="col-span-2 sm:col-span-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">+RM10</button>
                 </div>
+                <div id="otFuelToggles" class="flex flex-wrap gap-1.5"></div>
                 <div id="otFuelList" class="space-y-1.5"></div>
             </div>
             <div class="lift-card bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
@@ -1308,28 +1333,39 @@
         let otFuelDayChoice = '', otSeenDate = new Date().toDateString();
         setInterval(() => { const today = new Date().toDateString(); if (today === otSeenDate) return; otSeenDate = today; otState.selectedDay = new Date().getDate(); otFuelDayChoice = ''; renderOtView(); }, 60000);
         function getOtFuelTotal(emp) { return Object.values(emp?.fuel || {}).reduce((s, v) => s + (parseFloat(v) || 0), 0); }
-        function getOtCycleSaturdays() {
+        function getOtFuelDays() {
             const now = new Date(), start = now.getDate() >= 26 ? now.getMonth() : now.getMonth() - 1;
-            return OT_CYCLE_DAYS.filter(d => { const x = new Date(now.getFullYear(), start + (d >= 26 ? 0 : 1), d); return x.getDate() === d && x.getDay() === 6; });
+            return OT_CYCLE_DAYS.filter(d => { const x = new Date(now.getFullYear(), start + (d >= 26 ? 0 : 1), d); return x.getDate() === d && x <= now; });
         }
         function renderOtFuelCard() {
             const card = document.getElementById('otFuelCard'); if (!card) return;
-            card.classList.toggle('hidden', !canEditAdmin()); if (!canEditAdmin()) return;
-            const emps = otState.employees || [], empSel = document.getElementById('otFuelEmp'), daySel = document.getElementById('otFuelDay');
-            const keepEmp = empSel.value, sats = getOtCycleSaturdays();
-            const now = new Date(), start = now.getDate() >= 26 ? now.getMonth() : now.getMonth() - 1;
-            const latest = sats.filter(d => new Date(now.getFullYear(), start + (d >= 26 ? 0 : 1), d) <= now).pop();
-            empSel.innerHTML = '<option value="">Select Name</option>' + emps.map(e => `<option value="${escapeAttr(e.id)}">${escapeHtml(e.name)}</option>`).join('');
-            empSel.value = emps.some(e => e.id === keepEmp) ? keepEmp : '';
-            daySel.innerHTML = sats.map(d => `<option value="${d}">Sat · ${getCycleDayLabel(d)}</option>`).join('');
-            daySel.value = sats.includes(Number(otFuelDayChoice)) ? otFuelDayChoice : String(latest ?? sats[0]);
-            document.getElementById('otFuelList').innerHTML = emps.filter(e => getOtFuelTotal(e) > 0).map(e => `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="font-extrabold text-white">${escapeHtml(e.name)}</span>${Object.keys(e.fuel).map(d => `<button type="button" onclick="removeOtFuel('${escapeAttr(e.id)}','${escapeAttr(d)}')" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-bold">${getCycleDayLabel(d)} ✕</button>`).join('')}<span class="font-extrabold text-emerald-300">= RM${formatNumber(getOtFuelTotal(e))}</span></div>`).join('');
+            const isAdmin = canEditAdmin(), ownId = getActiveOtEmpId(), emps = otState.employees || [];
+            const allowed = emps.filter(e => e.fuelOn && (isAdmin || e.id === ownId));
+            card.classList.toggle('hidden', !isAdmin && !allowed.length);
+            const empSel = document.getElementById('otFuelEmp'), daySel = document.getElementById('otFuelDay'), keepEmp = empSel.value, days = getOtFuelDays();
+            empSel.innerHTML = (isAdmin ? '<option value="">Select Name</option>' : '') + allowed.map(e => `<option value="${escapeAttr(e.id)}">${escapeHtml(e.name)}</option>`).join('');
+            empSel.value = allowed.some(e => e.id === keepEmp) ? keepEmp : (isAdmin ? '' : ownId);
+            daySel.innerHTML = days.map(d => `<option value="${d}">${getCycleDayLabel(d)}</option>`).join('');
+            daySel.value = days.includes(Number(otFuelDayChoice)) ? otFuelDayChoice : String(days[days.length - 1]);
+            const toggles = document.getElementById('otFuelToggles');
+            toggles.classList.toggle('hidden', !isAdmin);
+            toggles.innerHTML = isAdmin ? emps.map(e => `<button type="button" onclick="toggleOtFuelAccess('${escapeAttr(e.id)}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${e.fuelOn ? 'bg-emerald-600/25 border-emerald-400 text-emerald-200' : 'bg-slate-900 border-slate-700 text-slate-400'}">${escapeHtml(e.name)} · ${e.fuelOn ? 'ON' : 'OFF'}</button>`).join('') : '';
+            const shown = emps.filter(e => getOtFuelTotal(e) > 0 && (isAdmin || e.id === ownId));
+            document.getElementById('otFuelList').innerHTML = shown.map(e => `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="font-extrabold text-white">${escapeHtml(e.name)}</span>${Object.keys(e.fuel).sort((a, b) => OT_CYCLE_DAYS.indexOf(Number(a)) - OT_CYCLE_DAYS.indexOf(Number(b))).map(d => isAdmin ? `<button type="button" onclick="removeOtFuel('${escapeAttr(e.id)}','${escapeAttr(d)}')" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-bold">${getCycleDayLabel(d)} ✕</button>` : `<span class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-bold">${getCycleDayLabel(d)}</span>`).join('')}<span class="font-extrabold text-emerald-300">= RM${formatNumber(getOtFuelTotal(e))}</span></div>`).join('');
+        }
+        function toggleOtFuelAccess(empId) {
+            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
+            const emp = otState.employees.find(e => e.id === empId); if (!emp) return;
+            emp.fuelOn = !emp.fuelOn;
+            addAuditLog('VMI OT', `${emp.name} transport ${emp.fuelOn ? 'ON' : 'OFF'}`); renderOtView();
         }
         function addOtFuel() {
-            if (!requirePermission(canEditAdmin(), 'Admin only')) return;
-            const emp = otState.employees.find(e => e.id === document.getElementById('otFuelEmp').value), day = document.getElementById('otFuelDay').value;
+            const emp = otState.employees.find(e => e.id === document.getElementById('otFuelEmp').value), day = Number(document.getElementById('otFuelDay').value);
             if (!emp) { showToast('Select a name first'); return; }
-            if (!day) return;
+            if (!requirePermission(canEditAdmin() || (emp.fuelOn && getActiveOtEmpId() === emp.id), 'No permission')) return;
+            if (!getOtFuelDays().includes(day)) { showToast('Invalid date'); return; }
+            const status = normalizeOtDayEntry((emp.days || {})[day]).status;
+            if (status) { showToast(`Marked ${status} on this date`); return; }
             if (emp.fuel?.[day]) { showToast('Already added for this date'); return; }
             emp.fuel = { ...(emp.fuel || {}), [day]: OT_FUEL_RATE };
             addAuditLog('VMI OT', `${emp.name} transport RM${OT_FUEL_RATE} (${getCycleDayLabel(day)})`); renderOtView(); showToast(`${emp.name}: +RM${OT_FUEL_RATE}`);
@@ -1495,7 +1531,7 @@
                     const isSelf = ownId && emp.id === ownId;
                     const canEditBasic = isAdmin || (getUserRole() === 'OT' && canEditOtEmployee(emp.id));
                     const pinBadge = isAdmin ? `<input type="text" inputmode="numeric" maxlength="6" value="${escapeAttr(emp.pin||'')}" placeholder="PIN" onchange="updateOtEmpPin('${escapeAttr(emp.id)}',this.value)" class="mt-1 w-20 px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[10px] font-bold text-center" title="Employee PIN">` : '';
-                    return `<tr class="${isSelf ? 'bg-cyan-950/30' : ''}"><td class="px-3 py-2.5 font-extrabold text-white whitespace-nowrap">${escapeHtml(emp.name)} ${isSelf ? '<span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">YOU</span>' : ''}<div class="text-[10px] text-slate-400 font-semibold">${escapeHtml(emp.role||'VMI')} · ${escapeHtml(emp.empId||'')}</div>${pinBadge}</td><td class="px-3 py-2.5 text-right"><input type="number" ${canEditBasic?'':'disabled'} value="${escapeAttr(emp.basic)}" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','basic',this.value)" class="w-24 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-right font-bold text-white disabled:opacity-70"></td><td class="px-3 py-2.5 text-right"><input type="number" ${isAdmin?'':'disabled'} value="${escapeAttr(emp.bonus)}" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','bonus',this.value)" class="w-20 px-2.5 py-1.5 rounded-xl bg-emerald-950/50 border border-emerald-700/60 text-right font-bold text-emerald-300 disabled:opacity-70"></td><td class="px-3 py-2.5 text-right"><input type="number" ${isAdmin?'':'disabled'} value="${escapeAttr(emp.allowance||0)}" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','allowance',this.value)" class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-right font-bold text-sky-300 disabled:opacity-70"></td><td class="px-3 py-2.5 text-right font-extrabold text-cyan-300 tabular-nums">${b.normal.toFixed(1)}h</td><td class="px-3 py-2.5 text-right font-extrabold text-amber-300 tabular-nums">${b.sunday.toFixed(1)}h</td><td class="px-3 py-2.5 text-right font-extrabold text-fuchsia-300 tabular-nums">${b.ph.toFixed(1)}h</td><td class="px-3 py-2.5 text-right font-extrabold text-emerald-300 tabular-nums">${formatNumber(getOtFuelTotal(emp))}</td><td class="px-3 py-2.5 text-right"><input type="number" ${isAdmin?'':'disabled'} value="${escapeAttr(emp.deductions||0)}" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','deductions',this.value)" class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-right font-bold text-rose-300 disabled:opacity-70"></td><td class="px-3 py-2.5 text-right font-black text-white tabular-nums">${formatNumber(net)}</td><td class="px-3 py-2.5 text-center">${canDel?`<button type="button" onclick="deleteOtEmployee('${escapeAttr(emp.id)}')" class="text-rose-400 hover:text-rose-300 font-bold">✕</button>`:'<span class="text-slate-600">-</span>'}</td></tr>`;
+                    return `<tr class="${isSelf ? 'bg-cyan-950/30' : ''}"><td class="px-3 py-2.5 font-extrabold text-white whitespace-nowrap">${escapeHtml(emp.name)} ${isSelf ? '<span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">YOU</span>' : ''}<div class="text-[10px] text-slate-400 font-semibold">${escapeHtml(emp.role||'VMI')} · ${escapeHtml(emp.empId||'')}</div>${pinBadge}</td><td class="px-3 py-2.5 text-right"><input type="number" ${canEditBasic?'':'disabled'} value="${escapeAttr(emp.basic)}" inputmode="decimal" onfocus="this.select()" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','basic',this.value)" class="w-24 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-right font-bold text-white disabled:opacity-70"></td><td class="px-3 py-2.5 text-right"><input type="number" ${isAdmin?'':'disabled'} value="${escapeAttr(emp.bonus)}" inputmode="decimal" onfocus="this.select()" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','bonus',this.value)" class="w-20 px-2.5 py-1.5 rounded-xl bg-emerald-950/50 border border-emerald-700/60 text-right font-bold text-emerald-300 disabled:opacity-70"></td><td class="px-3 py-2.5 text-right"><input type="number" ${isAdmin?'':'disabled'} value="${escapeAttr(emp.allowance||0)}" inputmode="decimal" onfocus="this.select()" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','allowance',this.value)" class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-right font-bold text-sky-300 disabled:opacity-70"></td><td class="px-3 py-2.5 text-right font-extrabold text-cyan-300 tabular-nums">${b.normal.toFixed(1)}h</td><td class="px-3 py-2.5 text-right font-extrabold text-amber-300 tabular-nums">${b.sunday.toFixed(1)}h</td><td class="px-3 py-2.5 text-right font-extrabold text-fuchsia-300 tabular-nums">${b.ph.toFixed(1)}h</td><td class="px-3 py-2.5 text-right font-extrabold text-emerald-300 tabular-nums">${formatNumber(getOtFuelTotal(emp))}</td><td class="px-3 py-2.5 text-right"><input type="number" ${isAdmin?'':'disabled'} value="${escapeAttr(emp.deductions||0)}" inputmode="decimal" onfocus="this.select()" onchange="updateOtSalaryField('${escapeAttr(emp.id)}','deductions',this.value)" class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-right font-bold text-rose-300 disabled:opacity-70"></td><td class="px-3 py-2.5 text-right font-black text-white tabular-nums">${formatNumber(net)}</td><td class="px-3 py-2.5 text-center">${canDel?`<button type="button" onclick="deleteOtEmployee('${escapeAttr(emp.id)}')" class="text-rose-400 hover:text-rose-300 font-bold">✕</button>`:'<span class="text-slate-600">-</span>'}</td></tr>`;
                 }).join('') || '<tr><td colspan="11" class="px-4 py-5 text-center text-slate-400">No employees found.</td></tr>';
             }
             const head = document.getElementById('otMatrixHead'), body = document.getElementById('otMatrixBody');
@@ -1954,7 +1990,7 @@
                     totals.awVmi+=parseInt(row.awVmi,10)||0; totals.awPacking+=parseInt(row.awPacking,10)||0; totals.fgWaiting+=parseInt(row.fgWaiting,10)||0; totals.effFg+=effFg; totals.balanceStock+=parseInt(row.balanceStock,10)||0; totals.onHand+=parseInt(row.onHand,10)||0; totals.awRework+=parseInt(row.awRework,10)||0; totals.ddWip+=rowWip;
                     const canWip = canEditWip();
                     const delBtn = canStruct ? `<button type="button" onclick="deleteWipRow(${idx})" class="text-rose-600 font-bold text-xs px-1">✕</button>` : '<span class="text-slate-400 text-xs">-</span>';
-                    html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td><input type="text" ${canStruct?'':'disabled'} value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.awVmi)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.awPacking)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.fgWaiting)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td class="bg-emerald-50/70"><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.fgStore)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold disabled:opacity-80">${shipped > 0 ? `<div class="no-print px-0.5 text-right text-[10px] font-extrabold leading-tight text-rose-600">▼ ${formatNumber(shipped)}</div><div class="no-print px-0.5 pb-0.5 text-right text-[10px] font-extrabold leading-tight text-slate-600">= ${formatNumber(effFg)}</div>` : ''}</td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.balanceStock)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.onHand)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.awRework)}" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td class="text-right font-extrabold px-1.5 bg-slate-100">${formatNumber(rowWip)}</td><td class="text-center no-print">${delBtn}</td></tr>`;
+                    html += `<tr class="bg-white text-slate-900"><td class="text-center font-bold">${row.sn}</td><td><input type="text" ${canStruct?'':'disabled'} value="${escapeAttr(row.pn)}" onchange="updateWipPn(${idx},this.value)" class="wip-input w-full px-1 font-bold disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.awVmi)}" inputmode="numeric" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awVmi})" onchange="updateWipRow(${idx},'awVmi',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.awPacking)}" inputmode="numeric" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awPacking})" onchange="updateWipRow(${idx},'awPacking',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.fgWaiting)}" inputmode="numeric" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgWaiting})" onchange="updateWipRow(${idx},'fgWaiting',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td class="bg-emerald-50/70"><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.fgStore)}" inputmode="numeric" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.fgStore})" onchange="updateWipRow(${idx},'fgStore',this.value)" class="wip-input w-full text-right font-bold disabled:opacity-80">${shipped > 0 ? `<div class="no-print px-0.5 text-right text-[10px] font-extrabold leading-tight text-rose-600">▼ ${formatNumber(shipped)}</div><div class="no-print px-0.5 pb-0.5 text-right text-[10px] font-extrabold leading-tight text-slate-600">= ${formatNumber(effFg)}</div>` : ''}</td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.balanceStock)}" inputmode="numeric" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.balanceStock})" onchange="updateWipRow(${idx},'balanceStock',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.onHand)}" inputmode="numeric" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.onHand})" onchange="updateWipRow(${idx},'onHand',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td><input type="text" ${canWip?'':'disabled'} value="${formatNumber(row.awRework)}" inputmode="numeric" onfocus="handleNumericFocus(this)" onblur="handleNumericBlur(this,${row.awRework})" onchange="updateWipRow(${idx},'awRework',this.value)" class="wip-input w-full text-right disabled:opacity-80"></td><td class="text-right font-extrabold px-1.5 bg-slate-100">${formatNumber(rowWip)}</td><td class="text-center no-print">${delBtn}</td></tr>`;
                 });
             });
             document.getElementById('wipTableBody').innerHTML = html;
