@@ -806,16 +806,23 @@
                     <button type="button" data-ot-val="MC" onclick="applyQuickOt('MC')" class="ot-quick-btn lift-btn py-2 rounded-xl bg-yellow-400/20 hover:bg-yellow-400/35 border border-yellow-300/60 text-yellow-200 text-xs sm:text-sm font-black tracking-wide">MC</button>
                     <button type="button" data-ot-val="NPL" onclick="applyQuickOt('NPL')" class="ot-quick-btn lift-btn py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/60 text-pink-200 text-xs sm:text-sm font-black tracking-wide">NPL</button>
                 </div>
+                <button type="button" id="otQuickFuelBtn" onclick="addOtFuel(otState.selectedEmpId || otState.employees[0]?.id, otState.selectedDay)" class="hidden w-full py-2.5 rounded-xl border text-xs sm:text-sm font-black"></button>
             </div>
-            <div id="otFuelCard" class="hidden bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
-                <h3 class="text-xs sm:text-sm font-black text-white">TRANSPORT / RM10</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <select id="otFuelEmp" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
-                    <select id="otFuelDay" onchange="otFuelDayChoice=this.value" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
-                    <button type="button" onclick="addOtFuel()" class="col-span-2 sm:col-span-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">+RM10</button>
+            <div class="lift-card bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xs sm:text-sm font-black uppercase tracking-wide text-cyan-300">DAILY OT MATRIX (26 → 25)</h3>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" id="otFilterOffBtn" onclick="toggleOtMatrixFilter('OFF')" class="px-2.5 py-1 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">OFF</button>
+                        <button type="button" id="otFilterActiveBtn" onclick="toggleOtMatrixFilter('ACTIVE')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">&gt; 0h</button>
+                        <button type="button" id="otFilterLeaveBtn" onclick="toggleOtMatrixFilter('LEAVE')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 border border-pink-500/40 text-pink-200 text-xs font-extrabold">AL/MC/NPL</button>
+                    </div>
                 </div>
-                <div id="otFuelToggles" class="flex flex-wrap gap-1.5"></div>
-                <div id="otFuelList" class="space-y-1.5"></div>
+                <div class="overflow-x-auto border border-slate-800 rounded-xl">
+                    <table id="otMatrixTable" class="w-full text-xs text-center">
+                        <thead id="otMatrixHead" class="bg-slate-950 text-slate-300 font-bold"></thead>
+                        <tbody id="otMatrixBody" class="divide-y divide-slate-800 bg-slate-950/60"></tbody>
+                    </table>
+                </div>
             </div>
             <div class="lift-card bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -843,21 +850,15 @@
                     </table>
                 </div>
             </div>
-            <div class="lift-card bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-xs sm:text-sm font-black uppercase tracking-wide text-cyan-300">DAILY OT MATRIX (26 → 25)</h3>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" id="otFilterOffBtn" onclick="toggleOtMatrixFilter('OFF')" class="px-2.5 py-1 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">OFF</button>
-                        <button type="button" id="otFilterActiveBtn" onclick="toggleOtMatrixFilter('ACTIVE')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">&gt; 0h</button>
-                        <button type="button" id="otFilterLeaveBtn" onclick="toggleOtMatrixFilter('LEAVE')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 border border-pink-500/40 text-pink-200 text-xs font-extrabold">AL/MC/NPL</button>
-                    </div>
+            <div id="otFuelCard" class="hidden bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
+                <h3 class="text-xs sm:text-sm font-black text-white">TRANSPORT / RM10</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <select id="otFuelEmp" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
+                    <select id="otFuelDay" onchange="otFuelDayChoice=this.value" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
+                    <button type="button" onclick="addOtFuel()" class="col-span-2 sm:col-span-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">+RM10</button>
                 </div>
-                <div class="overflow-x-auto border border-slate-800 rounded-xl">
-                    <table id="otMatrixTable" class="w-full text-xs text-center">
-                        <thead id="otMatrixHead" class="bg-slate-950 text-slate-300 font-bold"></thead>
-                        <tbody id="otMatrixBody" class="divide-y divide-slate-800 bg-slate-950/60"></tbody>
-                    </table>
-                </div>
+                <div id="otFuelToggles" class="flex flex-wrap gap-1.5"></div>
+                <div id="otFuelList" class="space-y-1.5"></div>
             </div>
         </section>
 
@@ -1341,6 +1342,12 @@
             const card = document.getElementById('otFuelCard'); if (!card) return;
             const isAdmin = canEditAdmin(), ownId = getActiveOtEmpId(), emps = otState.employees || [];
             const allowed = emps.filter(e => e.fuelOn && (isAdmin || e.id === ownId));
+            const quick = document.getElementById('otQuickFuelBtn'), cur = emps.find(e => e.id === otState.selectedEmpId) || emps[0];
+            const canQuick = allowed.includes(cur), added = Boolean(cur?.fuel?.[otState.selectedDay]);
+            quick.classList.toggle('hidden', !canQuick);
+            quick.textContent = added ? `✓ Transport RM10 · ${getCycleDayLabel(otState.selectedDay)}` : `+RM10 Transport · ${getCycleDayLabel(otState.selectedDay)}`;
+            quick.classList.remove('bg-emerald-600', 'border-emerald-400', 'text-white', 'bg-slate-800', 'border-slate-600', 'text-emerald-300');
+            quick.classList.add(...(added ? ['bg-slate-800', 'border-slate-600', 'text-emerald-300'] : ['bg-emerald-600', 'border-emerald-400', 'text-white']));
             card.classList.toggle('hidden', !isAdmin && !allowed.length);
             const empSel = document.getElementById('otFuelEmp'), daySel = document.getElementById('otFuelDay'), keepEmp = empSel.value, days = getOtFuelDays();
             empSel.innerHTML = (isAdmin ? '<option value="">Select Name</option>' : '') + allowed.map(e => `<option value="${escapeAttr(e.id)}">${escapeHtml(e.name)}</option>`).join('');
@@ -1359,8 +1366,8 @@
             emp.fuelOn = !emp.fuelOn;
             addAuditLog('VMI OT', `${emp.name} transport ${emp.fuelOn ? 'ON' : 'OFF'}`); renderOtView();
         }
-        function addOtFuel() {
-            const emp = otState.employees.find(e => e.id === document.getElementById('otFuelEmp').value), day = Number(document.getElementById('otFuelDay').value);
+        function addOtFuel(empId = document.getElementById('otFuelEmp').value, dayVal = document.getElementById('otFuelDay').value) {
+            const emp = otState.employees.find(e => e.id === empId), day = Number(dayVal);
             if (!emp) { showToast('Select a name first'); return; }
             if (!requirePermission(canEditAdmin() || (emp.fuelOn && getActiveOtEmpId() === emp.id), 'No permission')) return;
             if (!getOtFuelDays().includes(day)) { showToast('Invalid date'); return; }
