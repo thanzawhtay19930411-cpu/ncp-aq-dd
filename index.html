@@ -784,10 +784,10 @@
                 </div>
             </div>
             <div id="otFuelCard" class="hidden bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
-                <h3 class="text-xs sm:text-sm font-black text-white">စနေနေ့ ကားခ / ဆီဖိုး (RM10)</h3>
+                <h3 class="text-xs sm:text-sm font-black text-white">TRANSPORT / RM10</h3>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     <select id="otFuelEmp" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
-                    <select id="otFuelDay" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
+                    <select id="otFuelDay" onchange="otFuelDayChoice=this.value" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold"></select>
                     <button type="button" onclick="addOtFuel()" class="col-span-2 sm:col-span-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">+RM10</button>
                 </div>
                 <div id="otFuelList" class="space-y-1.5"></div>
@@ -1020,7 +1020,7 @@
             return `${months[startIdx]} ${startYear} - ${months[endIdx]} ${endYear}`;
         }
         let otState = {
-            selectedDay: 31, selectedEmpId: 'emp-1', entryType: 'normal', matrixFilter: 'ALL',
+            selectedDay: new Date().getDate(), selectedEmpId: 'emp-1', entryType: 'normal', matrixFilter: 'ALL',
             employees: [{ id:'emp-1', empId:'VMI-01', name:'Than Zaw', role:'VMI', pin:'1122', basic:2150, bonus:80, deductions:0, days:{ 28:{normal:3.5,sunday:0,ph:0,off:false,status:''}, 29:{normal:3.5,sunday:0,ph:0,off:false,status:''}, 30:{normal:3.5,sunday:0,ph:0,off:false,status:''}, 31:{normal:0,sunday:0,ph:0,off:false,status:''} } }]
         };
         let users = [
@@ -1127,7 +1127,7 @@
             if (data.lastUpdatedInfo && typeof data.lastUpdatedInfo === 'object') lastUpdatedInfo = data.lastUpdatedInfo;
             if (data.vmiState && typeof data.vmiState === 'object') vmiState = { ...vmiState, ...data.vmiState };
             if (data.wipState && typeof data.wipState === 'object') wipState = { ...wipState, ...data.wipState };
-            if (data.otState && typeof data.otState === 'object') otState = { ...otState, ...data.otState };
+            if (data.otState && typeof data.otState === 'object') { const { selectedDay, selectedEmpId, entryType, matrixFilter, ...shared } = data.otState; otState = { ...otState, ...shared }; }
         }
 
         function getActiveUser() { return users.find(u => u.id === activeUserId) || null; }
@@ -1305,6 +1305,8 @@
             return Math.max(0, Number(net.toFixed(2)));
         }
         const OT_FUEL_RATE = 10;
+        let otFuelDayChoice = '', otSeenDate = new Date().toDateString();
+        setInterval(() => { const today = new Date().toDateString(); if (today === otSeenDate) return; otSeenDate = today; otState.selectedDay = new Date().getDate(); otFuelDayChoice = ''; renderOtView(); }, 60000);
         function getOtFuelTotal(emp) { return Object.values(emp?.fuel || {}).reduce((s, v) => s + (parseFloat(v) || 0), 0); }
         function getOtCycleSaturdays() {
             const now = new Date(), start = now.getDate() >= 26 ? now.getMonth() : now.getMonth() - 1;
@@ -1314,19 +1316,21 @@
             const card = document.getElementById('otFuelCard'); if (!card) return;
             card.classList.toggle('hidden', !canEditAdmin()); if (!canEditAdmin()) return;
             const emps = otState.employees || [], empSel = document.getElementById('otFuelEmp'), daySel = document.getElementById('otFuelDay');
-            const keepEmp = empSel.value, keepDay = daySel.value, sats = getOtCycleSaturdays();
-            empSel.innerHTML = '<option value="">နာမည်ရွေးပါ</option>' + emps.map(e => `<option value="${escapeAttr(e.id)}">${escapeHtml(e.name)}</option>`).join('');
+            const keepEmp = empSel.value, sats = getOtCycleSaturdays();
+            const now = new Date(), start = now.getDate() >= 26 ? now.getMonth() : now.getMonth() - 1;
+            const latest = sats.filter(d => new Date(now.getFullYear(), start + (d >= 26 ? 0 : 1), d) <= now).pop();
+            empSel.innerHTML = '<option value="">Select Name</option>' + emps.map(e => `<option value="${escapeAttr(e.id)}">${escapeHtml(e.name)}</option>`).join('');
             empSel.value = emps.some(e => e.id === keepEmp) ? keepEmp : '';
             daySel.innerHTML = sats.map(d => `<option value="${d}">Sat · ${getCycleDayLabel(d)}</option>`).join('');
-            if (sats.includes(Number(keepDay))) daySel.value = keepDay;
+            daySel.value = sats.includes(Number(otFuelDayChoice)) ? otFuelDayChoice : String(latest ?? sats[0]);
             document.getElementById('otFuelList').innerHTML = emps.filter(e => getOtFuelTotal(e) > 0).map(e => `<div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="font-extrabold text-white">${escapeHtml(e.name)}</span>${Object.keys(e.fuel).map(d => `<button type="button" onclick="removeOtFuel('${escapeAttr(e.id)}','${escapeAttr(d)}')" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-bold">${getCycleDayLabel(d)} ✕</button>`).join('')}<span class="font-extrabold text-emerald-300">= RM${formatNumber(getOtFuelTotal(e))}</span></div>`).join('');
         }
         function addOtFuel() {
             if (!requirePermission(canEditAdmin(), 'Admin only')) return;
             const emp = otState.employees.find(e => e.id === document.getElementById('otFuelEmp').value), day = document.getElementById('otFuelDay').value;
-            if (!emp) { showToast('နာမည်အရင်ရွေးပါ'); return; }
+            if (!emp) { showToast('Select a name first'); return; }
             if (!day) return;
-            if (emp.fuel?.[day]) { showToast('ဒီရက်အတွက် ထည့်ပြီးသားပါ'); return; }
+            if (emp.fuel?.[day]) { showToast('Already added for this date'); return; }
             emp.fuel = { ...(emp.fuel || {}), [day]: OT_FUEL_RATE };
             addAuditLog('VMI OT', `${emp.name} transport RM${OT_FUEL_RATE} (${getCycleDayLabel(day)})`); renderOtView(); showToast(`${emp.name}: +RM${OT_FUEL_RATE}`);
         }
@@ -2065,6 +2069,7 @@
         function removeUser(id) { if (!requirePermission(canEditAdmin(), 'Admin only') || id==='u-admin') return; users = users.filter(u=>u.id!==id); markLocalMutation(); renderUserDropdown(); renderUsersManagement(); }
 
         function switchTab(tabName) {
+            if (tabName === 'ot') { otState.selectedDay = new Date().getDate(); otFuelDayChoice = ''; }
             if (tabName==='users' && getUserRole()==='VIP') { showToast('VIP View — No access'); return; }
             ['mobile','report','vmi','wip','ot','logs','users'].forEach(t => { document.getElementById(`view-${t}`)?.classList.add('hidden'); const b = document.getElementById(`tab-${t}`); if (b) { b.classList.remove('border-blue-500','text-blue-400'); b.classList.add('border-transparent','text-slate-400'); } });
             document.getElementById(`view-${tabName}`)?.classList.remove('hidden');
@@ -2155,7 +2160,8 @@
         }
         function localData() {
             renumberWipRows();
-            return JSON.parse(JSON.stringify({ appTitle, reportDate, users, pinConfig, inventory, auditLogs:auditLogs.slice(0,200), shipmentHistory:shipmentHistory.slice(0,200), otHistory:otHistory.slice(0,300), lastUpdatedInfo, vmiState, wipState, otState }));
+            const { selectedDay, selectedEmpId, entryType, matrixFilter, ...sharedOt } = otState;
+            return JSON.parse(JSON.stringify({ appTitle, reportDate, users, pinConfig, inventory, auditLogs:auditLogs.slice(0,200), shipmentHistory:shipmentHistory.slice(0,200), otHistory:otHistory.slice(0,300), lastUpdatedInfo, vmiState, wipState, otState:sharedOt }));
         }
         function setBase(data) { base = JSON.parse(JSON.stringify(data)); delete base.updatedAt; try { localStorage.setItem(BASE_KEY, JSON.stringify(base)); } catch (_) {} }
         function applyData(data) {
