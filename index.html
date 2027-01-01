@@ -1574,8 +1574,8 @@
         function submitSwitchAccountPin(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             if (!pendingSwitchUser) return closeSwitchAccountModal();
-            const input = document.getElementById('switchAccountPinInput'), err = document.getElementById('switchAccountPinError'), roleKey = String(pendingSwitchUser.role || '').toUpperCase(), expectedPin = getExpectedPinForRole(roleKey), entered = normalizePinValue(input && input.value);
-            if (entered && (entered === expectedPin || (roleKey === 'OT' && (entered === '5' || entered === '5555')))) {
+            const input = document.getElementById('switchAccountPinInput'), err = document.getElementById('switchAccountPinError'), roleKey = String(pendingSwitchUser.role || '').toUpperCase(), ownPin = roleKey === 'OT' ? normalizePinValue((otState.employees || []).find(x => x.id === pendingSwitchUser.otEmpId)?.pin) : '', expectedPin = ownPin || getExpectedPinForRole(roleKey), entered = normalizePinValue(input && input.value);
+            if (entered && (entered === expectedPin || entered === normalizePinConfig(pinConfig).ADMIN)) {
                 const target = pendingSwitchUser; activeUserId = target.id; isRoleAuthenticated = true;
                 try { localStorage.setItem('ncp_app_unlocked','1'); sessionStorage.setItem('ncp_session_user', activeUserId); } catch (_) {}
                 closeSwitchAccountModal(); renderUserDropdown(); updateTabVisibility(); renderUsersManagement(); renderVmiSheet(); renderWipSheet(); renderOtView(); renderMobileCards(); showToast(`Switched to ${target.name} (${roleKey})`);
@@ -1686,6 +1686,7 @@
         function printSheet(mode) { if (mode==='wip') renderWipPrintSheet(); document.body.classList.remove('print-mode-ncp','print-mode-vmi','print-mode-wip'); document.body.classList.add(mode==='vmi'?'print-mode-vmi':mode==='wip'?'print-mode-wip':'print-mode-ncp'); window.print(); }
 
         function buildWipA4Html() {
+            renumberWipRows();
             const totals = { awVmi:0, awPacking:0, fgWaiting:0, effFg:0, balanceStock:0, onHand:0, awRework:0, ddWip:0 };
             let rowsHtml = '';
             ["ALU (SEAGATE)","ALU (WD)","ALU (TOSHIBA)","DAIDO"].forEach(groupName => {
@@ -1802,7 +1803,7 @@
         function openAddRowModal() { if (!requirePermission(canEditAqAdd(), 'AQ/Admin only')) return; document.getElementById('addRowModal').classList.remove('hidden'); }
         function openAddBalanceModal() { if (!requirePermission(canEditBalance(), 'AQ/Admin only')) return; document.getElementById('newPartCategory').value = 'BALANCE QTY'; document.getElementById('addRowModal').classList.remove('hidden'); }
         function closeAddRowModal() { document.getElementById('addRowModal').classList.add('hidden'); }
-        function handleAddRow(e) { e.preventDefault(); const category = normalizeCategory(document.getElementById('newPartCategory').value), partNumber = document.getElementById('newPartNumber').value.trim(); if (!partNumber) return; inventory.push({ id:inventory.reduce((m,i)=>Math.max(m,i.id||0),0)+1, category, partNumber, lot:Math.max(0,parseInt(document.getElementById('newPartLot').value,10)||0), location:document.getElementById('newPartLocation').value, lotSize:Math.max(1,parseInt(document.getElementById('newPartLotSize').value,10)||500), remark:document.getElementById('newPartRemark').value.trim(), lastDd:null, lastAq:null }); closeAddRowModal(); renderMobileCards(); renderPrintTable(); addAuditLog(partNumber, `Added new part`); showToast(`Added ${partNumber}`); }
+        function handleAddRow(e) { e.preventDefault(); const category = normalizeCategory(document.getElementById('newPartCategory').value), partNumber = document.getElementById('newPartNumber').value.trim(); if (!partNumber) return; inventory.push({ id:Date.now(), category, partNumber, lot:Math.max(0,parseInt(document.getElementById('newPartLot').value,10)||0), location:document.getElementById('newPartLocation').value, lotSize:Math.max(1,parseInt(document.getElementById('newPartLotSize').value,10)||500), remark:document.getElementById('newPartRemark').value.trim(), lastDd:null, lastAq:null }); closeAddRowModal(); renderMobileCards(); renderPrintTable(); addAuditLog(partNumber, `Added new part`); showToast(`Added ${partNumber}`); }
         function openDeletePartModal(id) { if (!requirePermission(canEditAdmin(), 'Admin only')) return; pendingDeletePartId = id; document.getElementById('deletePartModal').classList.remove('hidden'); }
         function closeDeletePartModal() { pendingDeletePartId = null; document.getElementById('deletePartModal').classList.add('hidden'); }
         function confirmDeletePart() { if (pendingDeletePartId!==null) { const target = inventory.find(i=>i.id===pendingDeletePartId); inventory = inventory.filter(i=>i.id!==pendingDeletePartId); renderMobileCards(); addAuditLog(target?.partNumber || 'PART', 'Deleted part'); } closeDeletePartModal(); }
@@ -1869,7 +1870,28 @@
         function normalizePn(pn) { return String(pn||'').trim().toUpperCase(); }
         function getShippedQtyForPn(pn) { const t = normalizePn(pn); if (!t) return 0; return (wipState.shipments||[]).reduce((s,x)=>normalizePn(x.pn)===t?s+(parseInt(x.qty,10)||0):s,0); }
         function computeDdWip(row) { return (parseInt(row.awVmi,10)||0)+(parseInt(row.awPacking,10)||0)+(parseInt(row.fgWaiting,10)||0)+(parseInt(row.balanceStock,10)||0)+(parseInt(row.onHand,10)||0)+(parseInt(row.awRework,10)||0); }
+        const WIP_GROUPS = ["ALU (SEAGATE)","ALU (WD)","ALU (TOSHIBA)","DAIDO"];
+        function renumberWipRows() {
+            const rank = r => { const i = WIP_GROUPS.indexOf(r.group); return i < 0 ? WIP_GROUPS.length : i; };
+            const seen = {};
+            wipState.rows.forEach(r => { if (!r.id) { const k = `w-${r.group}-${r.pn}`; seen[k] = (seen[k] || 0) + 1; r.id = `${k}-${seen[k]}`; } });
+            wipState.rows.sort((a, b) => rank(a) - rank(b));
+            wipState.rows.forEach((r, i) => r.sn = i + 1);
+        }
+        function deleteOtEmployee(empId) {
+            if (!requirePermission(canDeleteOt(), 'Admin only')) return;
+            const emp = (otState.employees || []).find(e => e.id === empId); if (!emp) return;
+            openWipDeleteDialog({ type:'otEmp', id:empId }, `Delete ${emp.name} and all OT records?`);
+        }
+        function openWipDeleteDialog(pending, text, shipment) {
+            pendingWipDelete = pending;
+            document.getElementById('deleteWipModalText').textContent = text;
+            document.getElementById('deleteWipRowActions').classList.toggle('hidden', !!shipment);
+            document.getElementById('deleteShipmentActions').classList.toggle('hidden', !shipment);
+            document.getElementById('deleteWipModal').classList.remove('hidden');
+        }
         function renderWipSheet() {
+            renumberWipRows();
             document.getElementById('wipDate').value = wipState.date||getTodayFormatted();
             const countEl = document.getElementById('shipmentHistoryCount'); if (countEl) countEl.textContent = String((shipmentHistory||[]).length);
             const totals = { awVmi:0, awPacking:0, fgWaiting:0, effFg:0, balanceStock:0, onHand:0, awRework:0, ddWip:0 };
@@ -1894,17 +1916,33 @@
             renderWipPrintSheet();
         }
         function syncWipDateToToday() { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; wipState.date = getTodayFormatted(); markLocalMutation(); renderWipSheet(); }
-        function downloadWipExcel() { try { const rows = [['S/N','P/N','DD WIP']]; wipState.rows.forEach(r=>rows.push([r.sn,r.pn||'',computeDdWip(r)])); const ws = XLSX.utils.aoa_to_sheet(rows); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'DD WIP'); XLSX.writeFile(wb, 'DD-WIP.xlsx'); showToast('Downloaded'); } catch (_) { showToast('Export failed'); } }
+        function downloadWipExcel() { try { renumberWipRows(); const rows = [['S/N','P/N','DD WIP']]; wipState.rows.forEach(r=>rows.push([r.sn,r.pn||'',computeDdWip(r)])); const ws = XLSX.utils.aoa_to_sheet(rows); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'DD WIP'); XLSX.writeFile(wb, 'DD-WIP.xlsx'); showToast('Downloaded'); } catch (_) { showToast('Export failed'); } }
         function updateWipDate(v) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return renderWipSheet(); wipState.date = v; markLocalMutation(); }
         function updateWipRow(i,f,v) { if (!requirePermission(canEditWip(), 'View Only — Admin / WIP only')) return renderWipSheet(); wipState.rows[i][f] = parseFormattedNumber(v); markLocalMutation(); renderWipSheet(); }
         function updateWipPn(i,v) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return renderWipSheet(); wipState.rows[i].pn = String(v||'').trim(); markLocalMutation(); renderWipSheet(); }
-        function addWipRow(g) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; wipState.rows.push({sn:wipState.rows.length+1,group:g||'ALU (WD)',pn:'',awVmi:0,awPacking:0,fgWaiting:0,fgStore:0,balanceStock:0,onHand:0,awRework:0}); markLocalMutation(); renderWipSheet(); }
-        function deleteWipRow(i) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; pendingWipDelete = {type:'row',index:i}; document.getElementById('deleteWipModal').classList.remove('hidden'); }
+        function addWipRow(g) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; wipState.rows.push({id:'w-'+Date.now(),sn:0,group:g||'ALU (WD)',pn:'',awVmi:0,awPacking:0,fgWaiting:0,fgStore:0,balanceStock:0,onHand:0,awRework:0}); markLocalMutation(); renderWipSheet(); }
+        function deleteWipRow(i) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; openWipDeleteDialog({type:'row',index:i}, `Delete ${wipState.rows[i]?.pn || 'this row'}?`); }
         function addShipmentRow() { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; wipState.shipments.push({id:'sh-'+Date.now(),date:getTodayVmiFormatted(),pn:'',location:'',qty:0,savedToHistory:false}); markLocalMutation(); renderWipSheet(); }
         function updateShipmentRow(i,f,v) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return renderWipSheet(); wipState.shipments[i][f] = f==='qty'?parseFormattedNumber(v):v; wipState.shipments[i].savedToHistory = false; markLocalMutation(); renderWipSheet(); }
-        function deleteShipmentRow(i) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; pendingWipDelete = {type:'shipment',index:i}; document.getElementById('deleteWipModal').classList.remove('hidden'); }
+        function deleteShipmentRow(i) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; const x = wipState.shipments[i]; if (!x) return; const linked = (parseInt(x.qty,10)||0) > 0 && wipState.rows.some(r => normalizePn(r.pn) && normalizePn(r.pn) === normalizePn(x.pn)); openWipDeleteDialog({type:'shipment',index:i}, `Delete shipment ${x.pn || ''} (${formatNumber(x.qty)} pcs)?`, linked); }
         function closeDeleteWipModal() { pendingWipDelete = null; document.getElementById('deleteWipModal').classList.add('hidden'); }
-        function confirmDeleteWip() { if (!pendingWipDelete || !requirePermission(canEditWipStructure(), 'Admin only')) return closeDeleteWipModal(); const {type,index}=pendingWipDelete; if (type==='row') wipState.rows.splice(index,1); else wipState.shipments.splice(index,1); closeDeleteWipModal(); markLocalMutation(); renderWipSheet(); }
+        function confirmDeleteWip(mode) {
+            if (!pendingWipDelete || !requirePermission(canEditWipStructure(), 'Admin only')) return closeDeleteWipModal();
+            const { type, index, id } = pendingWipDelete;
+            if (type === 'row') wipState.rows.splice(index, 1);
+            else if (type === 'shipment') {
+                const x = wipState.shipments[index];
+                if (x && mode === 'keep') wipState.rows.forEach(r => { if (normalizePn(r.pn) === normalizePn(x.pn)) r.fgStore = Math.max(0, (parseInt(r.fgStore,10)||0) - (parseInt(x.qty,10)||0)); });
+                wipState.shipments.splice(index, 1);
+            } else if (type === 'otEmp') {
+                const emp = otState.employees.find(e => e.id === id);
+                otState.employees = otState.employees.filter(e => e.id !== id);
+                users = users.filter(u => u.otEmpId !== id);
+                if (otState.selectedEmpId === id) otState.selectedEmpId = otState.employees[0]?.id || '';
+                if (emp) addAuditLog('VMI OT', `Deleted employee: ${emp.name}`);
+            }
+            closeDeleteWipModal(); markLocalMutation(); renderWipSheet(); renderOtView(); renderUsersManagement();
+        }
         function saveShipmentToHistory(i) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; const s = wipState.shipments[i]; if (!s||!s.pn) return; const u = getActiveUser()||{name:'System',role:'VIEW'}; shipmentHistory.unshift({savedAt:getFormattedTimestamp(),date:s.date||getTodayVmiFormatted(),pn:s.pn,location:s.location||'-',qty:parseInt(s.qty,10)||0,by:u.name,role:u.role}); s.savedToHistory = true; markLocalMutation(); renderWipSheet(); showToast('Saved to History'); }
         function openShipmentHistoryModal() { renderShipmentHistoryModal(); document.getElementById('shipmentHistoryModal')?.classList.remove('hidden'); if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); }
         function closeShipmentHistoryModal() { document.getElementById('shipmentHistoryModal')?.classList.add('hidden'); }
@@ -2014,7 +2052,7 @@
     <!-- Firestore live sync module -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, doc, runTransaction, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBzYx45PhDrjjw6xV96ZYEuYX_XcyKvFvs",
@@ -2025,28 +2063,101 @@
             appId: "1:771092072795:web:9686befd627f724bc2727e"
         };
 
-        let docRef = null, isApplyingRemote = false;
+        let db = null, docRef = null, isApplyingRemote = false;
         function setSyncBadge(state, text) {
             const el = document.getElementById('syncStatus'); if (!el) return;
             if (state === 'live') { el.className = 'inline-flex items-center gap-1.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full live-glow-badge'; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full live-glow-dot"></span> ${text||'Live'}`; }
             else { el.className = 'inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40'; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ${text||'Local Mode'}`; }
         }
-        async function pushToCloud() {
-            if (!docRef || isApplyingRemote) return;
-            try { await setDoc(docRef, { appTitle, reportDate, users, pinConfig, inventory, auditLogs:auditLogs.slice(0,200), shipmentHistory:shipmentHistory.slice(0,200), otHistory:otHistory.slice(0,300), lastUpdatedInfo, vmiState, wipState, otState, updatedAt:Date.now() }, { merge:true }); clearLocalMutationFlag(); setSyncBadge('live','Live'); }
-            catch (_) { setSyncBadge('offline','Local Mode'); }
+        const BASE_KEY = 'ncp_sync_base_v1';
+        let base = null, ready = false, pushing = false, again = false, latest = null;
+        try { base = JSON.parse(localStorage.getItem(BASE_KEY)); } catch (_) {}
+        const stable = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(n => [n, x[n]])) : x);
+        const same = (a, b) => stable(a) === stable(b);
+        const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+        const keyOf = x => x && (x.id ?? (x.savedAt ? `${x.savedAt}|${x.pn}|${x.qty}` : null));
+        // Three-way merge: b = last synced, l = this device, r = cloud
+        function merge(b, l, r, name) {
+            if (name === 'lot' && [b, l, r].every(v => typeof v === 'number')) { if (!same(l, r) || !same(l, b)) return Math.max(0, r + l - b); }
+            if (same(l, r)) return l;
+            if (b !== undefined && same(l, b)) return r;
+            if (b !== undefined && same(r, b)) return l;
+            if (Array.isArray(l) && Array.isArray(r)) {
+                const old = Array.isArray(b) ? b : [];
+                if ([...l, ...r].every(x => keyOf(x) != null)) {
+                    const map = a => new Map(a.map(x => [keyOf(x), x]));
+                    const B = map(old), L = map(l), R = map(r), head = [], tail = [], mid = [];
+                    l.forEach(x => { const k = keyOf(x); if (R.has(k)) mid.push(merge(B.get(k), x, R.get(k))); else if (!B.has(k)) mid.push(x); });
+                    let shared = false;
+                    r.forEach(x => { const k = keyOf(x); if (L.has(k)) shared = true; else if (!B.has(k)) (shared ? tail : head).push(x); });
+                    return [...head, ...mid, ...tail];
+                }
+                if (l.length === r.length) return l.map((x, i) => merge(old[i], x, r[i]));
+                return l;
+            }
+            if (isObj(l) && isObj(r)) {
+                const out = {};
+                new Set([...Object.keys(l), ...Object.keys(r)]).forEach(k => {
+                    const o = isObj(b) ? b[k] : undefined;
+                    if (!(k in l)) { if (o === undefined) out[k] = r[k]; }
+                    else if (!(k in r)) { if (o === undefined) out[k] = l[k]; }
+                    else out[k] = merge(o, l[k], r[k], k);
+                });
+                return out;
+            }
+            return l === undefined ? r : l;
         }
+        function localData() {
+            renumberWipRows();
+            return JSON.parse(JSON.stringify({ appTitle, reportDate, users, pinConfig, inventory, auditLogs:auditLogs.slice(0,200), shipmentHistory:shipmentHistory.slice(0,200), otHistory:otHistory.slice(0,300), lastUpdatedInfo, vmiState, wipState, otState }));
+        }
+        function setBase(data) { base = JSON.parse(JSON.stringify(data)); delete base.updatedAt; try { localStorage.setItem(BASE_KEY, JSON.stringify(base)); } catch (_) {} }
+        function applyData(data) {
+            isApplyingRemote = true;
+            try { hydrateStateFromSnapshot(data); renumberWipRows(); saveLocalSnapshotCache(); renderAppTitle(); renderUserDropdown(); updateTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderOtView(); renderAuditLogs(); renderUsersManagement(); }
+            finally { isApplyingRemote = false; }
+        }
+        function receive(remote) {
+            const { updatedAt, ...data } = remote;
+            const pending = hasPendingCloudSync;
+            const merged = pending && base ? merge(base, localData(), data) : (pending && lastLocalTs() > (updatedAt||0) ? merge(data, localData(), data) : data);
+            setBase(data); ready = true; applyData(merged);
+            if (same(localData(), base)) { clearLocalMutationFlag(); setSyncBadge('live','Live'); } else pushToCloud();
+        }
+        function lastLocalTs() { try { return lastLocalMutationTs || Number(localStorage.getItem(LOCAL_PENDING_KEY)) || 0; } catch (_) { return lastLocalMutationTs; } }
+        async function pushToCloud() {
+            if (!docRef || !ready || isApplyingRemote) return;
+            if (pushing) { again = true; return; }
+            pushing = true;
+            let ok = false;
+            try {
+                const sent = localData();
+                const merged = await runTransaction(db, async tx => {
+                    const snap = await tx.get(docRef);
+                    const { updatedAt, ...remote } = snap.exists() ? snap.data() : {};
+                    const out = snap.exists() ? merge(base || remote, sent, { ...sent, ...remote }) : sent;
+                    out.auditLogs = (out.auditLogs||[]).slice(0,200); out.shipmentHistory = (out.shipmentHistory||[]).slice(0,200); out.otHistory = (out.otHistory||[]).slice(0,300);
+                    tx.set(docRef, { ...out, updatedAt:Date.now() });
+                    return out;
+                });
+                const now = merge(sent, localData(), merged);
+                setBase(merged); applyData(now); ok = true;
+                if (same(localData(), base)) { clearLocalMutationFlag(); setSyncBadge('live','Live'); } else again = true;
+            } catch (_) { setSyncBadge('offline','Local Mode'); }
+            pushing = false;
+            if (latest) { const snap = latest; latest = null; receive(snap); }
+            if (again && ok) { again = false; pushToCloud(); }
+        }
+        window.addEventListener('online', pushToCloud);
+        setInterval(() => { if (hasPendingCloudSync) pushToCloud(); }, 30000);
         window.__ncpPushToCloud = pushToCloud;
         try {
-            const app = initializeApp(firebaseConfig), db = getFirestore(app);
+            const app = initializeApp(firebaseConfig); db = getFirestore(app);
             docRef = doc(db, 'ncp_tracker_state', 'shared_live_doc');
-            onSnapshot(docRef, snap => {
-                if (!snap.exists()) { setSyncBadge('live','Live'); return; }
-                const remoteData = snap.data(); if (!remoteData) return;
-                if (hasPendingCloudSync && (remoteData.updatedAt||0) <= lastLocalMutationTs) return;
-                isApplyingRemote = true;
-                try { hydrateStateFromSnapshot(remoteData); saveLocalSnapshotCache(); clearLocalMutationFlag(); renderAppTitle(); renderUserDropdown(); updateTabVisibility(); renderMobileCards(); renderPrintTable(); renderVmiSheet(); renderWipSheet(); renderOtView(); renderAuditLogs(); renderUsersManagement(); setSyncBadge('live','Live'); }
-                finally { isApplyingRemote = false; }
+            onSnapshot(docRef, { includeMetadataChanges:true }, snap => {
+                if (snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
+                if (!snap.exists()) { ready = true; setSyncBadge('live','Live'); if (hasPendingCloudSync) pushToCloud(); return; }
+                if (pushing) latest = snap.data(); else receive(snap.data());
             }, () => setSyncBadge('offline','Local Mode'));
         } catch (_) { setSyncBadge('offline','Local Mode'); }
     </script>
