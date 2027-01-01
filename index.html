@@ -138,6 +138,18 @@
         .wip-input { min-width: 72px; white-space: nowrap; }
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
+        /* High-contrast dark mode dropdown for OT Day picker */
+        #otDaySelect {
+            color-scheme: dark;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        #otDaySelect option {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-weight: 700;
+            padding: 6px 10px;
+        }
         /* Auth gate neon card styling */
         .auth-neon-wrapper {
             position: relative; width: 100%; max-width: 820px; min-height: 470px;
@@ -718,7 +730,7 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <select id="otDaySelect" onchange="setOtSelectedDay(this.value)" class="px-3.5 py-2 rounded-xl bg-blue-600/20 border border-blue-500/50 text-blue-300 text-xs sm:text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                        <select id="otDaySelect" onchange="setOtSelectedDay(this.value)" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-blue-500/60 text-white text-xs sm:text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm"></select>
                         <button type="button" onclick="openOtHistoryModal()" class="lift-btn px-3 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 text-xs font-extrabold border border-amber-500/40 flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i>History (<span id="otHistoryCount">0</span>)</button>
                         <button type="button" id="otSaveCycleBtn" onclick="saveOtCycleToHistory()" class="hidden lift-btn px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="archive" class="w-3.5 h-3.5"></i>Save Cycle</button>
                         <button type="button" id="otAddEmpBtn" onclick="toggleOtAddForm()" class="lift-btn px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1"><i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Add Employee</button>
@@ -982,7 +994,8 @@
         function getCycleDayLabel(day) {
             const d = Number(day) || 31, now = new Date();
             const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-            const mIdx = d >= 26 ? now.getMonth() : (now.getMonth() + 1) % 12;
+            const startIdx = now.getDate() >= 26 ? now.getMonth() : (now.getMonth() + 11) % 12;
+            const mIdx = d >= 26 ? startIdx : (startIdx + 1) % 12;
             return `${months[mIdx]} ${String(d).padStart(2, '0')}`;
         }
         function getDefaultOtCycleLabel() {
@@ -1410,7 +1423,7 @@
                 const active = btn.getAttribute('data-ot-type') === (otState.entryType || 'normal');
                 btn.className = active ? 'ot-type-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-cyan-600/25 border-cyan-400 text-cyan-200' : 'ot-type-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-slate-900 border-slate-700 text-slate-300';
             });
-            const daySel = document.getElementById('otDaySelect'); if (daySel) daySel.innerHTML = OT_CYCLE_DAYS.map(d => `<option value="${d}" ${Number(otState.selectedDay) === d ? 'selected' : ''}>${getCycleDayLabel(d)}</option>`).join('');
+            const daySel = document.getElementById('otDaySelect'); if (daySel) daySel.innerHTML = OT_CYCLE_DAYS.map(d => `<option value="${d}" class="bg-slate-950 text-white" ${Number(otState.selectedDay) === d ? 'selected' : ''}>${getCycleDayLabel(d)}</option>`).join('');
             const filtered = otState.employees || [];
             const empSel = document.getElementById('otEmployeeSelect'); if (empSel) empSel.innerHTML = filtered.length ? filtered.map(emp => `<option value="${escapeAttr(emp.id)}" ${emp.id === otState.selectedEmpId ? 'selected' : ''}>${escapeHtml(emp.name)} (${escapeHtml(emp.empId)})</option>`).join('') : '<option value="">No employees</option>';
             const activeEmp = filtered.find(e => e.id === otState.selectedEmpId) || filtered[0];
