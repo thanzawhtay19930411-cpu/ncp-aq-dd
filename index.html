@@ -129,6 +129,10 @@
             .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; font-size: 12px !important; font-weight: 900 !important; letter-spacing: 0.6px; }
         }
         .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap; }
+        @media print {
+            table.report-table thead tr, table.summary-pn-table thead tr,
+            table.report-table thead th, table.summary-pn-table thead th { background: #d9d9d9 !important; color: #000000 !important; font-weight: 900 !important; }
+        }
         table.report-table, table.summary-pn-table, table.vmi-table, table.wip-table { border-collapse: collapse; width: 100%; }
         table.report-table th, table.report-table td, table.summary-pn-table th, table.summary-pn-table td { border: 1px solid #000000 !important; }
         table.vmi-table th, table.vmi-table td { border: 1px solid #0f172a; }
