@@ -2034,7 +2034,27 @@
             renderWipPrintSheet();
         }
         function syncWipDateToToday() { if (!requirePermission(canEditWipStructure(), 'Admin only')) return; wipState.date = getTodayFormatted(); markLocalMutation(); renderWipSheet(); }
-        function downloadWipExcel() { try { renumberWipRows(); const rows = [['S/N','P/N','DD WIP']]; wipState.rows.forEach(r=>rows.push([r.sn,r.pn||'',computeDdWip(r)])); const ws = XLSX.utils.aoa_to_sheet(rows); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'DD WIP'); XLSX.writeFile(wb, 'DD-WIP.xlsx'); showToast('Downloaded'); } catch (_) { showToast('Export failed'); } }
+        function buildWipExcel() {
+            renumberWipRows();
+            const head = ['S/N','P/N','A/W (VMI)','A/W (packing)','(FG) waiting send to store','FG (store)','Balance Stock','On Hand','A.W Rework','DD WIP'];
+            const rows = [[`DATE : ${wipState.date || getTodayFormatted()}`], head], merges = [{ s:{r:0,c:0}, e:{r:0,c:9} }];
+            const num = v => parseInt(v, 10) || 0;
+            WIP_GROUPS.forEach(group => {
+                merges.push({ s:{r:rows.length,c:0}, e:{r:rows.length,c:1} });
+                rows.push([group.replace('(', '( ').replace(')', ' )')]);
+                wipState.rows.filter(r => r.group === group).forEach(r => rows.push([r.sn, r.pn || '', num(r.awVmi), num(r.awPacking), num(r.fgWaiting), Math.max(0, num(r.fgStore) - getShippedQtyForPn(r.pn)), num(r.balanceStock), num(r.onHand), num(r.awRework), computeDdWip(r)]));
+            });
+            return { rows, merges };
+        }
+        function downloadWipExcel() {
+            try {
+                const { rows, merges } = buildWipExcel(), ws = XLSX.utils.aoa_to_sheet(rows);
+                ws['!merges'] = merges;
+                ws['!cols'] = [6,28,12,14,26,12,14,12,13,12].map(wch => ({ wch }));
+                Object.keys(ws).forEach(k => { if (k[0] !== '!' && ws[k].t === 'n' && !k.startsWith('A')) ws[k].z = '#,##0'; });
+                const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'DD WIP'); XLSX.writeFile(wb, 'DD-WIP.xlsx'); showToast('Downloaded');
+            } catch (_) { showToast('Export failed'); }
+        }
         function updateWipDate(v) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return renderWipSheet(); wipState.date = v; markLocalMutation(); }
         function updateWipRow(i,f,v) { if (!requirePermission(canEditWip(), 'View Only — Admin / WIP only')) return renderWipSheet(); wipState.rows[i][f] = parseFormattedNumber(v); markLocalMutation(); renderWipSheet(); }
         function updateWipPn(i,v) { if (!requirePermission(canEditWipStructure(), 'Admin only')) return renderWipSheet(); wipState.rows[i].pn = String(v||'').trim(); markLocalMutation(); renderWipSheet(); }
